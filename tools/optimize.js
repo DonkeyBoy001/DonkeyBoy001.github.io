@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /*
  * 对 Hexo 生成的静态页面做后处理。可重复运行，结果不变。
- * 用法（在网站根目录，即 index.html 所在目录）：node tools/optimize.js
- *
- * 注意：`hexo deploy` 会用新生成的文件覆盖这个仓库，之后需要重新处理一次。
+ * 在 Hexo 源文件夹里由 scripts/optimize.js 于部署前自动调用，也可以手动运行：
+ *   node tools/optimize.js [生成结果目录] [文章源目录]
+ * 给出文章源目录时，会把文章引用、但网站里还没有的本地图片一并复制过来。
  */
 const fs = require('fs');
 const path = require('path');
@@ -12,8 +12,20 @@ const crypto = require('crypto');
 const SITE_URL = 'https://donkeyboy001.github.io'; // 重新绑定自定义域名后改这里
 const OLD_URL = 'https://www.zhoujoe.us';
 const ROOT = path.resolve(process.argv[2] || process.cwd());
+const POSTS = process.argv[3] && path.resolve(process.argv[3]);
 const EXCERPT_LENGTH = 140;
 const BODY_OPEN = '<div class="post-body" itemprop="articleBody">';
+
+// 首页目录的分组，按顺序取第一个匹配的；slug 用来归类没写分类或分类不准的文章
+const GROUPS = [
+  { name: '读书与成长', id: 'reading', match: /^(Reading notes|English Learning)$/i, slugs: ['mask', 'gens', 'texpocker'] },
+  { name: 'AI 与机器学习', id: 'ai', match: /^(LLM|Meachine Learning|Machine Learning)$/i, slugs: ['basic Model', 'sam-model', 'Poster', 'CUDA', 'howtousecursor'] },
+  { name: '面试与求职', id: 'interview', match: /^(Interview|Inteviews|System Design)$/i, slugs: ['Raw Data Store', 'AmazonML', 'amazonInterview'] },
+  { name: '编程与技术', id: 'tech', match: /^(Technical stack|Technical|Algorithm)$/i, slugs: ['Learn-LLVM', 'python', 'java-knowledge', 'linux'] },
+  { name: '其他', id: 'other', match: /^/, slugs: [] }
+];
+const groupOf = post => GROUPS.find(g => g.slugs.includes(post.slug))
+  || GROUPS.find(g => [...post.categories, ...post.tags, ''].some(name => g.match.test(name)));
 
 const at = (...p) => path.join(ROOT, ...p);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
@@ -50,6 +62,18 @@ function excerpt(body) {
 }
 
 // 图片：把指向本机路径的地址改到网站里的文件
+let sourceImages;
+function findSourceImage(file) {
+  if (!POSTS) return null;
+  if (!sourceImages) {
+    sourceImages = new Map();
+    for (const e of fs.readdirSync(POSTS, { withFileTypes: true, recursive: true })) {
+      if (e.isFile() && /\.(png|jpe?g|gif)$/i.test(e.name)) sourceImages.set(e.name, path.join(e.parentPath || e.path, e.name));
+    }
+  }
+  return sourceImages.get(file);
+}
+
 function resolveImage(src, pageDir) {
   const file = decodeURIComponent(src).split('/').pop();
   const webp = 'images/notes/' + file.replace(/\.\w+$/, '.webp');
@@ -57,7 +81,17 @@ function resolveImage(src, pageDir) {
   if (fs.existsSync(path.join(pageDir, file))) {
     return '/' + path.relative(ROOT, path.join(pageDir, file)).split(path.sep).map(encodeURIComponent).join('/');
   }
-  return null;
+  const copied = 'images/notes/' + file;
+  if (!fs.existsSync(at(copied))) {
+    const source = findSourceImage(file);
+    if (!source) {
+      console.warn(`找不到图片：${file}（${path.relative(ROOT, pageDir)}）`);
+      return null;
+    }
+    fs.mkdirSync(at('images/notes'), { recursive: true });
+    fs.copyFileSync(source, at(copied));
+  }
+  return '/' + copied.split('/').map(encodeURIComponent).join('/');
 }
 
 function fixImages(html, pageDir) {
@@ -119,7 +153,7 @@ function transform(html, file) {
       const start = article.indexOf(BODY_OPEN);
       const end = article.lastIndexOf('<footer class="post-footer">');
       const href = (article.match(/<a href="([^"]+)" class="post-title-link"/) || [])[1];
-      if (start < 0 || end < 0 || !href || article.includes('post-excerpt')) return article;
+      if (start < 0 || end < 0 || !href || article.includes('class="read-more"')) return article;
       const text = excerpt(article.slice(start + BODY_OPEN.length, end));
       return article.slice(0, start) + BODY_OPEN
         + (text ? `\n      <p class="post-excerpt">${escape(text)}</p>` : '')
@@ -160,8 +194,14 @@ for (const file of files) {
   const start = html.indexOf(BODY_OPEN);
   const get = re => decode((html.match(re) || [])[1] || '');
   const slug = rel.split('/').slice(3, -1).join('/');
+  const heading = toText((html.slice(start).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
+  const title = get(/<meta property="og:title" content="([^"]*)"/);
   posts.push({
-    title: get(/<meta property="og:title" content="([^"]*)"/) || slug,
+    slug,
+    // 标题只是文件名式的一个英文词时，目录里改用正文的大标题
+    label: (/^[\x21-\x7e]*$/.test(title) && heading) || title || slug,
+    categories: [...html.slice(0, start).matchAll(/rel="index"><span itemprop="name">([^<]*)</g)].map(m => decode(m[1])),
+    title: title || slug,
     url: '/' + rel.replace(/index\.html$/, '').split('/').map(encodeURIComponent).join('/'),
     date: rel.slice(0, 10).replace(/\//g, '-'),
     modified: get(/article:modified_time" content="([^"]*)"/).slice(0, 10),
@@ -170,7 +210,27 @@ for (const file of files) {
   });
 }
 posts.sort((a, b) => b.url.localeCompare(a.url));
-writeIfChanged(at('search.json'), JSON.stringify(posts.map(({ modified, ...post }) => post)));
+writeIfChanged(at('search.json'), JSON.stringify(posts.map(({ title, url, date, tags, text }) => ({ title, url, date, tags, text }))));
+
+// 首页：按主题分组的目录
+const groups = GROUPS.map(g => ({ ...g, posts: posts.filter(p => groupOf(p) === g) })).filter(g => g.posts.length);
+const home = fs.readFileSync(at('index.html'), 'utf8');
+writeIfChanged(at('index.html'), (home.slice(0, home.indexOf('<div class="main-inner'))
+  + `<div class="main-inner home">
+  <nav class="home-nav" aria-label="目录分组">
+${groups.map(g => `    <a href="#${g.id}">${g.name}<span>${g.posts.length}</span></a>`).join('\n')}
+  </nav>
+${groups.map(g => `  <section class="home-group" id="${g.id}">
+    <h2>${g.name}</h2>
+    <ul>
+${g.posts.map(p => `      <li><a href="${escape(p.url)}">${escape(p.label)}</a><time datetime="${p.date}">${p.date}</time></li>`).join('\n')}
+    </ul>
+  </section>`).join('\n')}
+</div>
+  ` + home.slice(home.lastIndexOf('</main>')))
+  .replace(/<html lang="[^"]*">/, '<html lang="zh-CN">'));
+
+fs.rmSync(at('search.xml'), { force: true }); // 旧搜索索引，已由 search.json 取代
 
 const urls = [{ url: '/' }, { url: '/archives/' }, { url: '/categories/' }, { url: '/tags/' }, ...posts];
 writeIfChanged(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

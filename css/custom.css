@@ -181,7 +181,74 @@ body {
 [data-theme='dark'] .hljs-tag .hljs-name,
 [data-theme='dark'] .hljs-tag .hljs-attr { color: #c3c5c5; }
 
-/* 首页列表 */
+/* 首页目录 */
+.main-inner.home {
+  padding-top: 32px;
+}
+
+.home-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-nav a {
+  border: 1px solid var(--line-color);
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 6px 12px;
+}
+
+.home-nav a:hover {
+  border-color: var(--link-hover-color);
+}
+
+.home-nav span {
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+  margin-left: 6px;
+}
+
+.home-group {
+  scroll-margin-top: 16px;
+}
+
+.home-group h2 {
+  font-size: 1.25rem;
+  margin: 44px 0 6px;
+}
+
+.home-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-group li {
+  align-items: baseline;
+  border-bottom: 1px solid var(--line-color);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.home-group li a {
+  border-bottom: 0;
+  flex: 1;
+  line-height: 1.5;
+  min-width: 0;
+  padding: 10px 0;
+}
+
+.home-group time {
+  color: var(--muted-color);
+  flex: none;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 分页列表 */
 .main-inner.index .post-block {
   border-bottom: 1px solid var(--line-color);
   padding: 32px 0;
@@ -390,6 +457,11 @@ mark {
   .sidebar-toggle {
     bottom: 68px;
     right: 16px;
+  }
+
+  /* 手机首页的侧栏只有简介，不让按钮挡住目录 */
+  body:has(.main-inner.home) .sidebar-toggle {
+    display: none;
   }
 }
 
