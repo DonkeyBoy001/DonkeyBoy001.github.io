@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
@@ -15,16 +15,13 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha256-CTSx/A06dm1B063156EVh15m6Y67pAjZZaQc89LLSrU=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/black/pace-theme-corner-indicator.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous"></script>
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"www.zhoujoe.us","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.18.2","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/js/config.js"></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"donkeyboy001.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.18.2","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/js/config.js"></script>
 
     <meta name="description" content="CUDA">
 <meta property="og:type" content="article">
 <meta property="og:title" content="CUDA">
-<meta property="og:url" content="https://www.zhoujoe.us/2023/12/12/CUDA/index.html">
+<meta property="og:url" content="https://donkeyboy001.github.io/2023/12/12/CUDA/index.html">
 <meta property="og:site_name" content="Notes">
 <meta property="og:description" content="CUDA">
 <meta property="og:locale" content="en_US">
@@ -49,29 +46,22 @@
 <meta name="twitter:image" content="https://p.ipic.vip/9s8k3y.png">
 
 
-<link rel="canonical" href="https://www.zhoujoe.us/2023/12/12/CUDA/">
+<link rel="canonical" href="https://donkeyboy001.github.io/2023/12/12/CUDA/">
 
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://www.zhoujoe.us/2023/12/12/CUDA/","path":"2023/12/12/CUDA/","title":"CUDA"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://donkeyboy001.github.io/2023/12/12/CUDA/","path":"2023/12/12/CUDA/","title":"CUDA"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
 <title>CUDA | Notes</title>
-  
-
-
-
-
-
-
-
-<link rel="stylesheet" type="text/css" href="/css/injector/main.css" /><link rel="preload" as="style" href="/css/injector/light.css" /><link rel="preload" as="style" href="/css/injector/dark.css" />
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="/css/custom.css">
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -104,7 +94,7 @@
 
 
 <nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-sitemap"><a href="/sitemap.xml" rel="section"><i class="fa fa-sitemap fa-fw"></i>Sitemap</a></li><li class="menu-item menu-item-commonweal"><a href="/404/" rel="section"><i class="fa fa-heartbeat fa-fw"></i>Commonweal 404</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
         </a>
@@ -125,9 +115,6 @@
   </span>
 </div>
 <div class="search-result-container">
-  <div class="algolia-stats"><hr></div>
-  <div class="algolia-hits"></div>
-  <div class="algolia-pagination"></div>
 </div>
 
     </div>
@@ -216,7 +203,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://www.zhoujoe.us/2023/12/12/CUDA/">
+    <link itemprop="mainEntityOfPage" href="https://donkeyboy001.github.io/2023/12/12/CUDA/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="https://avatars.githubusercontent.com/u/91183483?v=4">
@@ -266,15 +253,6 @@
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
           <a href="/categories/Technical-stack/CUDA/" itemprop="url" rel="index"><span itemprop="name">CUDA</span></a>
         </span>
-    </span>
-
-  
-    <span id="/2023/12/12/CUDA/" class="post-meta-item leancloud_visitors" data-flag-title="CUDA" title="Views">
-      <span class="post-meta-item-icon">
-        <i class="far fa-eye"></i>
-      </span>
-      <span class="post-meta-item-text">Views: </span>
-      <span class="leancloud-visitors-count"></span>
     </span>
     <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv">
       <span class="post-meta-item-icon">
@@ -424,7 +402,7 @@
 <p>专门为matrix 运算设计</p>
 <p>专门为AI定制的</p>
 <h2 id="gpu-和-cuda-的生态环境"><a class="markdownIt-Anchor" href="#gpu-和-cuda-的生态环境"></a> GPU 和 Cuda 的生态环境</h2>
-<p><img src="https://p.ipic.vip/9s8k3y.png" alt="image-20241225220332227"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/9s8k3y.png" alt="image-20241225220332227"></p>
 <p>多核系统 是 因为 单核系统遇到了瓶颈</p>
 <h3 id="cpu-架构"><a class="markdownIt-Anchor" href="#cpu-架构"></a> CPU 架构</h3>
 <p>Pipelining</p>
@@ -443,7 +421,7 @@
 <p><strong>Moore’s Law</strong></p>
 <p>芯片集成密度2年翻一倍，成本降一半。</p>
 <p><strong>一颗芯片图</strong></p>
-<p><img src="https://p.ipic.vip/d9j6vz.png" alt="image-20241225221617197"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/d9j6vz.png" alt="image-20241225221617197"></p>
 <blockquote>
 <p>8核</p>
 <p>访存面积很大，主要是把data搬来搬去是占大头</p>
@@ -680,7 +658,7 @@
 <p>Tertiary Storage</p>
 </li>
 </ol>
-<p><img src="https://p.ipic.vip/dltqm2.png" alt="image-20241226051431823"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/dltqm2.png" alt="image-20241226051431823"></p>
 <p><strong>Memory Wall</strong></p>
 <p>散热原因导致 性能不能无限增加</p>
 <blockquote>
@@ -797,16 +775,16 @@
 </table>
 <p><strong>syn</strong></p>
 <p>braodcast</p>
-<p><img src="https://p.ipic.vip/8j3fcv.png" alt="image-20241226061101109"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/8j3fcv.png" alt="image-20241226061101109"></p>
 <p>scatter</p>
-<p><img src="https://p.ipic.vip/9alm5y.png" alt="image-20241226061113421"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/9alm5y.png" alt="image-20241226061113421"></p>
 <p>gather</p>
-<p><img src="https://p.ipic.vip/3fc5i4.png" alt="image-20241226061127628"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/3fc5i4.png" alt="image-20241226061127628"></p>
 <p>Reduction</p>
-<p><img src="https://p.ipic.vip/6xktss.png" alt="image-20241226061138524"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/6xktss.png" alt="image-20241226061138524"></p>
 <p><strong>Amdahl’s Law</strong></p>
 <p>程序可能的加速比取決于可以被并行化的部分。</p>
-<p><img src="https://p.ipic.vip/u3rk8g.png" alt="image-20241226061354860"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/u3rk8g.png" alt="image-20241226061354860"></p>
 <blockquote>
 <p>假设你和朋友在搬家，任务分为两部分：</p>
 <ol>
@@ -930,7 +908,7 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 <p>Compute Unified Device Architecture</p>
 <p>NVDIA 提供GPU parallel computing framework</p>
 <p>CUDA 线程模型是通过 <strong>Grid -&gt; Block -&gt; Thread</strong> 的分层结构实现的。</p>
-<p><img src="https://p.ipic.vip/wrmxea.png" alt="image-20241226075044975"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/wrmxea.png" alt="image-20241226075044975"></p>
 <blockquote>
 <p><strong>Grid</strong> 是最高层次的网格，包含多个 <strong>Block</strong>。</p>
 <p><strong>Block</strong> 是线程的集合，负责更小范围的任务。</p>
@@ -1005,7 +983,7 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 </blockquote>
 </blockquote>
 <p>代码解释 &lt;&lt;&lt;grid_size, block_size&gt;&gt;&gt;</p>
-<p><img src="https://p.ipic.vip/91grap.png" alt="image-20241226080224633"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/91grap.png" alt="image-20241226080224633"></p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="function">__global__ <span class="type">void</span> <span class="title">kernelExample</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> threadId = threadIdx.x;                     <span class="comment">// 当前线程在 Block 内的索引</span></span><br><span class="line">    <span class="type">int</span> blockId = blockIdx.x;                       <span class="comment">// 当前 Block 在 Grid 内的索引</span></span><br><span class="line">    <span class="type">int</span> globalId = blockId * blockDim.x + threadId; <span class="comment">// 全局线程 ID</span></span><br><span class="line"></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;Block %d, Thread %d: Global ID = %d\n&quot;</span>, blockId, threadId, globalId);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> numBlocks = <span class="number">2</span>;  <span class="comment">// 网格中 Block 数量</span></span><br><span class="line">    <span class="type">int</span> numThreads = <span class="number">4</span>; <span class="comment">// 每个 Block 中的线程数量</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// 启动 Kernel 函数</span></span><br><span class="line">    kernelExample&lt;&lt;&lt;numBlocks, numThreads&gt;&gt;&gt;();</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 同步 CPU 和 GPU</span></span><br><span class="line">    <span class="built_in">cudaDeviceSynchronize</span>();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <blockquote>
 <ul>
@@ -1058,7 +1036,7 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 </ul>
 </blockquote>
 <p>注意 坐标和矩阵是相反的</p>
-<p><img src="https://p.ipic.vip/i7iqek.png" alt="image-20241226080903352"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/i7iqek.png" alt="image-20241226080903352"></p>
 <h3 id="nvcc-编译流程和gpu计算能力"><a class="markdownIt-Anchor" href="#nvcc-编译流程和gpu计算能力"></a> NVCC 编译流程和GPU计算能力</h3>
 <h4 id="1nvcc编译流程"><a class="markdownIt-Anchor" href="#1nvcc编译流程"></a> 1.NVCC编译流程</h4>
 <p>NVCC是 NVIDIA 提供的 editor</p>
@@ -1076,7 +1054,7 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 <p>CUDA binary</p>
 <p>真正二进制代码，直接和GPU hard device对应</p>
 <p>CUBIN是架构先关，必须为GPU的Compute Capability 编译。</p>
-<p><img src="https://p.ipic.vip/mxnlul.png" alt="image-20250115180603004"></p>
+<p><img loading="lazy" decoding="async" src="https://p.ipic.vip/mxnlul.png" alt="image-20250115180603004"></p>
 <blockquote>
 <p>分为两个部分</p>
 <p>1.virtual compute architecture</p>
@@ -1251,62 +1229,16 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-
-
-  
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/algoliasearch/4.20.0/algoliasearch-lite.umd.js" integrity="sha256-DABVk+hYj0mdUzo+7ViJC6cwLahQIejFvC+my2M/wfM=" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/instantsearch.js/4.57.0/instantsearch.production.min.js" integrity="sha256-foJtB+Wd0wvvK+VU3KO0/H6CjwSwJfB1RnWlgx0Ov9U=" crossorigin="anonymous"></script><script src="/js/third-party/search/algolia-search.js"></script>
-
-
-
-
-
-  <script src="/js/third-party/pace.js"></script>
+<script src="/js/site.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   
   <script data-pjax async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
-  <script class="next-config" data-name="leancloud_visitors" type="application/json">{"enable":true,"app_id":"rZsuavEmZYP4PEa5niaZG6rn-MdYXbMMI","app_key":"iv0iSNLUTfYodhD0RwdwW9bn","server_url":null,"security":true}</script>
-  <script src="/js/third-party/statistics/lean-analytics.js"></script>
-
-
   
 
   <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
-<script src="/js/third-party/math/mathjax.js"></script>
-
-
-<script>
-((window.gitter = {}).chat = {}).options = {
-  room: 'your-room-name',
-  activationElement: false
-};
-</script><script src="https://sidecar.gitter.im/dist/sidecar.v1.js" async defer></script><div class="moon-menu">
-  <div class="moon-menu-items">
-    
-    <div id="moon-menu-item-back2bottom" class="moon-menu-item">
-      <i class='fas fa-chevron-down'></i>    </div>
-    
-    <div id="moon-menu-item-back2top" class="moon-menu-item">
-      <i class='fas fa-chevron-up'></i>    </div>
-    
-  </div>
-  <div class="moon-menu-button">
-    <svg class="moon-menu-bg">
-      <circle class="moon-menu-cricle" cx="50%" cy="50%" r="44%"></circle>
-      <circle class="moon-menu-border" cx="50%" cy="50%" r="48%"></circle>
-    </svg>
-    <div class="moon-menu-content">
-      <div class="moon-menu-icon"><i class='fas fa-ellipsis-v'></i></div>
-      <div class="moon-menu-text"></div>
-    </div>
-  </div>
-</div><script src="/js/injector.js"></script>
-</body>
+<script src="/js/third-party/math/mathjax.js"></script></body>
 </html>
