@@ -99,6 +99,8 @@ function fixImages(html, pageDir) {
     const found = resolveImage(src, pageDir);
     return found ? (host ? SITE_URL : '') + found : all;
   });
+  // 只存在于本机、网站里找不到的图片，页面上只会显示裂图
+  html = html.replace(/<img [^>]*src="\/Users\/[^"]*"[^>]*>/g, '');
   // 内嵌的 base64 图片会拖慢整页，拆成独立文件
   html = html.replace(/src="data:image\/(png|jpeg|gif);base64,([^"]+)"/g, (_, type, data) => {
     const buf = Buffer.from(data, 'base64');
@@ -217,6 +219,7 @@ const groups = GROUPS.map(g => ({ ...g, posts: posts.filter(p => groupOf(p) === 
 const home = fs.readFileSync(at('index.html'), 'utf8');
 writeIfChanged(at('index.html'), (home.slice(0, home.indexOf('<div class="main-inner'))
   + `<div class="main-inner home">
+  <button type="button" class="home-search popup-trigger"><i class="fa fa-search"></i><span>搜索 ${posts.length} 篇笔记</span><kbd>/</kbd></button>
   <nav class="home-nav" aria-label="目录分组">
 ${groups.map(g => `    <a href="#${g.id}">${g.name}<span>${g.posts.length}</span></a>`).join('\n')}
   </nav>
