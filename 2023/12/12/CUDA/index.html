@@ -138,7 +138,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#cuda"><span class="nav-number">1.</span> <span class="nav-text"> CUDA</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#how-to-learn-cuda"><span class="nav-number">2.</span> <span class="nav-text"> How to Learn CUDA</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#what-is-cuda"><span class="nav-number">2.1.</span> <span class="nav-text"> What is cuda?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#gpu-%E5%92%8C-cuda-%E7%9A%84%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83"><span class="nav-number">2.2.</span> <span class="nav-text"> GPU 和 Cuda 的生态环境</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#cpu-%E6%9E%B6%E6%9E%84"><span class="nav-number">2.2.1.</span> <span class="nav-text"> CPU 架构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%90%86%E6%83%B3%E6%83%85%E5%86%B5%E9%A1%BA%E5%BA%8F%E6%89%A7%E8%A1%8C"><span class="nav-number">2.2.2.</span> <span class="nav-text"> 理想情况（顺序执行）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E9%99%85%E6%83%85%E5%86%B5%E4%B9%B1%E5%BA%8F%E6%89%A7%E8%A1%8C"><span class="nav-number">2.2.3.</span> <span class="nav-text"> 实际情况（乱序执行）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B9%B6%E8%A1%8C%E5%A4%84%E7%90%86"><span class="nav-number">2.3.</span> <span class="nav-text"> 并行处理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#cuda-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA"><span class="nav-number">2.3.1.</span> <span class="nav-text"> CUDA 环境搭建</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#hello-word"><span class="nav-number">2.3.2.</span> <span class="nav-text"> hello word</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#cuda-thread-model"><span class="nav-number">2.3.3.</span> <span class="nav-text"> Cuda Thread Model</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#thread-model-%E5%B1%82%E6%AC%A1"><span class="nav-number">2.3.3.1.</span> <span class="nav-text"> Thread Model 层次</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E8%BF%87%E7%A8%8B"><span class="nav-number">2.3.3.2.</span> <span class="nav-text"> 计算过程</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#nvcc-%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E5%92%8Cgpu%E8%AE%A1%E7%AE%97%E8%83%BD%E5%8A%9B"><span class="nav-number">2.3.4.</span> <span class="nav-text"> NVCC 编译流程和GPU计算能力</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1nvcc%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B"><span class="nav-number">2.3.4.1.</span> <span class="nav-text"> 1.NVCC编译流程</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2gpu%E8%AE%A1%E7%AE%97%E8%83%BD%E5%8A%9B"><span class="nav-number">2.3.4.2.</span> <span class="nav-text"> 2.GPU计算能力</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">2.4.</span> <span class="nav-text"> Reference</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#cuda"><span class="nav-number">1.</span> <span class="nav-text"> CUDA</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#how-to-learn-cuda"><span class="nav-number">1.1.</span> <span class="nav-text"> How to Learn CUDA</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#what-is-cuda"><span class="nav-number">1.1.1.</span> <span class="nav-text"> What is cuda?</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#gpu-%E5%92%8C-cuda-%E7%9A%84%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83"><span class="nav-number">1.1.2.</span> <span class="nav-text"> GPU 和 Cuda 的生态环境</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#cpu-%E6%9E%B6%E6%9E%84"><span class="nav-number">1.1.2.1.</span> <span class="nav-text"> CPU 架构</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%90%86%E6%83%B3%E6%83%85%E5%86%B5%E9%A1%BA%E5%BA%8F%E6%89%A7%E8%A1%8C"><span class="nav-number">1.1.2.1.1.</span> <span class="nav-text"> 理想情况（顺序执行）</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E5%AE%9E%E9%99%85%E6%83%85%E5%86%B5%E4%B9%B1%E5%BA%8F%E6%89%A7%E8%A1%8C"><span class="nav-number">1.1.2.1.2.</span> <span class="nav-text"> 实际情况（乱序执行）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B9%B6%E8%A1%8C%E5%A4%84%E7%90%86"><span class="nav-number">1.1.3.</span> <span class="nav-text"> 并行处理</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#cuda-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA"><span class="nav-number">1.1.3.1.</span> <span class="nav-text"> CUDA 环境搭建</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#hello-word"><span class="nav-number">1.1.3.2.</span> <span class="nav-text"> hello word</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#cuda-thread-model"><span class="nav-number">1.1.3.3.</span> <span class="nav-text"> Cuda Thread Model</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#thread-model-%E5%B1%82%E6%AC%A1"><span class="nav-number">1.1.3.3.1.</span> <span class="nav-text"> Thread Model 层次</span></a><ol class="nav-child"><li class="nav-item nav-level-6"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E8%BF%87%E7%A8%8B"><span class="nav-number">1.1.3.3.1.1.</span> <span class="nav-text"> 计算过程</span></a></li></ol></li></ol></li><li class="nav-item nav-level-4"><a class="nav-link" href="#nvcc-%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B%E5%92%8Cgpu%E8%AE%A1%E7%AE%97%E8%83%BD%E5%8A%9B"><span class="nav-number">1.1.3.4.</span> <span class="nav-text"> NVCC 编译流程和GPU计算能力</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#1nvcc%E7%BC%96%E8%AF%91%E6%B5%81%E7%A8%8B"><span class="nav-number">1.1.3.4.1.</span> <span class="nav-text"> 1.NVCC编译流程</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2gpu%E8%AE%A1%E7%AE%97%E8%83%BD%E5%8A%9B"><span class="nav-number">1.1.3.4.2.</span> <span class="nav-text"> 2.GPU计算能力</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#reference"><span class="nav-number">1.1.4.</span> <span class="nav-text"> Reference</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -286,7 +286,7 @@
     
     <div class="post-body" itemprop="articleBody"><h1 id="cuda"><a class="markdownIt-Anchor" href="#cuda"></a> CUDA</h1>
 <span id="more"></span>
-<h1 id="how-to-learn-cuda"><a class="markdownIt-Anchor" href="#how-to-learn-cuda"></a> How to Learn CUDA</h1>
+<h2 id="how-to-learn-cuda"><a class="markdownIt-Anchor" href="#how-to-learn-cuda"></a> How to Learn CUDA</h2>
 <ol>
 <li>Base Knowledge</li>
 </ol>
@@ -319,7 +319,7 @@
 <p>Communities and forums</p>
 </li>
 </ol>
-<h2 id="what-is-cuda"><a class="markdownIt-Anchor" href="#what-is-cuda"></a> What is cuda?</h2>
+<h3 id="what-is-cuda"><a class="markdownIt-Anchor" href="#what-is-cuda"></a> What is cuda?</h3>
 <p>2024/12/25 back to learn how to use cuda</p>
 <p>CUDA: Compute Unified Devices Architecture</p>
 <p>统一计算架构</p>
@@ -373,10 +373,14 @@
 <p>处理一个包含 1000 个数据的数组时，</p>
 <p>SIMD 可以一次性对 4、8 或更多数据并行执行加法，而不是一个一个处理。</p>
 <blockquote>
-<p>• 传统逐个处理（非SIMD）：</p>
+<ul>
+<li>传统逐个处理（非SIMD）：</li>
+</ul>
 <p>假设你在邮寄信件，每次只能处理一封信（比如贴邮票）。</p>
 <p>如果有100 封信，你需要重复这个动作100次。</p>
-<p>• SIMD 并行处理：</p>
+<ul>
+<li>SIMD 并行处理：</li>
+</ul>
 <p>假设你有一个机器可以一次性为4封信贴邮票。</p>
 <p>这个机器（SIMD 模型）执行的指令是相同的（贴邮票），但它能同时处理多封信（多数据）。</p>
 </blockquote>
@@ -398,13 +402,13 @@
 <li>更高的 TFLOPS 表示工厂生产能力更强，但实际产量还受原材料（内存带宽）和管理效率（架构优化）的影响。</li>
 </ul>
 </blockquote>
-<p>**Tensor核心： Volta 架构 **</p>
+<p><strong>Tensor核心： Volta 架构</strong></p>
 <p>专门为matrix 运算设计</p>
 <p>专门为AI定制的</p>
-<h2 id="gpu-和-cuda-的生态环境"><a class="markdownIt-Anchor" href="#gpu-和-cuda-的生态环境"></a> GPU 和 Cuda 的生态环境</h2>
+<h3 id="gpu-和-cuda-的生态环境"><a class="markdownIt-Anchor" href="#gpu-和-cuda-的生态环境"></a> GPU 和 Cuda 的生态环境</h3>
 <p><img loading="lazy" decoding="async" src="https://p.ipic.vip/9s8k3y.png" alt="image-20241225220332227"></p>
 <p>多核系统 是 因为 单核系统遇到了瓶颈</p>
-<h3 id="cpu-架构"><a class="markdownIt-Anchor" href="#cpu-架构"></a> CPU 架构</h3>
+<h4 id="cpu-架构"><a class="markdownIt-Anchor" href="#cpu-架构"></a> CPU 架构</h4>
 <p>Pipelining</p>
 <p>Branch Prediction： 怎么去预测下一个分支要执行什么</p>
 <p>Superscalar</p>
@@ -444,7 +448,7 @@
 <blockquote>
 <p>split the tasks into small basic steps and solve it</p>
 </blockquote>
-<p>**Bypassing **</p>
+<p><strong>Bypassing</strong></p>
 <blockquote>
 <p>假设你有两个工人：</p>
 <ol>
@@ -621,7 +625,7 @@
 <blockquote>
 <p>假设一家餐厅有多张桌子，每张桌子点了多道菜，厨师需要尽快完成所有订单。</p>
 <hr>
-<h3 id="理想情况顺序执行"><a class="markdownIt-Anchor" href="#理想情况顺序执行"></a> 理想情况（顺序执行）</h3>
+<h5 id="理想情况顺序执行"><a class="markdownIt-Anchor" href="#理想情况顺序执行"></a> 理想情况（顺序执行）</h5>
 <p>在顺序执行中，厨师会按照每桌点菜的顺序依次完成：</p>
 <ol>
 <li>拿到第一个桌子的所有菜的订单。</li>
@@ -629,7 +633,7 @@
 <li>每张桌子的等待时间可能会很长，因为要等前面所有订单完成。</li>
 </ol>
 <hr>
-<h3 id="实际情况乱序执行"><a class="markdownIt-Anchor" href="#实际情况乱序执行"></a> 实际情况（乱序执行）</h3>
+<h5 id="实际情况乱序执行"><a class="markdownIt-Anchor" href="#实际情况乱序执行"></a> 实际情况（乱序执行）</h5>
 <p>为了提高效率，餐厅会采用如下乱序策略：</p>
 <ol>
 <li>厨师会查看所有订单，优先处理那些<strong>原料已经准备好</strong>、或者<strong>简单快做的菜</strong>。</li>
@@ -669,7 +673,7 @@
 </blockquote>
 <p>从而导致 单核 走向 多核</p>
 <p>还有 register wall等等</p>
-<h2 id="并行处理"><a class="markdownIt-Anchor" href="#并行处理"></a> 并行处理</h2>
+<h3 id="并行处理"><a class="markdownIt-Anchor" href="#并行处理"></a> 并行处理</h3>
 <p>并行计算是同时应用多个计算资源解决一个计算问题</p>
 <p><strong>Flynn matrix</strong></p>
 <p>SISD, SIMD, MISD, MIMD</p>
@@ -796,7 +800,7 @@
 <li>即使你有 100 个朋友，搬家的效率仍然不会超过打包的限制。</li>
 </ul>
 </blockquote>
-<h3 id="cuda-环境搭建"><a class="markdownIt-Anchor" href="#cuda-环境搭建"></a> CUDA 环境搭建</h3>
+<h4 id="cuda-环境搭建"><a class="markdownIt-Anchor" href="#cuda-环境搭建"></a> CUDA 环境搭建</h4>
 <p>下载 cuda toolkit</p>
 <p><a target="_blank" rel="noopener" href="https://developer.nvidia.com/cuda-zone">https://developer.nvidia.com/cuda-zone</a></p>
 <p>本人是使用的mac系统，所以只能在线学习，下面是一个google 提供的平台学习cuda</p>
@@ -807,14 +811,14 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">!nvidia-smi</span><br></pre></td></tr></table></figure>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">Thu Dec 26 14:44:54 2024       </span><br><span class="line">+---------------------------------------------------------------------------------------+</span><br><span class="line">| NVIDIA-SMI 535.104.05             Driver Version: 535.104.05   CUDA Version: 12.2     |</span><br><span class="line">|-----------------------------------------+----------------------+----------------------+</span><br><span class="line">| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |</span><br><span class="line">| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |</span><br><span class="line">|                                         |                      |               MIG M. |</span><br><span class="line">|=========================================+======================+======================|</span><br><span class="line">|   0  Tesla T4                       Off | 00000000:00:04.0 Off |                    0 |</span><br><span class="line">| N/A   45C    P8              10W /  70W |      0MiB / 15360MiB |      0%      Default |</span><br><span class="line">|                                         |                      |                  N/A |</span><br><span class="line">+-----------------------------------------+----------------------+----------------------+</span><br><span class="line">                                                                                         </span><br><span class="line">+---------------------------------------------------------------------------------------+</span><br><span class="line">| Processes:                                                                            |</span><br><span class="line">|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |</span><br><span class="line">|        ID   ID                                                             Usage      |</span><br><span class="line">|=======================================================================================|</span><br><span class="line">|  No running processes found                                                           |</span><br><span class="line">+---------------------------------------------------------------------------------------+</span><br></pre></td></tr></table></figure>
 <p>安装 cuda toolkit在google cloud</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">!sudo apt update</span><br><span class="line">!sudo apt install -y nvidia-cuda-toolkit</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">!<span class="built_in">sudo</span> apt update</span><br><span class="line">!<span class="built_in">sudo</span> apt install <span class="attr">-y</span> nvidia-cuda-toolkit</span><br></pre></td></tr></table></figure>
 <p>检查是否成功</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">!nvcc --version</span><br></pre></td></tr></table></figure>
-<h3 id="hello-word"><a class="markdownIt-Anchor" href="#hello-word"></a> hello word</h3>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">!sudo apt-get install g++</span><br><span class="line">!sudo apt update</span><br><span class="line">!sudo apt install -y gcc</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">!nvcc <span class="attr">--version</span></span><br></pre></td></tr></table></figure>
+<h4 id="hello-word"><a class="markdownIt-Anchor" href="#hello-word"></a> hello word</h4>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">!<span class="built_in">sudo</span> apt-get install g++</span><br><span class="line">!<span class="built_in">sudo</span> apt update</span><br><span class="line">!<span class="built_in">sudo</span> apt install <span class="attr">-y</span> gcc</span><br></pre></td></tr></table></figure>
 <p>创建一个 hello.cu文件</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;Hello, World!\n&quot;</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">!nvcc hello.cu -o hello</span><br><span class="line">!./hello</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">!nvcc hello.cu <span class="attr">-o</span> hello</span><br><span class="line">!./hello</span><br></pre></td></tr></table></figure>
 <blockquote>
 <p>使用 <strong>NVIDIA CUDA 编译器</strong> (<code>nvcc</code>) 编译一个名为 <code>hello.cu</code> 的 CUDA 源文件，并生成一个名为 <code>hello</code> 的可执行文件。</p>
 <blockquote>
@@ -902,9 +906,9 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 </blockquote>
 </blockquote>
 <p>在google code中执行</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">!nvcc hello_cuda.cu -o hello</span><br><span class="line">!./hello</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">!nvcc hello_cuda.cu <span class="attr">-o</span> hello</span><br><span class="line">!./hello</span><br></pre></td></tr></table></figure>
 <p>kernel function 不支持C++的istream</p>
-<h3 id="cuda-thread-model"><a class="markdownIt-Anchor" href="#cuda-thread-model"></a> Cuda Thread Model</h3>
+<h4 id="cuda-thread-model"><a class="markdownIt-Anchor" href="#cuda-thread-model"></a> Cuda Thread Model</h4>
 <p>Compute Unified Device Architecture</p>
 <p>NVDIA 提供GPU parallel computing framework</p>
 <p>CUDA 线程模型是通过 <strong>Grid -&gt; Block -&gt; Thread</strong> 的分层结构实现的。</p>
@@ -914,7 +918,7 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 <p><strong>Block</strong> 是线程的集合，负责更小范围的任务。</p>
 <p><strong>Thread</strong> 是最小单位，执行具体计算。</p>
 </blockquote>
-<h4 id="thread-model-层次"><a class="markdownIt-Anchor" href="#thread-model-层次"></a> Thread Model 层次</h4>
+<h5 id="thread-model-层次"><a class="markdownIt-Anchor" href="#thread-model-层次"></a> Thread Model 层次</h5>
 <p><strong>1. Grid（网格）</strong></p>
 <ul>
 <li>
@@ -990,7 +994,7 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 <li><strong>gridDim.x = 2</strong>：网格有 2 个block.</li>
 <li><strong>blockDim.x = 4</strong>：each block中有 4 thread.</li>
 </ul>
-<h4 id="计算过程"><a class="markdownIt-Anchor" href="#计算过程"></a> <strong>计算过程</strong></h4>
+<h6 id="计算过程"><a class="markdownIt-Anchor" href="#计算过程"></a> <strong>计算过程</strong></h6>
 <ul>
 <li>
 <p>Block 0</p>
@@ -1037,15 +1041,21 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 </blockquote>
 <p>注意 坐标和矩阵是相反的</p>
 <p><img loading="lazy" decoding="async" src="https://p.ipic.vip/i7iqek.png" alt="image-20241226080903352"></p>
-<h3 id="nvcc-编译流程和gpu计算能力"><a class="markdownIt-Anchor" href="#nvcc-编译流程和gpu计算能力"></a> NVCC 编译流程和GPU计算能力</h3>
-<h4 id="1nvcc编译流程"><a class="markdownIt-Anchor" href="#1nvcc编译流程"></a> 1.NVCC编译流程</h4>
+<h4 id="nvcc-编译流程和gpu计算能力"><a class="markdownIt-Anchor" href="#nvcc-编译流程和gpu计算能力"></a> NVCC 编译流程和GPU计算能力</h4>
+<h5 id="1nvcc编译流程"><a class="markdownIt-Anchor" href="#1nvcc编译流程"></a> 1.NVCC编译流程</h5>
 <p>NVCC是 NVIDIA 提供的 editor</p>
 <p>负责将 CUDA source code 编译 为 execute program.</p>
 <p>NVCC will split the code into 2 parts:</p>
-<p>1.host code: run on CPU</p>
-<p>2.deveice code: run on GPU</p>
+<ol>
+<li>
+<p>host code: run on CPU</p>
+</li>
+<li>
+<p>deveice code: run on GPU</p>
+</li>
+</ol>
 <p>example to undestand NVCC</p>
-<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="comment">// GPU 上执行的设备代码 (Device Code)</span></span><br><span class="line"><span class="function">__global__ <span class="type">void</span> <span class="title">addKernel</span><span class="params">(<span class="type">int</span>* c, <span class="type">const</span> <span class="type">int</span>* a, <span class="type">const</span> <span class="type">int</span>* b)</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> i = threadIdx.x;</span><br><span class="line">    c[i] = a[i] + b[i];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// __global__ decorator 修饰 kernel function ---&gt; addKernel是kernel 函数了</span></span><br><span class="line"><span class="comment">// 调用kernel function必须 configure thread 和 thread block</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 这里2个input pramater</span></span><br><span class="line"><span class="comment">// a and b</span></span><br><span class="line"><span class="comment">// c是 output pramater</span></span><br><span class="line"><span class="comment">// c &lt;= a + b</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// configure pramaters</span></span><br><span class="line"><span class="comment">// &lt;&lt;1, 5&gt;&gt;</span></span><br><span class="line"><span class="comment">// 1 block thread</span></span><br><span class="line"><span class="comment">// 1 block has 5 threads</span></span><br><span class="line"><span class="comment">// threadId.x = 0 1 2 3 4</span></span><br><span class="line"><span class="comment">// 每一个thread execute indepently</span></span><br><span class="line"><span class="comment">// thread0:   c[0] = a[0] + b[0]</span></span><br><span class="line"><span class="comment">// thread1:   c[1] = a[1] + b[1]</span></span><br><span class="line"><span class="comment">// thread2: 	c[2] = a[2] + b[2]</span></span><br><span class="line"><span class="comment">// ...</span></span><br><span class="line"><span class="comment">// arrc == arrb + arra</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment">// CPU 上执行的主机代码 (Host Code)</span></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// define and intialization</span></span><br><span class="line">    <span class="type">const</span> <span class="type">int</span> arraySize = <span class="number">5</span>; <span class="comment">// size of arr is 5</span></span><br><span class="line">    <span class="type">int</span> a[arraySize] = &#123;<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>&#125;;</span><br><span class="line">    <span class="type">int</span> b[arraySize] = &#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>, <span class="number">50</span>&#125;;</span><br><span class="line">    <span class="type">int</span> c[arraySize] = &#123;<span class="number">0</span>&#125;; <span class="comment">// intialization arr as &#123;0, 0, 0, 0, 0&#125; to store results</span></span><br><span class="line">	</span><br><span class="line">  	<span class="comment">// clarify global in-memory pointer</span></span><br><span class="line">    <span class="type">int</span> *dev_a, *dev_b, *dev_c;</span><br><span class="line">		</span><br><span class="line">  	<span class="comment">// 1. CPU</span></span><br><span class="line">    <span class="comment">// CUDA 内存分配</span></span><br><span class="line">  	<span class="comment">// allocate global memory in GPU</span></span><br><span class="line">  	<span class="comment">// each arr need space: size of arr * size of int single pointer</span></span><br><span class="line">  	<span class="comment">// (void**)&amp; 强制转换为GPUpinter type</span></span><br><span class="line">    <span class="built_in">cudaMalloc</span>((<span class="type">void</span>**)&amp;dev_a, arraySize * <span class="built_in">sizeof</span>(<span class="type">int</span>));</span><br><span class="line">    <span class="built_in">cudaMalloc</span>((<span class="type">void</span>**)&amp;dev_b, arraySize * <span class="built_in">sizeof</span>(<span class="type">int</span>));</span><br><span class="line">    <span class="built_in">cudaMalloc</span>((<span class="type">void</span>**)&amp;dev_c, arraySize * <span class="built_in">sizeof</span>(<span class="type">int</span>));</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 数据传输到 GPU</span></span><br><span class="line">  	<span class="comment">// copy the data from CPU to GPU</span></span><br><span class="line">  	<span class="comment">// dev_a: GPU memory(target place)</span></span><br><span class="line">  	<span class="comment">// a: CPU memeory(source place)</span></span><br><span class="line">  	<span class="comment">// data_size: arrSize * sizeof(int)</span></span><br><span class="line">  	<span class="comment">// dirction: from CPU to GPU</span></span><br><span class="line">    <span class="built_in">cudaMemcpy</span>(dev_a, a, arraySize * <span class="built_in">sizeof</span>(<span class="type">int</span>), cudaMemcpyHostToDevice);</span><br><span class="line">    <span class="built_in">cudaMemcpy</span>(dev_b, b, arraySize * <span class="built_in">sizeof</span>(<span class="type">int</span>), cudaMemcpyHostToDevice);</span><br><span class="line">		</span><br><span class="line">  	<span class="comment">// 2. GPU</span></span><br><span class="line">    <span class="comment">// 调用设备代码</span></span><br><span class="line">  	<span class="comment">// call GPU kernel function execute: c = a+b</span></span><br><span class="line">  	<span class="comment">// &lt;&lt;&lt;1, arrySize&gt;&gt;&gt;</span></span><br><span class="line">  	<span class="comment">// 1 is 1 threadBlock</span></span><br><span class="line">  	<span class="comment">// arraySize: each Block has 5 thread</span></span><br><span class="line">  	<span class="comment">// each thread will execute the add operation a+b=c</span></span><br><span class="line">    addKernel&lt;&lt;&lt;<span class="number">1</span>, arraySize&gt;&gt;&gt;(dev_c, dev_a, dev_b);</span><br><span class="line">		</span><br><span class="line">  	<span class="comment">// 3. CPU</span></span><br><span class="line">    <span class="comment">// 结果传回主机</span></span><br><span class="line">  	<span class="comment">// pass the GPU calculate result to CPU</span></span><br><span class="line">    <span class="built_in">cudaMemcpy</span>(c, dev_c, arraySize * <span class="built_in">sizeof</span>(<span class="type">int</span>), cudaMemcpyDeviceToHost);</span><br><span class="line">	</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;Result: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; arraySize; i++) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, c[i]);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 释放 GPU 内存</span></span><br><span class="line">    <span class="built_in">cudaFree</span>(dev_a);</span><br><span class="line">    <span class="built_in">cudaFree</span>(dev_b);</span><br><span class="line">    <span class="built_in">cudaFree</span>(dev_c);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="comment">// GPU 上执行的设备代码 (Device Code)</span></span><br><span class="line"><span class="function">__global__ <span class="type">void</span> <span class="title">addKernel</span><span class="params">(<span class="type">int</span>* c, <span class="type">const</span> <span class="type">int</span>* a, <span class="type">const</span> <span class="type">int</span>* b)</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> i = threadIdx.x;</span><br><span class="line">    c[i] = a[i] + b[i];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// __global__ decorator 修饰 kernel function ---&gt; addKernel是kernel 函数了</span></span><br><span class="line"><span class="comment">// 调用kernel function必须 configure thread 和 thread block</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 这里2个input pramater</span></span><br><span class="line"><span class="comment">// a and b</span></span><br><span class="line"><span class="comment">// c是 output pramater</span></span><br><span class="line"><span class="comment">// c &lt;= a + b</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// configure pramaters</span></span><br><span class="line"><span class="comment">// &lt;&lt;1, 5&gt;&gt;</span></span><br><span class="line"><span class="comment">// 1 block thread</span></span><br><span class="line"><span class="comment">// 1 block has 5 threads</span></span><br><span class="line"><span class="comment">// threadId.x = 0 1 2 3 4</span></span><br><span class="line"><span class="comment">// 每一个thread execute indepently</span></span><br><span class="line"><span class="comment">// thread0:   c[0] = a[0] + b[0]</span></span><br><span class="line"><span class="comment">// thread1:   c[1] = a[1] + b[1]</span></span><br><span class="line"><span class="comment">// thread2: 	c[2] = a[2] + b[2]</span></span><br><span class="line"><span class="comment">// ...</span></span><br><span class="line"><span class="comment">// arrc == arrb + arra</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment">// CPU 上执行的主机代码 (Host Code)</span></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// define and intialization</span></span><br><span class="line">    <span class="type">const</span> <span class="type">int</span> arraySize = <span class="number">5</span>; <span class="comment">// size of arr is 5</span></span><br><span class="line">    <span class="type">int</span> a[arraySize] = &#123;<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>&#125;;</span><br><span class="line">    <span class="type">int</span> b[arraySize] = &#123;<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>, <span class="number">50</span>&#125;;</span><br><span class="line">    <span class="type">int</span> c[arraySize] = &#123;<span class="number">0</span>&#125;; <span class="comment">// intialization arr as &#123;0, 0, 0, 0, 0&#125; to store results</span></span><br><span class="line">	</span><br><span class="line">  	<span class="comment">// clarify global in-memory pointer</span></span><br><span class="line">    <span class="type">int</span> *dev_a, *dev_b, *dev_c;</span><br><span class="line">		</span><br><span class="line">  	<span class="comment">// 1. CPU</span></span><br><span class="line">    <span class="comment">// CUDA 内存分配</span></span><br><span class="line">  	<span class="comment">// allocate global memory in GPU</span></span><br><span class="line">  	<span class="comment">// each arr need space: size of arr * size of int single pointer</span></span><br><span class="line">  	<span class="comment">// (void**)&amp; 强制转换为GPUpinter type</span></span><br><span class="line">    <span class="built_in">cudaMalloc</span>((<span class="type">void</span>**)&amp;dev_a, arraySize * <span class="keyword">sizeof</span>(<span class="type">int</span>));</span><br><span class="line">    <span class="built_in">cudaMalloc</span>((<span class="type">void</span>**)&amp;dev_b, arraySize * <span class="keyword">sizeof</span>(<span class="type">int</span>));</span><br><span class="line">    <span class="built_in">cudaMalloc</span>((<span class="type">void</span>**)&amp;dev_c, arraySize * <span class="keyword">sizeof</span>(<span class="type">int</span>));</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 数据传输到 GPU</span></span><br><span class="line">  	<span class="comment">// copy the data from CPU to GPU</span></span><br><span class="line">  	<span class="comment">// dev_a: GPU memory(target place)</span></span><br><span class="line">  	<span class="comment">// a: CPU memeory(source place)</span></span><br><span class="line">  	<span class="comment">// data_size: arrSize * sizeof(int)</span></span><br><span class="line">  	<span class="comment">// dirction: from CPU to GPU</span></span><br><span class="line">    <span class="built_in">cudaMemcpy</span>(dev_a, a, arraySize * <span class="keyword">sizeof</span>(<span class="type">int</span>), cudaMemcpyHostToDevice);</span><br><span class="line">    <span class="built_in">cudaMemcpy</span>(dev_b, b, arraySize * <span class="keyword">sizeof</span>(<span class="type">int</span>), cudaMemcpyHostToDevice);</span><br><span class="line">		</span><br><span class="line">  	<span class="comment">// 2. GPU</span></span><br><span class="line">    <span class="comment">// 调用设备代码</span></span><br><span class="line">  	<span class="comment">// call GPU kernel function execute: c = a+b</span></span><br><span class="line">  	<span class="comment">// &lt;&lt;&lt;1, arrySize&gt;&gt;&gt;</span></span><br><span class="line">  	<span class="comment">// 1 is 1 threadBlock</span></span><br><span class="line">  	<span class="comment">// arraySize: each Block has 5 thread</span></span><br><span class="line">  	<span class="comment">// each thread will execute the add operation a+b=c</span></span><br><span class="line">    addKernel&lt;&lt;&lt;<span class="number">1</span>, arraySize&gt;&gt;&gt;(dev_c, dev_a, dev_b);</span><br><span class="line">		</span><br><span class="line">  	<span class="comment">// 3. CPU</span></span><br><span class="line">    <span class="comment">// 结果传回主机</span></span><br><span class="line">  	<span class="comment">// pass the GPU calculate result to CPU</span></span><br><span class="line">    <span class="built_in">cudaMemcpy</span>(c, dev_c, arraySize * <span class="keyword">sizeof</span>(<span class="type">int</span>), cudaMemcpyDeviceToHost);</span><br><span class="line">	</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;Result: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; arraySize; i++) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, c[i]);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 释放 GPU 内存</span></span><br><span class="line">    <span class="built_in">cudaFree</span>(dev_a);</span><br><span class="line">    <span class="built_in">cudaFree</span>(dev_b);</span><br><span class="line">    <span class="built_in">cudaFree</span>(dev_c);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p><strong>PTX</strong></p>
 <p>parallel Thread Execution</p>
 <p>虚拟架构，用来describe GPU command</p>
@@ -1057,12 +1067,16 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 <p><img loading="lazy" decoding="async" src="https://p.ipic.vip/mxnlul.png" alt="image-20250115180603004"></p>
 <blockquote>
 <p>分为两个部分</p>
-<p>1.virtual compute architecture</p>
+<ol>
+<li>virtual compute architecture</li>
+</ol>
 <blockquote>
 <p>PTX 的generate</p>
 <p>和 hardware无关</p>
 </blockquote>
-<p>2.real sm architecture</p>
+<ol start="2">
+<li>real sm architecture</li>
+</ol>
 <blockquote>
 <p>将PTX转化为CUBIN</p>
 <p>cuda运行时根据hardware生成</p>
@@ -1092,19 +1106,21 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 <p>运行阶段： 选择合适的版本</p>
 </blockquote>
 <p>第一阶段 CUDA 生成 PTX</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nvcc -<span class="built_in">arch</span>=compute_50 -<span class="built_in">ptx</span> example.cu -o example.ptx</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nvcc <span class="attr">-arch</span>=compute_50 <span class="attr">-ptx</span> example.cu <span class="attr">-o</span> example.ptx</span><br></pre></td></tr></table></figure>
 <blockquote>
 <p>输入 example.cud --&gt; 包含host code 和 device code</p>
 <p>输出 exmaple.ptx --&gt; 生成的file</p>
 <p>架构制定 -arch=compute_50:  生成支持计算能力 5.0 的 PTX 代码。</p>
 </blockquote>
 <p>第二阶段 生成CUBIN</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nvcc -<span class="built_in">arch</span>=compute_50 -code=sm_50 example.cu -o example.cubin</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nvcc <span class="attr">-arch</span>=compute_50 <span class="attr">-code</span>=sm_50 example.cu <span class="attr">-o</span> example.cubin</span><br></pre></td></tr></table></figure>
 <blockquote>
 <p>将PTX 装华为 CUBIN</p>
 <p>输入： example.cud --&gt; 包含host code 和 device code</p>
 <p>输出： example.cubion 是生成 计算能力 5.0 的目标架构（如 Tesla Maxwell 架构）可直接运行的二进制文件。</p>
-<p>-code=sm_50 生成适用于计算能力 5.0 的 GPU 的二进制文件。</p>
+<ul>
+<li><code>-code=sm_50</code> 生成适用于计算能力 5.0 的 GPU 的二进制文件。</li>
+</ul>
 </blockquote>
 <p>运行CUDA</p>
 <ol>
@@ -1120,10 +1136,10 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
 <p>CUDA Runtime 调用核函数（如 addKerne l&lt;&lt;&lt;1，5&gt;&gt;&gt;），完成计算任务</p>
 </li>
 </ol>
-<h4 id="2gpu计算能力"><a class="markdownIt-Anchor" href="#2gpu计算能力"></a> 2.GPU计算能力</h4>
+<h5 id="2gpu计算能力"><a class="markdownIt-Anchor" href="#2gpu计算能力"></a> 2.GPU计算能力</h5>
 <p>上次学习笔记到这为止</p>
 <p><a target="_blank" rel="noopener" href="https://colab.research.google.com/drive/1xM2qO5ibOkshYU-LrGrYMdl7iGimzZq_#scrollTo=AdkPlBexiXu2">https://colab.research.google.com/drive/1xM2qO5ibOkshYU-LrGrYMdl7iGimzZq_#scrollTo=AdkPlBexiXu2</a></p>
-<h2 id="reference"><a class="markdownIt-Anchor" href="#reference"></a> Reference</h2>
+<h3 id="reference"><a class="markdownIt-Anchor" href="#reference"></a> Reference</h3>
 <p><a target="_blank" rel="noopener" href="https://developer.nvidia.com/educators/existing-courses">https://developer.nvidia.com/educators/existing-courses</a></p>
 <p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/56374118?utm_source=chatgpt.com">https://zhuanlan.zhihu.com/p/56374118?utm_source=chatgpt.com</a></p>
 

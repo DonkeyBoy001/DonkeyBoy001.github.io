@@ -25,13 +25,15 @@
 <meta property="og:site_name" content="Notes">
 <meta property="og:description" content="HTTP request code">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://donkeyboy001.github.io/Users/zhouzhenzhou/Library/Application%20Support/typora-user-images/image-20240102220433866.png">
 <meta property="article:published_time" content="2023-11-03T01:12:10.000Z">
 <meta property="article:modified_time" content="2024-03-29T01:35:24.530Z">
 <meta property="article:author" content="Joe">
-<meta property="article:tag" content="MongoDB">
 <meta property="article:tag" content="Technical stack">
+<meta property="article:tag" content="MongoDB">
 <meta property="article:tag" content="Web development">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://donkeyboy001.github.io/Users/zhouzhenzhou/Library/Application%20Support/typora-user-images/image-20240102220433866.png">
 
 
 <link rel="canonical" href="https://donkeyboy001.github.io/2023/11/02/HTTP%20request%20Code/">
@@ -126,7 +128,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#HTTP-request-code"><span class="nav-number">1.</span> <span class="nav-text">HTTP request code</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#4xx"><span class="nav-number">1.1.</span> <span class="nav-text">4xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5xx"><span class="nav-number">1.2.</span> <span class="nav-text">5xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3xx"><span class="nav-number">1.3.</span> <span class="nav-text">3xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2xx"><span class="nav-number">1.4.</span> <span class="nav-text">2xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1xx"><span class="nav-number">1.5.</span> <span class="nav-text">1xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Relevant-key-concepts"><span class="nav-number">1.6.</span> <span class="nav-text">Relevant key concepts</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Idempotent-%E5%B9%82%E7%AD%89"><span class="nav-number">1.6.1.</span> <span class="nav-text">Idempotent 幂等</span></a></li></ol></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#http-request-code"><span class="nav-number">1.</span> <span class="nav-text"> HTTP request code</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#4xx"><span class="nav-number">1.1.</span> <span class="nav-text"> 4xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5xx"><span class="nav-number">1.2.</span> <span class="nav-text"> 5xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3xx"><span class="nav-number">1.3.</span> <span class="nav-text"> 3xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2xx"><span class="nav-number">1.4.</span> <span class="nav-text"> 2xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1xx"><span class="nav-number">1.5.</span> <span class="nav-text"> 1xx</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#relevant-key-concepts"><span class="nav-number">1.6.</span> <span class="nav-text"> Relevant key concepts</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#idempotent-%E5%B9%82%E7%AD%89"><span class="nav-number">1.6.1.</span> <span class="nav-text"> Idempotent 幂等</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -272,9 +274,10 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="HTTP-request-code"><a href="#HTTP-request-code" class="headerlink" title="HTTP request code"></a>HTTP request code</h1><span id="more"></span>
-
-<h2 id="4xx"><a href="#4xx" class="headerlink" title="4xx"></a>4xx</h2><p><strong>client error 客户端错误</strong></p>
+    <div class="post-body" itemprop="articleBody"><h1 id="http-request-code"><a class="markdownIt-Anchor" href="#http-request-code"></a> HTTP request code</h1>
+<span id="more"></span>
+<h2 id="4xx"><a class="markdownIt-Anchor" href="#4xx"></a> 4xx</h2>
+<p><strong>client error 客户端错误</strong></p>
 <blockquote>
 <p>The person who sent the request has a problem.</p>
 </blockquote>
@@ -304,7 +307,8 @@
 <blockquote>
 <p>Site Traffic Limit: A user sends too many requests at a given time.</p>
 </blockquote>
-<h2 id="5xx"><a href="#5xx" class="headerlink" title="5xx"></a>5xx</h2><p><strong>5xx Server Error 服务器错误</strong></p>
+<h2 id="5xx"><a class="markdownIt-Anchor" href="#5xx"></a> 5xx</h2>
+<p><strong>5xx Server Error 服务器错误</strong></p>
 <p>500 internal Server Error：There is a bug in the server itself.</p>
 <blockquote>
 <p>It’s basically a problem with the server itself.</p>
@@ -323,7 +327,8 @@
 <p>502 means that there is no available gateway.</p>
 <p>504 means that the gateway can be used, but the processing timeout.（the problem is in the server）</p>
 </blockquote>
-<h2 id="3xx"><a href="#3xx" class="headerlink" title="3xx"></a>3xx</h2><p><strong>Redirection重定向</strong></p>
+<h2 id="3xx"><a class="markdownIt-Anchor" href="#3xx"></a> 3xx</h2>
+<p><strong>Redirection重定向</strong></p>
 <p>Additional operations are required to complete the request.</p>
 <blockquote>
 <p>The process of automatically transferring a network request or data stream from one address or path to another.</p>
@@ -331,13 +336,14 @@
 <p>This is usually because the resource has been moved to a different location, notifying the client to take additional action to fulfill the request.</p>
 <p>301 Moved Permanently: Permanent redirection</p>
 <blockquote>
-<p>Visiting <a target="_blank" rel="noopener" href="http://www.baidu.com/">http://www.baidu.com</a> will jump to <a target="_blank" rel="noopener" href="https://www.baidu.com/">https://www.baidu.com</a></p>
+<p>Visiting <a target="_blank" rel="noopener" href="http://www.baidu.com">http://www.baidu.com</a> will jump to <a target="_blank" rel="noopener" href="https://www.baidu.com">https://www.baidu.com</a></p>
 </blockquote>
 <p>302  Found: Temporary redirection</p>
 <blockquote>
 <p>For non-logged-in users, go to the login page</p>
 </blockquote>
-<h2 id="2xx"><a href="#2xx" class="headerlink" title="2xx"></a>2xx</h2><p><strong>Success 成功状态码，请求成功</strong></p>
+<h2 id="2xx"><a class="markdownIt-Anchor" href="#2xx"></a> 2xx</h2>
+<p><strong>Success 成功状态码，请求成功</strong></p>
 <p>200 Generic Success Codes</p>
 <p>201 Created: The result of the post request. Successfully created resource at the server.</p>
 <p>202 Accepeted: The server accepts the request but has not yet processed it because of asy tasks.</p>
@@ -348,9 +354,12 @@
 <p>The server needs to pass it to the client part by part.</p>
 <p>After each successful delivery of a portion of the file, it replies with 206.</p>
 </blockquote>
-<h2 id="1xx"><a href="#1xx" class="headerlink" title="1xx"></a>1xx</h2><p><strong>informational 信息状态码</strong> </p>
+<h2 id="1xx"><a class="markdownIt-Anchor" href="#1xx"></a> 1xx</h2>
+<p><strong>informational 信息状态码</strong></p>
 <p>Request accepted and being processed</p>
-<h2 id="Relevant-key-concepts"><a href="#Relevant-key-concepts" class="headerlink" title="Relevant key concepts"></a>Relevant key concepts</h2><h3 id="Idempotent-幂等"><a href="#Idempotent-幂等" class="headerlink" title="Idempotent 幂等"></a>Idempotent 幂等</h3><p>No matter how many times it is executed, the result is the same as the act of only one execution.</p>
+<h2 id="relevant-key-concepts"><a class="markdownIt-Anchor" href="#relevant-key-concepts"></a> Relevant key concepts</h2>
+<h3 id="idempotent-幂等"><a class="markdownIt-Anchor" href="#idempotent-幂等"></a> Idempotent 幂等</h3>
+<p>No matter how many times it is executed, the result is the same as the act of only one execution.</p>
 <blockquote>
 <p>eg:</p>
 <p>The setTrue() function, no matter how many times it is executed, just changes the variable to true.</p>
@@ -368,8 +377,8 @@
 </blockquote>
 <p>PUT has idempotent</p>
 <p>Patch does not available</p>
-<p>![image-20240102220433866](&#x2F;Users&#x2F;zhouzhenzhou&#x2F;Library&#x2F;Application Support&#x2F;typora-user-images&#x2F;image-20240102220433866.png)</p>
-<p> put and post</p>
+<p></p>
+<p>put and post</p>
 <blockquote>
 <p>post: create a new resource, such as  create a new post.</p>
 <p>put: replace existing resources</p>
@@ -402,8 +411,8 @@
 <p>Because if you don’t use it, you’re reserving extra information for hackers.</p>
 <p>connect method</p>
 <p>Used for proxy servers, not usually used.</p>
-<p>**You must think about it when you read, otherwise you will never get anything! **</p>
-<p>**Of course it’s not enough to finish thinking, you must go on writing. **</p>
+<p><strong>You must think about it when you read, otherwise you will never get anything!</strong></p>
+<p><strong>Of course it’s not enough to finish thinking, you must go on writing.</strong></p>
 
     </div>
 
@@ -413,8 +422,8 @@
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/MongoDB/" rel="tag"># MongoDB</a>
               <a href="/tags/Technical-stack/" rel="tag"># Technical stack</a>
+              <a href="/tags/MongoDB/" rel="tag"># MongoDB</a>
               <a href="/tags/Web-Development/" rel="tag"># Web development</a>
           </div>
 
@@ -422,13 +431,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/10/30/TobeQuicker/" rel="prev" title="TobeQuicker">
-                  <i class="fa fa-angle-left"></i> TobeQuicker
+                <a href="/2023/11/02/How-to-use-MongoDB/" rel="prev" title="How to use MongoDB">
+                  <i class="fa fa-angle-left"></i> How to use MongoDB
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/11/02/How-to-use-MongoDB/" rel="next" title="How to use MongoDB">
-                  How to use MongoDB <i class="fa fa-angle-right"></i>
+                <a href="/2023/11/05/React-Learning-Notes/" rel="next" title="Front End Learning Notes">
+                  Front End Learning Notes <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>

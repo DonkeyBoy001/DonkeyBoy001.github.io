@@ -286,9 +286,9 @@
 <blockquote>
 <p>这里补充一些坑，虽然mac自带apache，但是这个配置的file是不给让改的</p>
 <p>所以自己通过brew重新下一个hpppd 吧</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">brew install httpd</span><br><span class="line">httpd -v</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">brew install httpd</span><br><span class="line">httpd <span class="attr">-v</span></span><br></pre></td></tr></table></figure>
 <p>找到配置文件</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew list httpd</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew list httpd</span><br></pre></td></tr></table></figure>
 <p>在 <code>/opt/homebrew/Cellar/httpd/2.4.62/</code></p>
 <p>可以修改该配置，从而修改apache的listen port 或者查看documentRoot</p>
 <blockquote>
@@ -301,8 +301,8 @@
 </ol>
 <blockquote>
 <p>链接当前frontend文件路径和 apche 默认的documentRoot —&gt;以便从一个位置访问另一个路径的文件</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ln -s [目标路径] [符号链接路径]</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ln -s /Users/zhouzhenzhou/Desktop/cursorLearn/web开发/frontend /opt/homebrew/var/www/frontend</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ln</span> <span class="attr">-s</span> [目标路径] [符号链接路径]</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ln</span> <span class="attr">-s</span> /Users/zhouzhenzhou/Desktop/cursorLearn/web开发/frontend /opt/homebrew/var/www/frontend</span><br></pre></td></tr></table></figure>
 </blockquote>
 <ol start="3">
 <li>启动 和 stop apache</li>
@@ -310,11 +310,11 @@
 <blockquote>
 <p>install之后，并启动</p>
 <p>启动apache</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew services restart httpd</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew services restart httpd</span><br></pre></td></tr></table></figure>
 <p>停止apache</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew services stop httpd</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew services stop httpd</span><br></pre></td></tr></table></figure>
 <p>检查监听 <code>http://localhost:8080</code></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">lsof -i :8080</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">lsof <span class="attr">-i</span> :8080</span><br></pre></td></tr></table></figure>
 <blockquote>
 <p>或者 访问 <code>http://localhost:80/server-status</code></p>
 </blockquote>

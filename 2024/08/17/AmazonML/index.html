@@ -18,12 +18,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"donkeyboy001.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":false,"version":"8.18.2","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":true,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/js/config.js"></script>
 
-    <meta name="description" content="Amazon ML  面试总结 考察核心：  要求你能够理解business problem 把business problem 转化成一个ML problem 提出并且implement ML solutions —&gt; improve business metrics   所谓ML的经验: 就是一眼看出这个business problem适不适合用来做ML，有没有前途  amazon不同">
+    <meta name="description" content="Amazon ML">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AmazonML">
 <meta property="og:url" content="https://donkeyboy001.github.io/2024/08/17/AmazonML/index.html">
 <meta property="og:site_name" content="Notes">
-<meta property="og:description" content="Amazon ML  面试总结 考察核心：  要求你能够理解business problem 把business problem 转化成一个ML problem 提出并且implement ML solutions —&gt; improve business metrics   所谓ML的经验: 就是一眼看出这个business problem适不适合用来做ML，有没有前途  amazon不同">
+<meta property="og:description" content="Amazon ML">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2024-08-17T22:48:38.000Z">
 <meta property="article:modified_time" content="2024-08-23T16:15:21.264Z">
@@ -274,6 +274,7 @@
     
     
     <div class="post-body" itemprop="articleBody"><h1 id="amazon-ml"><a class="markdownIt-Anchor" href="#amazon-ml"></a> Amazon ML</h1>
+<span id="more"></span>
 <h2 id="面试总结"><a class="markdownIt-Anchor" href="#面试总结"></a> 面试总结</h2>
 <p><strong>考察核心</strong>：</p>
 <ol>
@@ -333,7 +334,7 @@
 <p>ML application</p>
 <p>类似 机器学习设计面试</p>
 <blockquote>
-<p>重视**机器学习问题的形成 **  —&gt; 在给定的业务场景中正确地定义和构造问题</p>
+<p>重视<strong>机器学习问题的形成</strong>  —&gt; 在给定的业务场景中正确地定义和构造问题</p>
 <p>而非仅仅是解决方案的设计</p>
 </blockquote>
 <p><strong>现在amazon search bar只支持general retail products，然后我现在也想同时支持amazon fresh的搜索，你会怎么设计</strong></p>
@@ -422,7 +423,7 @@
 <blockquote>
 <p>一个推荐系统中，首先需要判断哪些商品与用户需求具有<strong>相关性</strong>，</p>
 <p>接着根据用户的特定偏好对商品进行<strong>匹配</strong>，</p>
-<p>最后根据不同的权重和因素对匹配到的商品进行**排序22。</p>
+<p>最后根据不同的权重和因素对匹配到的商品进行<strong>排序</strong>22。</p>
 </blockquote>
 <h3 id="2-diagram-on-a-whiteboard"><a class="markdownIt-Anchor" href="#2-diagram-on-a-whiteboard"></a> 2. Diagram on a Whiteboard</h3>
 <p>明白问题后，需要draw一个overview 的 diagram展示work flow</p>

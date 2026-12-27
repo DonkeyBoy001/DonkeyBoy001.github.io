@@ -368,51 +368,192 @@ a.read-more {
 }
 
 /* 搜索 */
-.search-popup .search-header {
+.home-search {
   align-items: center;
   background: var(--card-bg-color);
+  border: 1px solid var(--line-color);
+  border-radius: 10px;
+  color: var(--muted-color);
+  cursor: text;
+  display: flex;
+  font-family: inherit;
+  font-size: 1rem;
+  gap: 12px;
+  height: 48px;
+  margin-bottom: 24px;
+  padding: 0 16px;
+  text-align: left;
+  width: 100%;
+}
+
+.home-search:hover {
+  border-color: var(--muted-color);
+}
+
+.home-search span {
+  flex: 1;
+}
+
+kbd {
+  background: none;
+  border: 1px solid var(--line-color);
+  border-radius: 4px;
+  box-shadow: none;
+  color: var(--muted-color);
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  margin: 0 2px;
+  padding: 3px 6px;
+}
+
+.search-pop-overlay .search-popup {
+  background: var(--content-bg-color);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  margin: 12vh auto auto;
+  max-height: 76vh;
+  overflow: hidden;
+  width: 640px;
+}
+
+.search-popup .search-header {
+  align-items: center;
+  background: none;
   border-bottom: 1px solid var(--line-color);
-  padding: 8px 5px;
+  flex: none;
+  padding: 0 8px 0 20px;
+}
+
+.search-popup .search-icon {
+  color: var(--muted-color);
+  font-size: 1rem;
+  padding: 0;
+}
+
+.search-popup .search-input-container {
+  padding: 0 12px;
 }
 
 .search-popup input.search-input {
   color: var(--text-color);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-family: inherit;
+  font-size: 1.125rem;
+  height: 60px;
+  line-height: 1.5;
 }
 
-.search-popup .popup-btn-close:hover .fa {
+.search-popup input.search-input::placeholder {
+  color: var(--muted-color);
+  opacity: 1;
+}
+
+.search-popup .popup-btn-close {
+  align-items: center;
+  border-radius: 8px;
+  color: var(--muted-color);
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  width: 44px;
+}
+
+.search-popup .popup-btn-close .fa {
+  color: inherit;
+}
+
+.search-popup .popup-btn-close:hover {
   color: var(--text-color);
+}
+
+.search-popup .search-result-container {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px 8px;
 }
 
 .search-message {
   color: var(--muted-color);
-  font-size: 0.875rem;
-  margin: 12px 0;
+  font-size: 0.8125rem;
+  margin: 14px 12px 6px;
 }
 
 .search-popup .search-result-list {
   list-style: none;
   margin: 0;
+  padding: 0;
 }
 
-.search-hit {
-  border-bottom: 1px solid var(--line-color);
-  display: block;
+.search-popup .search-hit {
+  align-items: baseline;
+  border: 0;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
   line-height: 1.6;
-  padding: 12px 0;
+  padding: 10px 12px;
+}
+
+.search-popup .search-hit:hover,
+.search-popup .search-hit[aria-selected='true'] {
+  background: var(--card-bg-color);
+}
+
+.search-hit strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .search-hit time {
   color: var(--muted-color);
+  flex: none;
   font-size: 0.8125rem;
-  margin-left: 10px;
 }
 
 .search-hit > span {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   color: var(--muted-color);
-  display: block;
+  display: -webkit-box;
+  flex-basis: 100%;
   font-size: 0.875rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.search-hint {
+  border-top: 1px solid var(--line-color);
+  color: var(--muted-color);
+  flex: none;
+  font-size: 0.8125rem;
+  margin: 0;
+  padding: 10px 20px;
+}
+
+@media (max-width: 767px) {
+  .search-pop-overlay .search-popup {
+    border-radius: 0;
+    height: 100%;
+    margin: 0;
+    max-height: none;
+    width: 100%;
+  }
+}
+
+/* 触屏没有键盘快捷键 */
+@media (hover: none), (max-width: 767px) {
+  .search-hint,
+  .home-search kbd {
+    display: none;
+  }
 }
 
 mark {
