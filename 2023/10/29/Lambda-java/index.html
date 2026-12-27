@@ -125,7 +125,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Lambda-Function-and-Anonymous-function"><span class="nav-number">1.</span> <span class="nav-text">Lambda Function and Anonymous function</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Defination"><span class="nav-number">1.1.</span> <span class="nav-text">Defination</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Grammar"><span class="nav-number">1.2.</span> <span class="nav-text">Grammar</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Anonymous-function"><span class="nav-number">2.</span> <span class="nav-text">Anonymous function</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Defination-1"><span class="nav-number">2.1.</span> <span class="nav-text">Defination</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Compare-beteween-Lambda-and-Anonymous-Function"><span class="nav-number">2.2.</span> <span class="nav-text">Compare beteween Lambda and Anonymous Function</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#lambda-function-and-anonymous-function"><span class="nav-number">1.</span> <span class="nav-text"> Lambda Function and Anonymous function</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#defination"><span class="nav-number">1.1.</span> <span class="nav-text"> Defination</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#grammar"><span class="nav-number">1.2.</span> <span class="nav-text"> Grammar</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#anonymous-function"><span class="nav-number">1.3.</span> <span class="nav-text"> Anonymous function</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#defination-2"><span class="nav-number">1.3.1.</span> <span class="nav-text"> Defination</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#compare-beteween-lambda-and-anonymous-function"><span class="nav-number">1.3.2.</span> <span class="nav-text"> Compare beteween Lambda and Anonymous Function</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -271,36 +271,30 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="Lambda-Function-and-Anonymous-function"><a href="#Lambda-Function-and-Anonymous-function" class="headerlink" title="Lambda Function and Anonymous function"></a>Lambda Function and Anonymous function</h1><span id="more"></span>
-
-<h2 id="Defination"><a href="#Defination" class="headerlink" title="Defination"></a>Defination</h2><p>A more concise way to represent anonymous classes that implement certain interfaces</p>
-<h2 id="Grammar"><a href="#Grammar" class="headerlink" title="Grammar"></a>Grammar</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(Parameters) -&gt;&#123;Code Block&#125;</span><br></pre></td></tr></table></figure>
-
+    <div class="post-body" itemprop="articleBody"><h1 id="lambda-function-and-anonymous-function"><a class="markdownIt-Anchor" href="#lambda-function-and-anonymous-function"></a> Lambda Function and Anonymous function</h1>
+<span id="more"></span>
+<h2 id="defination"><a class="markdownIt-Anchor" href="#defination"></a> Defination</h2>
+<p>A more concise way to represent anonymous classes that implement certain interfaces</p>
+<h2 id="grammar"><a class="markdownIt-Anchor" href="#grammar"></a> Grammar</h2>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(Parameters) -&gt;&#123;Code Block&#125;</span><br></pre></td></tr></table></figure>
 <p>eg:</p>
 <p>without para</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">() -&gt; System.out.println(&quot;Hello, World!&quot;)</span><br></pre></td></tr></table></figure>
-
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">() -&gt; System.out.println(<span class="string">&quot;Hello, World!&quot;</span>)</span><br></pre></td></tr></table></figure>
 <p>With one para</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">x -&gt; System.out.println(x)</span><br></pre></td></tr></table></figure>
-
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">x -&gt; System.out.println(x)</span><br></pre></td></tr></table></figure>
 <p>with more para</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(x, y) -&gt; x + y</span><br></pre></td></tr></table></figure>
-
-
-
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(x, y) -&gt; x + y</span><br></pre></td></tr></table></figure>
 <p>combine with the function</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Runnable run = () -&gt; System.out.println(&quot;Running...&quot;);</span><br><span class="line">new Thread(run).start();</span><br></pre></td></tr></table></figure>
-
-
-
-<h1 id="Anonymous-function"><a href="#Anonymous-function" class="headerlink" title="Anonymous function"></a>Anonymous function</h1><h2 id="Defination-1"><a href="#Defination-1" class="headerlink" title="Defination"></a>Defination</h2><p>An unnamed function</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Runnable</span> <span class="variable">run</span> <span class="operator">=</span> () -&gt; System.out.println(<span class="string">&quot;Running...&quot;</span>);</span><br><span class="line"><span class="keyword">new</span> <span class="title class_">Thread</span>(run).start();</span><br></pre></td></tr></table></figure>
+<h2 id="anonymous-function"><a class="markdownIt-Anchor" href="#anonymous-function"></a> Anonymous function</h2>
+<h3 id="defination-2"><a class="markdownIt-Anchor" href="#defination-2"></a> Defination</h3>
+<p>An unnamed function</p>
 <p>Often used for brief, one-time operations</p>
-<h2 id="Compare-beteween-Lambda-and-Anonymous-Function"><a href="#Compare-beteween-Lambda-and-Anonymous-Function" class="headerlink" title="Compare beteween Lambda and Anonymous Function"></a>Compare beteween Lambda and Anonymous Function</h2><p>lambda</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">List&lt;String&gt; names = Arrays.asList(<span class="string">&quot;Anna&quot;</span>, <span class="string">&quot;Bob&quot;</span>, <span class="string">&quot;Charlie&quot;</span>);</span><br><span class="line">Collections.sort(names, (a, b) -&gt; a.compareTo(b));</span><br></pre></td></tr></table></figure>
-
+<h3 id="compare-beteween-lambda-and-anonymous-function"><a class="markdownIt-Anchor" href="#compare-beteween-lambda-and-anonymous-function"></a> Compare beteween Lambda and Anonymous Function</h3>
+<p>lambda</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">names</span> <span class="operator">=</span> Arrays.asList(<span class="string">&quot;Anna&quot;</span>, <span class="string">&quot;Bob&quot;</span>, <span class="string">&quot;Charlie&quot;</span>);</span><br><span class="line">Collections.sort(names, (a, b) -&gt; a.compareTo(b));</span><br></pre></td></tr></table></figure>
 <p>anonymous function</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">List&lt;String&gt; names = Arrays.asList(&quot;Anna&quot;, &quot;Bob&quot;, &quot;Charlie&quot;);</span><br><span class="line">Collections.sort(names, new Comparator&lt;String&gt;() &#123;</span><br><span class="line">    @Override</span><br><span class="line">    public int compare(String a, String b) &#123;</span><br><span class="line">        return a.compareTo(b);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
-
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;String&gt; <span class="variable">names</span> <span class="operator">=</span> Arrays.asList(<span class="string">&quot;Anna&quot;</span>, <span class="string">&quot;Bob&quot;</span>, <span class="string">&quot;Charlie&quot;</span>);</span><br><span class="line">Collections.sort(names, <span class="keyword">new</span> <span class="title class_">Comparator</span>&lt;String&gt;() &#123;</span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">int</span> <span class="title function_">compare</span><span class="params">(String a, String b)</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> a.compareTo(b);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 
     </div>
 
