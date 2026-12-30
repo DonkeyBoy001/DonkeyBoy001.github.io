@@ -283,10 +283,21 @@
     window.addEventListener('load', () => setTimeout(reveal, 100));
   }
 
+  // 日志页的内容在打开时读取
+  function setupJournal() {
+    const journal = document.getElementById('journal');
+    if (!journal) return;
+    // 写日志的页面不能无刷新打开，否则会带上本页的第三方脚本
+    document.querySelector('.journal-login').addEventListener('click', e => e.stopPropagation(), true);
+    import('/js/journal/public.js').then(({ mount }) => mount(journal));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     setupTheme();
     setupSearch();
+    setupJournal();
   });
+  document.addEventListener('pjax:success', setupJournal);
 
   // 无刷新换页不会更新 <head>，需要时在这里补上公式样式，并收起手机菜单
   document.addEventListener('pjax:success', () => {
