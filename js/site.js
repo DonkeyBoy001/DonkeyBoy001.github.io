@@ -171,7 +171,7 @@
           posts = data.map(post => ({
             ...post,
             lowerTitle: post.title.toLowerCase(),
-            lowerTags: post.tags.join(' ').toLowerCase(),
+            lowerTags: [post.slug, ...post.tags].join(' ').toLowerCase(),
             lowerText: post.text.toLowerCase()
           }));
           search();
