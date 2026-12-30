@@ -136,6 +136,12 @@ function transform(html, file) {
   // 指向不存在页面的菜单
   html = html.replace(/<li class="menu-item menu-item-(?:about|sitemap|commonweal)">[\s\S]*?<\/li>/g, '');
 
+  // 菜单里的日志入口
+  if (!html.includes('menu-item-journal')) {
+    html = html.replace(/<li class="menu-item menu-item-home">[\s\S]*?<\/li>/,
+      '$&<li class="menu-item menu-item-journal"><a href="/journal/" rel="section"><i class="fa fa-pen-nib fa-fw"></i>日志</a></li>');
+  }
+
   // 网址只改元信息，不动正文
   html = html.replace(/<(?:meta|link)\b[^>]*>|<script class="next-config"[\s\S]*?<\/script>/g,
     tag => tag.split(OLD_URL).join(SITE_URL).replace('"hostname":"www.zhoujoe.us"', `"hostname":"${new URL(SITE_URL).hostname}"`));
@@ -235,7 +241,7 @@ ${g.posts.map(p => `      <li><a href="${escape(p.url)}">${escape(p.label)}</a><
 
 fs.rmSync(at('search.xml'), { force: true }); // 旧搜索索引，已由 search.json 取代
 
-const urls = [{ url: '/' }, { url: '/archives/' }, { url: '/categories/' }, { url: '/tags/' }, ...posts];
+const urls = [{ url: '/' }, { url: '/archives/' }, { url: '/categories/' }, { url: '/tags/' }, { url: '/journal/' }, ...posts];
 writeIfChanged(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(p => `  <url><loc>${SITE_URL}${escape(p.url)}</loc>${p.modified ? `<lastmod>${p.modified}</lastmod>` : ''}</url>`).join('\n')}
@@ -243,22 +249,40 @@ ${urls.map(p => `  <url><loc>${SITE_URL}${escape(p.url)}</loc>${p.modified ? `<l
 `);
 writeIfChanged(at('robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-// 404 页沿用标签页的外壳
+// 404 页和日志页沿用标签页的外壳
 const shell = fs.readFileSync(at('tags/index.html'), 'utf8');
-const mainStart = shell.indexOf('<div class="main-inner');
-const mainEnd = shell.lastIndexOf('</main>');
-writeIfChanged(at('404.html'), (shell.slice(0, mainStart)
-  + `<div class="main-inner page posts-expand">
+const fromShell = (title, main) => (shell.slice(0, shell.indexOf('<div class="main-inner')) + main + shell.slice(shell.lastIndexOf('</main>')))
+  .replace(/<title>[\s\S]*?<\/title>/, `<title>${title} | Notes</title>`)
+  .replace(/<html lang="[^"]*">/, '<html lang="zh-CN">')
+  .replace(/\s*<meta property="(?:og|article):[^>]*>/g, '');
+
+writeIfChanged(at('404.html'), fromShell('404', `<div class="main-inner page posts-expand">
   <div class="post-block not-found">
     <h2>没有找到这个页面</h2>
     <p>地址可能写错了，或者文章已经移动。</p>
     <p><a class="read-more" href="/">回到首页</a> <a class="read-more" href="/archives/">浏览全部文章</a></p>
   </div>
 </div>
-  ` + shell.slice(mainEnd))
-  .replace(/<title>[\s\S]*?<\/title>/, '<title>404 | Notes</title>')
-  .replace(/<html lang="[^"]*">/, '<html lang="zh-CN">')
-  .replace(/\s*<link rel="canonical"[^>]*>/, '\n<meta name="robots" content="noindex">')
-  .replace(/\s*<meta property="og:[^>]*>/g, ''));
+  `).replace(/\s*<link rel="canonical"[^>]*>/, '\n<meta name="robots" content="noindex">'));
+
+// 日志页：内容由 js/journal/public.js 从仓库的 journal 分支读取
+fs.mkdirSync(at('journal'), { recursive: true });
+writeIfChanged(at('journal/index.html'), fromShell('日志', `<div class="main-inner page posts-expand">
+  <div class="post-block">
+    <header class="post-header"><h1 class="post-title">日志</h1></header>
+    <div id="journal" class="home-group"><p>正在加载…</p></div>
+    <p class="journal-login"><a class="read-more" href="/write/">登录写日志</a></p>
+  </div>
+</div>
+  `).split(`${SITE_URL}/tags/`).join(`${SITE_URL}/journal/`)
+  .replace(/"path":"tags\/index\.html","title":"tags"/, '"path":"journal/index.html","title":"日志"'));
+
+// 写日志的页面单独成页，不带主题和第三方脚本，内容安全策略只放行本站脚本和 GitHub 接口
+const themeScript = "try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')";
+const themeHash = crypto.createHash('sha256').update(themeScript).digest('base64');
+fs.mkdirSync(at('write'), { recursive: true });
+writeIfChanged(at('write/index.html'), fs.readFileSync(path.join(__dirname, 'write.html'), 'utf8')
+  .replace('{{themeHash}}', () => themeHash)
+  .replace('{{themeScript}}', () => themeScript));
 
 console.log(`处理了 ${files.length} 个页面，索引了 ${posts.length} 篇文章`);

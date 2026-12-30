@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5xo81wg0b26r/VXShS+esZSl3VnCs7plC8tjypIQjR8='; style-src 'self'; connect-src https://api.github.com; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>写日志 | Notes</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/custom.css">
+  <link rel="stylesheet" href="/css/write.css">
+  <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body class="write">
+  <noscript><p class="gate">这个页面需要开启 JavaScript。</p></noscript>
+
+  <form id="setup" class="gate" hidden>
+    <h1>在这台设备上设置登录</h1>
+    <p>每台设备只需要设置一次，以后用密码登录。</p>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=journal&amp;description=Write+journal+entries&amp;target_name=DonkeyBoy001&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">打开 GitHub 创建令牌</a>，权限和有效期已经填好。</li>
+      <li>在 Repository access 里选 Only select repositories，勾选 <b>journal-private</b> 和 <b>DonkeyBoy001.github.io</b>。</li>
+      <li>点 Generate token，把生成的令牌复制到下面。</li>
+    </ol>
+    <label for="setup-token">GitHub 令牌</label>
+    <input id="setup-token" type="password" autocomplete="off" spellcheck="false" required>
+    <label for="setup-password">给这台设备设一个登录密码（至少 10 位）</label>
+    <input id="setup-password" type="password" autocomplete="new-password" minlength="10" required>
+    <button type="submit" class="primary">完成设置并登录</button>
+    <p class="error" role="alert"></p>
+    <p class="note">令牌会用这个密码加密，只存在这台设备的浏览器里。密码忘了无法找回，重新设置一次即可，日志不会丢。</p>
+    <a href="/journal/">返回日志</a>
+  </form>
+
+  <form id="login" class="gate" hidden>
+    <h1>登录写日志</h1>
+    <label for="login-password">密码</label>
+    <input id="login-password" type="password" autocomplete="current-password" required>
+    <button type="submit" class="primary">登录</button>
+    <p class="error" role="alert"></p>
+    <p><button type="button" id="forget" class="link">忘记密码或换一个令牌</button></p>
+    <a href="/journal/">返回日志</a>
+  </form>
+
+  <div id="app" hidden>
+    <aside>
+      <div class="bar">
+        <button type="button" id="new" class="primary">写新日志</button>
+        <a href="/journal/">看日志页</a>
+        <button type="button" id="logout" class="link">退出</button>
+      </div>
+      <p id="list-status" role="status"></p>
+      <p id="empty">还没有日志，点“写新日志”开始。</p>
+      <ul id="entries"></ul>
+    </aside>
+    <main id="editor" hidden>
+      <div class="bar">
+        <button type="button" id="back" class="link">‹ 全部日志</button>
+        <span id="state"></span>
+      </div>
+      <input id="title" aria-label="标题" placeholder="标题" maxlength="120" autocomplete="off">
+      <input id="date" type="datetime-local" aria-label="日期和时间">
+      <textarea id="body" aria-label="正文" placeholder="今天想记点什么？支持 Markdown。"></textarea>
+      <div id="preview" class="post-body" hidden></div>
+      <div class="bar actions">
+        <button type="button" id="save">保存</button>
+        <button type="button" id="publish" class="primary">发表</button>
+        <button type="button" id="toggle-preview">预览</button>
+        <button type="button" id="delete" class="link">删除</button>
+      </div>
+      <p class="save-status"><span id="status" role="status"></span> <a id="view" target="_blank" hidden>查看</a></p>
+    </main>
+  </div>
+
+  <script type="module" src="/js/journal/write.js"></script>
+</body>
+</html>
