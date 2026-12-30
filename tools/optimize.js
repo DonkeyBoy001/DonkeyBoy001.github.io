@@ -19,9 +19,9 @@ const BODY_OPEN = '<div class="post-body" itemprop="articleBody">';
 // 首页目录的分组，按顺序取第一个匹配的；slug 用来归类没写分类或分类不准的文章
 const GROUPS = [
   { name: '读书与成长', id: 'reading', match: /^(Reading notes|English Learning)$/i, slugs: ['mask', 'gens', 'texpocker'] },
-  { name: 'AI 与机器学习', id: 'ai', match: /^(LLM|Meachine Learning|Machine Learning)$/i, slugs: ['basic Model', 'sam-model', 'Poster', 'CUDA', 'howtousecursor'] },
-  { name: '面试与求职', id: 'interview', match: /^(Interview|Inteviews|System Design)$/i, slugs: ['Raw Data Store', 'AmazonML', 'amazonInterview'] },
-  { name: '编程与技术', id: 'tech', match: /^(Technical stack|Technical|Algorithm)$/i, slugs: ['Learn-LLVM', 'python', 'java-knowledge', 'linux'] },
+  { name: 'AI 与机器学习', id: 'ai', match: /^(LLM|Machine Learning)$/i, slugs: ['basic Model', 'sam-model', 'Poster', 'CUDA', 'howtousecursor'] },
+  { name: '面试与求职', id: 'interview', match: /^(Interview|System Design)$/i, slugs: ['Raw Data Store', 'AmazonML', 'amazonInterview'] },
+  { name: '编程与技术', id: 'tech', match: /^(Technical stack|Algorithm)$/i, slugs: ['Learn-LLVM', 'python', 'java-knowledge', 'linux'] },
   { name: '其他', id: 'other', match: /^/, slugs: [] }
 ];
 const groupOf = post => GROUPS.find(g => g.slugs.includes(post.slug))
@@ -114,6 +114,54 @@ function fixImages(html, pageDir) {
   return html.slice(0, start) + html.slice(start).replace(/<img (?!loading=)/g, '<img loading="lazy" decoding="async" ');
 }
 
+// 每篇只留一个大标题。文章自带的标题只是文件名式的一个英文词时，用正文的大标题；
+// 否则保留文章标题，正文大标题里有不同的内容就放到下面作副标题
+const TITLES = new Map(); // 文章地址 → 页面标题
+function pickTitle(html, slug) {
+  const start = html.indexOf(BODY_OPEN);
+  const title = decode((html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '') || slug;
+  const heading = toText((html.slice(start).match(/^<div[^>]*>\s*<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
+  if (!heading || /^[\x21-\x7e]*$/.test(title)) return { title: heading || title, subtitle: '' };
+  const words = s => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const extra = words(heading).filter(w => !words(title).includes(w));
+  const repeated = !extra.length || words(title).every(w => words(heading).includes(w)) || (extra.length === 1 && words(heading).length > 2);
+  return { title, subtitle: repeated ? '' : heading };
+}
+
+function singleTitle(html, slug) {
+  const { title, subtitle } = pickTitle(html, slug);
+  const safe = escape(title);
+  const start = html.indexOf(BODY_OPEN) + BODY_OPEN.length;
+  const body = html.slice(start).replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\n?/, '');
+  if (body.length === html.length - start) return html;
+  return (html.slice(0, start) + body)
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${safe} | Notes</title>`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, (_, open) => open + safe)
+    .replace(/(<meta itemprop="name" content=")[^"]* \| Notes(?=")/, (_, open) => `${open}${safe} | Notes`)
+    .replace(/(<h1 class="post-title"[^>]*>)[\s\S]*?<\/h1>/, (_, open) =>
+      `${open}${safe}</h1>${subtitle ? `\n        <p class="post-subtitle">${escape(subtitle)}</p>` : ''}`)
+    // 目录去掉大标题这一层，下面的各级往上提
+    .replace(/<ol class="nav"><li class="nav-item nav-level-1"><a [\s\S]*?<\/a>(?:<ol class="nav-child">([\s\S]*)<\/ol>)?<\/li><\/ol>(?=<\/div>)/, (_, items) =>
+      (items ? `<ol class="nav">${items
+        .replace(/nav-level-(\d)/g, (_, n) => `nav-level-${n - 1}`)
+        .replace(/(<span class="nav-number">)\d+\./g, '$1')}</ol>` : ''))
+    .replace(/\s*<div class="post-toc animated"><\/div>/, '')
+    .replace(/sidebar-nav-active sidebar-toc-active(?=[\s\S]*?<div class="post-toc-wrap sidebar-panel">\s*<\/div>)/, 'sidebar-overview-active');
+}
+
+// 列表页和上一篇/下一篇里的文章标题，与文章页保持一致
+function linkTitles(html) {
+  return html
+    .replace(/(<a [^>]*?href="([^"]+)" class="post-title-link"[^>]*>|<a class="post-title-link" href="([^"]+)"[^>]*>\s*<span itemprop="name">)[^<]*/g,
+      (all, open, a, b) => (TITLES.has(a || b) ? open + escape(TITLES.get(a || b)) : all))
+    .replace(/<a href="([^"]+)" rel="(next|prev)" title="[^"]*">[\s\S]*?<\/a>/g, (all, href, rel) => {
+      if (!TITLES.has(href)) return all;
+      const title = escape(TITLES.get(href));
+      const icon = `<i class="fa fa-angle-${rel === 'next' ? 'right' : 'left'}"></i>`;
+      return `<a href="${href}" rel="${rel}" title="${title}">\n                  ${rel === 'next' ? `${title} ${icon}` : `${icon} ${title}`}\n                </a>`;
+    });
+}
+
 function transform(html, file) {
   const dropScript = re => { html = html.replace(re, ''); };
 
@@ -148,12 +196,13 @@ function transform(html, file) {
 
   html = fixImages(html, path.dirname(file));
 
-  // 标签地址区分大小写，这个标签的实际目录是 Web-Development
-  html = html.replace(/href="\/tags\/Web-development\/"/g, 'href="/tags/Web-Development/"');
+  const post = postInfo(file);
+  if (post) html = singleTitle(html, post.slug);
+  html = linkTitles(html);
 
-  // 没写标题的文章用地址里的名字
-  html = html.replace(/(<a [^>]*?href="([^"]+)"[^>]*>\s*(?:<span itemprop="name">)?)Untitled(?=<)/g,
-    (_, open, href) => open + escape(decodeURIComponent(href).split('/').filter(Boolean).pop()));
+  // 标签页和分类页的标题写在源文件里，是英文
+  const pageName = { tags: '标签', categories: '分类' }[path.relative(ROOT, path.dirname(file))];
+  if (pageName) html = html.replace(/(<title>|<meta property="og:title" content="|<h1 class="post-title"[^>]*>\s*)(?:tags|categories)\b/g, `$1${pageName}`);
 
   // 列表页只留摘要
   if (/"isHome":true/.test(html)) {
@@ -165,7 +214,7 @@ function transform(html, file) {
       const text = excerpt(article.slice(start + BODY_OPEN.length, end));
       return article.slice(0, start) + BODY_OPEN
         + (text ? `\n      <p class="post-excerpt">${escape(text)}</p>` : '')
-        + `\n      <a class="read-more" href="${href}">Read more</a>\n    </div>\n    `
+        + `\n      <a class="read-more" href="${href}">阅读全文</a>\n    </div>\n    `
         + article.slice(end);
     });
   }
@@ -192,25 +241,36 @@ function transform(html, file) {
   return html;
 }
 
+// 文章页的地址形如 2024/07/06/linux/index.html
+function postInfo(file) {
+  const rel = path.relative(ROOT, file).split(path.sep).join('/');
+  if (!/^\d{4}\/\d\d\/\d\d\//.test(rel)) return null;
+  return {
+    rel,
+    slug: rel.split('/').slice(3, -1).join('/'),
+    url: '/' + rel.replace(/index\.html$/, '').split('/').map(encodeURIComponent).join('/')
+  };
+}
+
 const files = walk(ROOT);
+for (const file of files) {
+  const post = postInfo(file);
+  if (post) TITLES.set(post.url, pickTitle(fs.readFileSync(file, 'utf8'), post.slug).title);
+}
 const posts = [];
 for (const file of files) {
-  const rel = path.relative(ROOT, file).split(path.sep).join('/');
   const html = transform(fs.readFileSync(file, 'utf8'), file);
   writeIfChanged(file, html);
-  if (!/^\d{4}\/\d\d\/\d\d\//.test(rel)) continue;
+  const post = postInfo(file);
+  if (!post) continue;
+  const { rel, slug, url } = post;
   const start = html.indexOf(BODY_OPEN);
   const get = re => decode((html.match(re) || [])[1] || '');
-  const slug = rel.split('/').slice(3, -1).join('/');
-  const heading = toText((html.slice(start).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
-  const title = get(/<meta property="og:title" content="([^"]*)"/);
   posts.push({
     slug,
-    // 标题只是文件名式的一个英文词时，目录里改用正文的大标题
-    label: (/^[\x21-\x7e]*$/.test(title) && heading) || title || slug,
+    url,
+    title: TITLES.get(url),
     categories: [...html.slice(0, start).matchAll(/rel="index"><span itemprop="name">([^<]*)</g)].map(m => decode(m[1])),
-    title: title || slug,
-    url: '/' + rel.replace(/index\.html$/, '').split('/').map(encodeURIComponent).join('/'),
     date: rel.slice(0, 10).replace(/\//g, '-'),
     modified: get(/article:modified_time" content="([^"]*)"/).slice(0, 10),
     tags: [...html.matchAll(/<a href="[^"]*" rel="tag"># ([^<]*)</g)].map(m => decode(m[1])),
@@ -218,7 +278,7 @@ for (const file of files) {
   });
 }
 posts.sort((a, b) => b.url.localeCompare(a.url));
-writeIfChanged(at('search.json'), JSON.stringify(posts.map(({ title, url, date, tags, text }) => ({ title, url, date, tags, text }))));
+writeIfChanged(at('search.json'), JSON.stringify(posts.map(({ title, slug, url, date, tags, text }) => ({ title, slug, url, date, tags, text }))));
 
 // 首页：按主题分组的目录
 const groups = GROUPS.map(g => ({ ...g, posts: posts.filter(p => groupOf(p) === g) })).filter(g => g.posts.length);
@@ -232,7 +292,7 @@ ${groups.map(g => `    <a href="#${g.id}">${g.name}<span>${g.posts.length}</span
 ${groups.map(g => `  <section class="home-group" id="${g.id}">
     <h2>${g.name}</h2>
     <ul>
-${g.posts.map(p => `      <li><a href="${escape(p.url)}">${escape(p.label)}</a><time datetime="${p.date}">${p.date}</time></li>`).join('\n')}
+${g.posts.map(p => `      <li><a href="${escape(p.url)}">${escape(p.title)}</a><time datetime="${p.date}">${p.date}</time></li>`).join('\n')}
     </ul>
   </section>`).join('\n')}
 </div>
