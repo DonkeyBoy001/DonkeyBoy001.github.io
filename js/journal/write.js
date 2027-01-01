@@ -2,6 +2,7 @@
 import { OWNER, PRIVATE_REPO, PUBLIC_REPO, PUBLIC_BRANCH } from './config.js';
 import { Store, ConflictError } from './github.js';
 import { render, byDate } from './markdown.js';
+import { readMarkdown } from './import.js';
 import { hasVault, clearVault, lock, unlock } from './vault.js';
 
 const AUTOSAVE_DELAY = 5000;
@@ -9,6 +10,7 @@ const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const localTime = (d = new Date()) =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const newId = (d = new Date()) => `${localTime(d).replace(/\D/g, '')}${pad(d.getSeconds())}`;
 
 let stores; // { private, public }
 let entries = [];
@@ -147,7 +149,7 @@ function refreshButtons() {
   $('publish').classList.toggle('primary', !isPublic);
   $('delete').hidden = !updated;
   for (const id of ['save', 'publish', 'delete']) $(id).disabled = busy;
-  $('new').disabled = busy;
+  $('new').disabled = $('upload').disabled = busy;
 }
 
 function closeEditor() {
@@ -188,9 +190,75 @@ async function open(entry) {
 $('new').addEventListener('click', () => {
   if (!leaveOk()) return;
   const now = new Date();
-  const id = `${localTime(now).replace(/\D/g, '')}${pad(now.getSeconds())}`;
-  edit({ id, isPublic: false, title: '', date: localTime(now) }, '');
+  edit({ id: newId(now), isPublic: false, title: '', date: localTime(now) }, '');
   $('title').focus();
+});
+
+/* ---------- 上传 Markdown ---------- */
+
+async function upload(files) {
+  if (!files.length || !leaveOk()) return;
+  const say = text => { $('list-status').textContent = text; };
+  const chosen = files.filter(f => /\.(md|markdown|txt)$/i.test(f.name));
+  if (!chosen.length) return say('请选择 .md 文件。');
+  closeEditor();
+  busy = true;
+  $('new').disabled = $('upload').disabled = true;
+  say(`正在上传 ${chosen.length} 个文件…`);
+  try {
+    const stamp = newId() + String(Date.now() % 1000).padStart(3, '0'); // 连着上传也不会重号
+    const updated = new Date().toISOString();
+    const seen = new Set(entries.map(e => `${e.date} ${e.title}`));
+    const items = [];
+    const notes = [];
+    for (const [i, file] of chosen.entries()) {
+      const { title, date, body, localImages } = await readMarkdown(file);
+      const entry = { id: `${stamp}-${i + 1}`, title, date: date || localTime(new Date(file.lastModified)), updated };
+      const key = `${entry.date} ${title}`;
+      if (!body.trim()) notes.push(`“${file.name}”是空的，已跳过。`);
+      else if (seen.has(key)) notes.push(`“${title}”已经有了，已跳过。`);
+      else {
+        seen.add(key);
+        items.push({ entry, body });
+        if (localImages) notes.push(`“${title}”里有 ${localImages} 张图片存在你的电脑上，网页里显示不出来。`);
+      }
+    }
+    if (files.length > chosen.length) notes.push(`${files.length - chosen.length} 个不是 Markdown 的文件已跳过。`);
+    if (items.length) {
+      await stores.private.add(items);
+      entries.push(...items.map(({ entry }) => ({ ...entry, isPublic: false })));
+    }
+    say([items.length ? `已生成 ${items.length} 篇私密日志。` : '没有生成新日志。', ...notes].join('\n'));
+    if (items.length === 1) edit(entries.find(e => e.id === items[0].entry.id), items[0].body);
+  } catch (e) {
+    say(`没有上传成功：${explain(e)}`);
+  }
+  busy = false;
+  $('new').disabled = $('upload').disabled = false;
+  if (current) refreshButtons();
+  renderList();
+}
+
+$('upload').addEventListener('click', () => $('files').click());
+$('files').addEventListener('change', () => {
+  const files = [...$('files').files];
+  $('files').value = ''; // 同一个文件改过后可以再选一次
+  upload(files);
+});
+
+// 整个页面都能接住拖进来的文件，免得浏览器直接打开它而丢掉正在写的内容
+const hasFiles = e => e.dataTransfer?.types.includes('Files');
+document.addEventListener('dragover', e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  $('app').classList.add('dropping');
+});
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) $('app').classList.remove('dropping'); });
+document.addEventListener('drop', e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  $('app').classList.remove('dropping');
+  if (stores) upload([...e.dataTransfer.files]);
 });
 
 $('back').addEventListener('click', () => { if (leaveOk()) closeEditor(); });
@@ -285,7 +353,7 @@ $('delete').addEventListener('click', async () => {
     await stores.private.remove(current.id);
     entries = entries.filter(e => e.id !== current.id);
     busy = false;
-    $('new').disabled = false;
+    $('new').disabled = $('upload').disabled = false;
     closeEditor();
   } catch (e) {
     busy = false;
