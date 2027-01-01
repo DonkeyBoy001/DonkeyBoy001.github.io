@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RqQIl9CO4fLhpZdbFU6RwzTmZusV1/uuEZEg5Gr2QrY='; style-src 'self'; connect-src https://api.github.com; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LHCh9cs7JBiloIoC27fsYModnzSQvjiENFx1Kr5Skzo='; style-src 'self'; connect-src https://api.github.com; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/custom.css">
   <link rel="stylesheet" href="/css/write.css">
-  <script>try{var t=localStorage.getItem('theme'),s=localStorage.getItem('scene')}catch(e){}var d=document.documentElement.dataset;d.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.scene=d.theme=='dark'?'stars':s=='sea'?'sea':'leaves'</script>
+  <script>try{var b=localStorage.getItem('background')}catch(e){}var h=new Date().getHours(),d=document.documentElement.dataset;d.scene=/^(leaves|sea|stars)$/.test(b)?b:h<6||h>17?'stars':h<12?'leaves':'sea';d.theme=d.scene=='stars'?'dark':'light'</script>
 </head>
 <body class="write">
   <noscript><p class="gate">这个页面需要开启 JavaScript。</p></noscript>

@@ -3,9 +3,23 @@
   'use strict';
 
   const root = document.documentElement;
-  const SCENES = [['leaves', '树影'], ['sea', '海边'], ['stars', '黑夜星空']];
+  const SCENES = [['auto', '自动', '随时间变化'], ['leaves', '树影', '6 点起'], ['sea', '海边', '12 点起'], ['stars', '黑夜星空', '18 点起']];
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* 隐私模式 */ } };
+  let choice = 'auto';
+  try { choice = localStorage.getItem('background') || 'auto'; } catch (e) { /* 隐私模式 */ }
   try { root.dataset.backdrop = localStorage.getItem('backdrop') || 'on'; } catch (e) { /* 隐私模式 */ }
+
+  // 自动：早上树影，下午海边，晚上星空。页面打开前的判断在 tools/optimize.js 的 themeScript
+  const sceneNow = () => {
+    const hour = new Date().getHours();
+    return hour < 6 || hour > 17 ? 'stars' : hour < 12 ? 'leaves' : 'sea';
+  };
+  const apply = () => {
+    const scene = choice === 'auto' ? sceneNow() : choice;
+    if (root.dataset.scene === scene) return;
+    root.dataset.scene = scene;
+    root.dataset.theme = scene === 'stars' ? 'dark' : 'light'; // 星空就是深色模式
+  };
 
   const layer = document.createElement('div');
   layer.className = 'backdrop';
@@ -28,15 +42,15 @@
   menu.hidden = true;
   menu.setAttribute('role', 'menu');
   menu.setAttribute('aria-label', '切换背景');
-  menu.innerHTML = SCENES.map(([id, name]) =>
-    `<button type="button" role="menuitemradio" data-scene-id="${id}"><span class="swatch ${id}"></span>${name}</button>`).join('')
+  menu.innerHTML = SCENES.map(([id, name, hint]) =>
+    `<button type="button" role="menuitemradio" data-scene-id="${id}"><span class="swatch ${id}"></span>${name}<small>${hint}</small></button>`).join('')
     + '<button type="button" role="menuitem" class="motion"></button>';
   const motion = menu.querySelector('.motion');
   const items = [...menu.children];
 
   const render = () => {
     for (const item of items) {
-      if (item !== motion) item.setAttribute('aria-checked', item.dataset.sceneId === root.dataset.scene);
+      if (item !== motion) item.setAttribute('aria-checked', item.dataset.sceneId === choice);
     }
     motion.textContent = root.dataset.backdrop === 'off' ? '让背景动起来' : '让背景静止';
     toggle.setAttribute('aria-expanded', !menu.hidden);
@@ -55,11 +69,9 @@
       root.dataset.backdrop = root.dataset.backdrop === 'off' ? 'on' : 'off';
       save('backdrop', root.dataset.backdrop);
     } else {
-      const scene = item.dataset.sceneId;
-      root.dataset.scene = scene;
-      root.dataset.theme = scene === 'stars' ? 'dark' : 'light'; // 星空就是深色模式
-      save('theme', root.dataset.theme);
-      if (scene !== 'stars') save('scene', scene);
+      choice = item.dataset.sceneId;
+      save('background', choice);
+      apply();
     }
     render();
   });
@@ -78,6 +90,10 @@
   document.addEventListener('click', e => {
     if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) open(false);
   });
+
+  // 换页或切回这个标签页时再看一次时间，不在阅读途中突然换背景
+  document.addEventListener('pjax:success', apply);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) apply(); });
 
   render();
   document.body.append(toggle, menu);
