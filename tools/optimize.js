@@ -164,6 +164,7 @@ function linkTitles(html) {
 
 // AI 助手：标题下面的总结和朗读。总结写在 summaries.json 里，键是文章的 slug；没有总结的文章只显示朗读
 const SUMMARIES = JSON.parse(fs.readFileSync(path.join(__dirname, 'summaries.json'), 'utf8'));
+const ASK = false; // “问 AI”按钮的开关，后台在 tools/ask-api，测试通过后改成 true
 const ASSISTANT = /<section class="note-assistant"[\s\S]*?<\/section>\n/;
 function addAssistant(html, slug) {
   const start = html.indexOf(BODY_OPEN);
@@ -172,13 +173,18 @@ function addAssistant(html, slug) {
   const button = (action, icon, label, extra = '') =>
     `<button type="button" data-action="${action}"${extra}><i class="fa ${icon}"></i>${label}</button>`;
   return html.slice(0, start) + `<section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions">${note ? button('summary', 'fa-wand-magic-sparkles', 'AI 总结', ' aria-expanded="false" aria-controls="note-summary"') : ''}${button('read', 'fa-volume-high', '朗读全文')}</div>${note ? `
+<div class="note-assistant-actions">${note ? button('summary', 'fa-wand-magic-sparkles', 'AI 总结', ' aria-expanded="false" aria-controls="note-summary"') : ''}${button('read', 'fa-volume-high', '朗读全文')}${ASK ? button('ask', 'fa-comment-dots', '问 AI', ' aria-expanded="false" aria-controls="note-ask"') : ''}</div>${note ? `
 <div class="note-summary" id="note-summary" hidden>
 <div class="note-summary-text"><p>${escape(note.summary)}</p>
 <ul>
 ${note.points.map(p => `<li>${escape(p)}</li>`).join('\n')}
 </ul></div>
 <div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small>${button('read-summary', 'fa-volume-high', '朗读总结')}</div>
+</div>` : ''}${ASK ? `
+<div class="note-ask" id="note-ask" hidden>
+<div class="note-ask-log" aria-live="polite"></div>
+<form><textarea name="question" rows="2" maxlength="500" required aria-label="你的问题" placeholder="关于这篇笔记，想问什么？"></textarea><button type="submit">提问</button></form>
+<small>问题会发给 AI 处理，请不要写隐私内容。回答可能有错，以原文为准。</small>
 </div>` : ''}
 </section>
 ` + html.slice(start);

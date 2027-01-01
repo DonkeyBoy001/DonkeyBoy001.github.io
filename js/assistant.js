@@ -1,4 +1,4 @@
-/* 文章页的 AI 助手。总结在生成网页时已经写进页面，朗读用浏览器自带的语音，都不需要密钥 */
+/* 文章页的 AI 助手。总结在生成网页时已经写进页面，朗读用浏览器自带的语音。提问会发给 tools/ask-api 里的后台 */
 (function() {
   'use strict';
 
@@ -228,6 +228,92 @@
     play();
   }
 
+  const ASK_API = 'https://reading-notes-ask.vercel.app/api/ask';
+  let asking = null; // 正在进行的提问，换文章时取消
+
+  function bubble(log, kind, text) {
+    const el = document.createElement('p');
+    el.className = `note-ask-${kind}`;
+    el.textContent = text;
+    log.append(el);
+    return el;
+  }
+
+  // 后台每行返回一个 JSON：{text}、{done} 或 {error}
+  async function readAnswer(response, onLine) {
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let rest = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      rest += decoder.decode(value, { stream: !done });
+      const lines = rest.split('\n');
+      rest = lines.pop();
+      lines.filter(Boolean).forEach(line => onLine(JSON.parse(line)));
+      if (done) return;
+    }
+  }
+
+  async function ask(form) {
+    const question = form.question.value.trim();
+    if (!question || asking) return;
+    const log = form.parentElement.querySelector('.note-ask-log');
+    const submit = form.querySelector('button');
+    const history = form.askHistory ||= [];
+    const control = asking = new AbortController();
+    submit.disabled = true;
+    bubble(log, 'question', question);
+    const reply = bubble(log, 'answer', '正在想…');
+    let answer = '';
+    let problem = '';
+    let finished = false;
+    try {
+      const response = await fetch(ASK_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ page: location.pathname, question, history: history.slice(-3) }),
+        signal: control.signal
+      });
+      if (!response.ok) {
+        problem = (await response.json().catch(() => ({}))).error || '提问功能暂时不可用，请稍后再试。';
+      } else {
+        form.question.value = '';
+        await readAnswer(response, line => {
+          if (line.text) reply.textContent = answer += line.text;
+          if (line.error) problem = line.error;
+          if (line.done) finished = true;
+          if (line.cut) problem = '回答太长，后面的没有显示。';
+        });
+        if (!finished && !problem) problem = '回答中断了，请再试一次。';
+        const left = Number(response.headers.get('X-Questions-Left'));
+        if (finished && left <= 3) bubble(log, 'note', left ? `还可以问 ${left} 次。` : '这是目前最后一次提问，次数用完了。');
+      }
+    } catch (e) {
+      if (control.signal.aborted) return;
+      problem = answer ? '回答中断了，请再试一次。' : '连不上提问服务，请检查网络后再试。';
+    } finally {
+      if (asking === control) asking = null;
+      submit.disabled = false;
+    }
+    if (!answer) reply.remove();
+    if (problem) bubble(log, 'error', problem);
+    if (finished && answer) history.push({ question, answer });
+  }
+
+  document.addEventListener('submit', e => {
+    const form = e.target.closest('.note-ask form');
+    if (!form) return;
+    e.preventDefault();
+    ask(form);
+  });
+  // 回车提交，Shift+回车换行；用输入法选字时的回车不算
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229 || !e.target.closest('.note-ask textarea')) return;
+    e.preventDefault();
+    ask(e.target.form);
+  });
+  document.addEventListener('pjax:send', () => { if (asking) asking.abort(); asking = null; });
+
   // 文章会无刷新切换，所以在 document 上统一监听
   document.addEventListener('click', e => {
     const action = e.target.closest('.note-assistant [data-action]');
@@ -236,6 +322,11 @@
     if (action.dataset.action === 'summary') {
       panel.hidden = !panel.hidden;
       action.setAttribute('aria-expanded', String(!panel.hidden));
+    } else if (action.dataset.action === 'ask') {
+      const box = document.getElementById('note-ask');
+      box.hidden = !box.hidden;
+      action.setAttribute('aria-expanded', String(!box.hidden));
+      if (!box.hidden) box.querySelector('textarea').focus();
     } else {
       read(action.dataset.action === 'read' ? document.querySelector('.post-body') : panel.querySelector('.note-summary-text'));
     }

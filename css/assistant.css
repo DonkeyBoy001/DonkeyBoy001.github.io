@@ -39,7 +39,8 @@
   display: none;
 }
 
-.note-summary {
+.note-summary,
+.note-ask {
   background: var(--content-bg-color);
   border: 1px solid var(--line-color);
   border-radius: 10px;
@@ -71,6 +72,58 @@
 .note-summary-foot small {
   color: var(--muted-color);
   font-size: 0.8125rem;
+}
+
+.note-ask form {
+  align-items: flex-end;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.note-ask textarea {
+  background: var(--body-bg-color);
+  border: 1px solid var(--line-color);
+  border-radius: 6px;
+  color: var(--text-color);
+  flex: 1;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-width: 0;
+  padding: 8px 12px;
+  resize: vertical;
+}
+
+.note-ask button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.note-ask small,
+.note-ask-note {
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+}
+
+.note-ask-log p {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.note-ask-log .note-ask-question {
+  background: var(--card-bg-color);
+  border-radius: 10px;
+  margin-left: auto;
+  max-width: 85%;
+  padding: 8px 14px;
+  width: fit-content;
+}
+
+.note-ask-log .note-ask-error {
+  border-left: 3px solid currentColor;
+  padding-left: 12px;
 }
 
 .note-reading {
@@ -111,7 +164,8 @@
 }
 
 @media (max-width: 767px) {
-  .note-summary {
+  .note-summary,
+  .note-ask {
     padding: 16px;
   }
 
