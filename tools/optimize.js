@@ -238,6 +238,15 @@ function transform(html, file) {
   if (!html.includes('/js/site.js')) {
     html = html.replace('<script src="/js/comments.js">', '<script src="/js/site.js"></script><script src="/js/comments.js">');
   }
+  // 网页字体和动态背景
+  if (!html.includes('/css/backdrop.css')) {
+    html = html.replace('<link rel="stylesheet" href="/css/custom.css">', `<link rel="preload" href="/css/fonts/serif-titles.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/backdrop.css">`);
+  }
+  if (!html.includes('/js/backdrop.js')) {
+    html = html.replace('<script src="/js/site.js"></script>', '<script src="/js/site.js"></script><script src="/js/backdrop.js"></script>');
+  }
   return html;
 }
 
