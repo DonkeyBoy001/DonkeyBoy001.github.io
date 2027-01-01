@@ -89,6 +89,7 @@
 <link rel="preload" href="/css/fonts/serif-titles.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/custom.css">
 <link rel="stylesheet" href="/css/backdrop.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -312,7 +313,22 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>This is my theoretical note about transformer.</p>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>Transformer 的原理笔记，以机器翻译为例，从词向量讲到多头注意力。</p>
+<ul>
+<li>编码器由自注意力和前馈网络组成，每一层都带残差和归一化</li>
+<li>词的表示从独热编码发展到 Word2Vec，再到能区分多义词的 ELMo</li>
+<li>自注意力里的 Q、K、V 都来自同一个输入，用相似度决定该关注哪些词</li>
+<li>RNN 处理长句会丢失远处信息，也不能并行，注意力解决了这两个问题</li>
+<li>解码时用掩码遮住后面的词，避免提前看到答案</li>
+<li>位置编码用正弦和余弦补上词的顺序</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><p>This is my theoretical note about transformer.</p>
 <span id="more"></span>
 <p>The transformer is the stack of attention.</p>
 <p><img loading="lazy" decoding="async" src="https://f005.backblazeb2.com/file/joejoejoe9527123/2024-04-02-image-20240330011246402.png" alt></p>
@@ -1044,7 +1060,7 @@ P(cat | the)  = \frac{count(the, cat) + 1}{count(the) + |V|} = \frac{1 + 1}{2 + 
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

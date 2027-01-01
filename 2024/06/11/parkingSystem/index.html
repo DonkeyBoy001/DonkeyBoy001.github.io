@@ -51,6 +51,7 @@
 <link rel="preload" href="/css/fonts/serif-titles.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/custom.css">
 <link rel="stylesheet" href="/css/backdrop.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -270,7 +271,21 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><span id="more"></span>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>停车场预订系统的设计题解答。</p>
+<ul>
+<li>需求是预订、付款、停车，三种车位，预订未到仍收首日费用</li>
+<li>按每天 5 万次预订估算，两年约 292 MB</li>
+<li>选关系型数据库，因为强一致性可以避免重复预订</li>
+<li>请求依次经过 CDN、限流、负载均衡和 API 网关，再到预订或交易服务</li>
+<li>付款通过消息队列异步处理</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><span id="more"></span>
 <h2 id="system-requirements"><a class="markdownIt-Anchor" href="#system-requirements"></a> System Requirements</h2>
 <ol>
 <li>User can reserve a parking spot.</li>
@@ -546,7 +561,7 @@
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

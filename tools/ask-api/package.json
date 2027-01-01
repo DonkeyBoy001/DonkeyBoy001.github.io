@@ -1,0 +1,11 @@
+{
+  "name": "reading-notes-ask",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "@vercel/blob": "3.0.1",
+    "ai": "7.1.23"
+  }
+}

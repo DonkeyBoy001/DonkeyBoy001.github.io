@@ -52,6 +52,7 @@
 <link rel="preload" href="/css/fonts/serif-titles.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/custom.css">
 <link rel="stylesheet" href="/css/backdrop.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -271,7 +272,21 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><span id="more"></span>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>操作系统基础：进程、线程、协程、I/O 和进程间通信。</p>
+<ul>
+<li>进程是资源管理的单位，线程是执行的单位，用高速公路和汽车来类比</li>
+<li>协程在用户态切换，开销更小，适合 I/O 密集的任务</li>
+<li>同步 I/O 要等待完成，异步 I/O 完成后再通知</li>
+<li>进程间通信有管道、消息队列、共享内存、信号量、信号和 Socket</li>
+<li>共享内存最快，但会有冲突，需要信号量来保护</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><span id="more"></span>
 <h2 id="process-and-thread"><a class="markdownIt-Anchor" href="#process-and-thread"></a> Process and Thread</h2>
 <p>进程 Process ： The Basic Unit of Resource Management.</p>
 <p>线程 Thread： he basic unit of program execution.</p>
@@ -613,7 +628,7 @@
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   
