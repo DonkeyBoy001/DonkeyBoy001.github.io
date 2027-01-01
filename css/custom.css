@@ -350,6 +350,36 @@ a.read-more {
   margin-top: 40px;
 }
 
+/* 评论 */
+.note-comments {
+  margin-top: 56px;
+}
+
+.note-comments h2 {
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+
+.note-comments p {
+  color: var(--muted-color);
+  font-size: 0.875rem;
+  margin: 0 0 16px;
+}
+
+.note-comments iframe {
+  border: 0;
+  color-scheme: light dark;
+  display: block;
+  min-height: 300px;
+  width: 100%;
+}
+
+@media print {
+  .note-comments {
+    display: none;
+  }
+}
+
 /* 归档、标签、分类 */
 .posts-collapse .post-content .post-header {
   border-bottom-color: var(--line-color);
