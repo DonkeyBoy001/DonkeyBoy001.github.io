@@ -67,7 +67,9 @@
 }
 
 .bar { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; }
+#list-status { white-space: pre-line; }
 #list-status:empty { display: none; }
+#app.dropping { outline: 3px dashed var(--link-hover-color); outline-offset: -8px; }
 #empty, #list-status, #state, .save-status { color: var(--muted-color); font-size: 0.875rem; }
 #entries { list-style: none; margin: 16px 0 0; padding: 0; }
 

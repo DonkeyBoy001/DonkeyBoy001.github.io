@@ -48,11 +48,13 @@
     <aside>
       <div class="bar">
         <button type="button" id="new" class="primary">写新日志</button>
+        <button type="button" id="upload">上传 Markdown</button>
+        <input id="files" type="file" accept=".md,.markdown,.txt,text/markdown" multiple hidden>
         <a href="/journal/">看日志页</a>
         <button type="button" id="logout" class="link">退出</button>
       </div>
       <p id="list-status" role="status"></p>
-      <p id="empty">还没有日志，点“写新日志”开始。</p>
+      <p id="empty">还没有日志，点“写新日志”开始，或把 .md 文件拖进来。</p>
       <ul id="entries"></ul>
     </aside>
     <main id="editor" hidden>
