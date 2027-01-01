@@ -258,9 +258,9 @@
     
     
     <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button><button type="button" data-action="ask" aria-expanded="false" aria-controls="note-ask"><i class="fa fa-comment-dots"></i>问 AI</button></div>
 <div class="note-summary" id="note-summary" hidden>
-<div class="note-summary-text"><p>《埃隆·马斯克传》摘录，讲他如何工作、冒险和管理公司。</p>
+<div class="note-summary-text" aria-live="polite"><p>《埃隆·马斯克传》摘录，讲他如何工作、冒险和管理公司。</p>
 <ul>
 <li>童年和父亲的影响，让他做决定时很少被恐惧控制</li>
 <li>从 Zip2、X.com 到 SpaceX 和特斯拉，一直要求团队全力投入</li>
@@ -270,6 +270,11 @@
 <li>后半部分讲人工智能、星舰、Neuralink 和收购推特</li>
 </ul></div>
 <div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+<div class="note-ask" id="note-ask" hidden>
+<div class="note-ask-log" aria-live="polite"></div>
+<form><textarea name="question" rows="2" maxlength="500" required aria-label="你的问题" placeholder="关于这篇笔记，想问什么？"></textarea><button type="submit">提问</button></form>
+<small>问题会发给 AI 处理，请不要写隐私内容。回答可能有错，以原文为准。</small>
 </div>
 </section>
 <div class="post-body" itemprop="articleBody"><span id="more"></span>

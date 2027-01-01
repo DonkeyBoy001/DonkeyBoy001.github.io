@@ -1,4 +1,4 @@
-/* 文章页的 AI 助手。总结在生成网页时已经写进页面，朗读用浏览器自带的语音。提问会发给 tools/ask-api 里的后台 */
+/* 文章页的 AI 助手。总结大多已经写进页面，新笔记的总结和提问由 tools/ask-api 里的后台处理；朗读用浏览器自带的语音 */
 (function() {
   'use strict';
 
@@ -228,7 +228,37 @@
     play();
   }
 
-  const ASK_API = 'https://reading-notes-ask.vercel.app/api/ask';
+  const API = 'https://reading-notes-ask.vercel.app/api';
+
+  // 新笔记还没有写好的总结，第一次点开时让后台生成，之后后台会一直记住
+  async function loadSummary(panel) {
+    const box = panel.querySelector('.note-summary-text');
+    const again = panel.querySelector('[data-action=read-summary]');
+    if (!('remote' in panel.dataset) || panel.dataset.remote === 'loading') return;
+    panel.dataset.remote = 'loading';
+    again.disabled = true;
+    const show = text => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      box.replaceChildren(p);
+    };
+    show('正在生成总结，大约需要几秒…');
+    try {
+      const response = await fetch(`${API}/summary?page=${encodeURIComponent(decodeURI(location.pathname))}`);
+      const note = await response.json();
+      if (!response.ok) throw new Error(note.error);
+      show(note.summary);
+      const list = document.createElement('ul');
+      list.append(...note.points.map(point => Object.assign(document.createElement('li'), { textContent: point })));
+      box.append(list);
+      again.disabled = false;
+      delete panel.dataset.remote;
+    } catch (e) {
+      show(/[\u4e00-\u9fff]/.test(e.message) ? e.message : '总结没有生成成功，请稍后再点一次。');
+      panel.dataset.remote = '';
+    }
+  }
+
   let asking = null; // 正在进行的提问，换文章时取消
 
   function bubble(log, kind, text) {
@@ -268,7 +298,7 @@
     let problem = '';
     let finished = false;
     try {
-      const response = await fetch(ASK_API, {
+      const response = await fetch(`${API}/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ page: location.pathname, question, history: history.slice(-3) }),
@@ -322,6 +352,7 @@
     if (action.dataset.action === 'summary') {
       panel.hidden = !panel.hidden;
       action.setAttribute('aria-expanded', String(!panel.hidden));
+      if (!panel.hidden) loadSummary(panel);
     } else if (action.dataset.action === 'ask') {
       const box = document.getElementById('note-ask');
       box.hidden = !box.hidden;

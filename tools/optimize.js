@@ -162,30 +162,33 @@ function linkTitles(html) {
     });
 }
 
-// AI 助手：标题下面的总结和朗读。总结写在 summaries.json 里，键是文章的 slug；没有总结的文章只显示朗读
+// AI 助手：标题下面的总结和朗读。总结写在 summaries.json 里，键是文章的 slug；
+// 没写的由后台 tools/ask-api 在第一次点开时自动生成，太短的笔记只显示朗读
 const SUMMARIES = JSON.parse(fs.readFileSync(path.join(__dirname, 'summaries.json'), 'utf8'));
-const ASK = false; // “问 AI”按钮的开关，后台在 tools/ask-api，测试通过后改成 true
+const MIN_SUMMARY = 100;
 const ASSISTANT = /<section class="note-assistant"[\s\S]*?<\/section>\n/;
 function addAssistant(html, slug) {
   const start = html.indexOf(BODY_OPEN);
-  if (start < 0 || !toText(html.slice(start, html.indexOf('<footer class="post-footer">', start)))) return html;
+  const text = start < 0 ? '' : toText(html.slice(start, html.indexOf('<footer class="post-footer">', start)));
+  if (!text) return html;
   const note = Object.hasOwn(SUMMARIES, slug) && SUMMARIES[slug];
+  const summary = note || text.length >= MIN_SUMMARY;
   const button = (action, icon, label, extra = '') =>
     `<button type="button" data-action="${action}"${extra}><i class="fa ${icon}"></i>${label}</button>`;
   return html.slice(0, start) + `<section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions">${note ? button('summary', 'fa-wand-magic-sparkles', 'AI 总结', ' aria-expanded="false" aria-controls="note-summary"') : ''}${button('read', 'fa-volume-high', '朗读全文')}${ASK ? button('ask', 'fa-comment-dots', '问 AI', ' aria-expanded="false" aria-controls="note-ask"') : ''}</div>${note ? `
-<div class="note-summary" id="note-summary" hidden>
-<div class="note-summary-text"><p>${escape(note.summary)}</p>
+<div class="note-assistant-actions">${summary ? button('summary', 'fa-wand-magic-sparkles', 'AI 总结', ' aria-expanded="false" aria-controls="note-summary"') : ''}${button('read', 'fa-volume-high', '朗读全文')}${button('ask', 'fa-comment-dots', '问 AI', ' aria-expanded="false" aria-controls="note-ask"')}</div>${summary ? `
+<div class="note-summary" id="note-summary"${note ? '' : ' data-remote'} hidden>
+<div class="note-summary-text" aria-live="polite">${note ? `<p>${escape(note.summary)}</p>
 <ul>
 ${note.points.map(p => `<li>${escape(p)}</li>`).join('\n')}
-</ul></div>
+</ul>` : ''}</div>
 <div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small>${button('read-summary', 'fa-volume-high', '朗读总结')}</div>
-</div>` : ''}${ASK ? `
+</div>` : ''}
 <div class="note-ask" id="note-ask" hidden>
 <div class="note-ask-log" aria-live="polite"></div>
 <form><textarea name="question" rows="2" maxlength="500" required aria-label="你的问题" placeholder="关于这篇笔记，想问什么？"></textarea><button type="submit">提问</button></form>
 <small>问题会发给 AI 处理，请不要写隐私内容。回答可能有错，以原文为准。</small>
-</div>` : ''}
+</div>
 </section>
 ` + html.slice(start);
 }
@@ -468,6 +471,6 @@ writeIfChanged(at('write/index.html'), fs.readFileSync(path.join(__dirname, 'wri
   .replace('{{themeScript}}', () => themeScript));
 
 const missing = posts.filter(p => p.text && !Object.hasOwn(SUMMARIES, p.slug)).map(p => p.slug);
-if (missing.length) console.log(`还没有 AI 总结：${missing.join('、')}`);
+if (missing.length) console.log(`总结由后台自动生成：${missing.join('、')}`);
 if (autoRelated.length) console.log(`自动挑选的相关笔记：\n${autoRelated.map(line => '  ' + line).join('\n')}`);
 console.log(`处理了 ${files.length} 个页面，索引了 ${posts.length} 篇文章`);

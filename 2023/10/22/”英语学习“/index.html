@@ -273,9 +273,9 @@
     
     
     <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button><button type="button" data-action="ask" aria-expanded="false" aria-controls="note-ask"><i class="fa fa-comment-dots"></i>问 AI</button></div>
 <div class="note-summary" id="note-summary" hidden>
-<div class="note-summary-text"><p>自学英语的完整路线：硬学、大量输入、循序渐进。</p>
+<div class="note-summary-text" aria-live="polite"><p>自学英语的完整路线：硬学、大量输入、循序渐进。</p>
 <ul>
 <li>听力从熟悉的简单美剧开始，不追求全懂，再升级到播客</li>
 <li>精听要逐句听写并和原文对照</li>
@@ -284,6 +284,11 @@
 <li>把目标拆小，让进度看得见，日拱一卒</li>
 </ul></div>
 <div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+<div class="note-ask" id="note-ask" hidden>
+<div class="note-ask-log" aria-live="polite"></div>
+<form><textarea name="question" rows="2" maxlength="500" required aria-label="你的问题" placeholder="关于这篇笔记，想问什么？"></textarea><button type="submit">提问</button></form>
+<small>问题会发给 AI 处理，请不要写隐私内容。回答可能有错，以原文为准。</small>
 </div>
 </section>
 <div class="post-body" itemprop="articleBody"><p><strong>学习啥都想问问有没有捷径。我有一条捷径，那条捷径就是硬学、不多想、不扯淡、不放弃。不追求全部看懂的意义就在于，一开始学习的时候，我们追求的是尽量多地看美剧，看越多越好，量上去了自然而然水平就会上去。</strong></p>
