@@ -283,6 +283,25 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.home-drafts {
+  margin-top: 44px;
+}
+
+.home-drafts summary {
+  color: var(--muted-color);
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.home-drafts summary:hover {
+  color: var(--link-hover-color);
+}
+
+.home-drafts summary span {
+  font-size: 0.8125rem;
+  margin-left: 6px;
+}
+
 /* 分页列表 */
 .main-inner.index .post-block {
   border-bottom: 1px solid var(--line-color);

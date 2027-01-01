@@ -99,6 +99,11 @@ function fixImages(html, pageDir) {
     const found = resolveImage(src, pageDir);
     return found ? (host ? SITE_URL : '') + found : all;
   });
+  // 图床上的图片已经搬到 images/notes/，按文件名对应
+  html = html.replace(/https:\/\/(?:p\.ipic\.vip|f005\.backblazeb2\.com)\/[^"\s<>]+?\.(?:png|jpe?g|gif|webp)(?=")/gi, (src, at) => {
+    const found = resolveImage(src, pageDir);
+    return found ? (html.slice(0, at).endsWith('content="') ? SITE_URL : '') + found : src;
+  });
   // 只存在于本机、网站里找不到的图片，页面上只会显示裂图
   html = html.replace(/<img [^>]*src="\/Users\/[^"]*"[^>]*>/g, '');
   // 内嵌的 base64 图片会拖慢整页，拆成独立文件
@@ -318,6 +323,7 @@ for (const file of files) {
     date: rel.slice(0, 10).replace(/\//g, '-'),
     modified: get(/article:modified_time" content="([^"]*)"/).slice(0, 10),
     tags: [...html.matchAll(/<a href="[^"]*" rel="tag"># ([^<]*)</g)].map(m => decode(m[1])),
+    hasMedia: /<(?:img|video|iframe)\b/.test(html.slice(start, html.indexOf('<footer class="post-footer">', start))),
     text: toText(html.slice(start, html.indexOf('<footer class="post-footer">', start)))
   });
 }
@@ -325,7 +331,13 @@ posts.sort((a, b) => b.url.localeCompare(a.url));
 writeIfChanged(at('search.json'), JSON.stringify(posts.map(({ title, slug, url, date, tags, text }) => ({ title, slug, url, date, tags, text }))));
 
 // 首页：按主题分组的目录
-const groups = GROUPS.map(g => ({ ...g, posts: posts.filter(p => groupOf(p) === g) })).filter(g => g.posts.length);
+// 没有图片、正文又不到 200 字的笔记收进页尾的折叠区，写满以后会自动回到目录
+const isDraft = p => !p.hasMedia && p.text.replace(/\s/g, '').length < 200;
+const drafts = posts.filter(isDraft);
+const groups = GROUPS.map(g => ({ ...g, posts: posts.filter(p => !isDraft(p) && groupOf(p) === g) })).filter(g => g.posts.length);
+const homeList = list => `    <ul>
+${list.map(p => `      <li><a href="${escape(p.url)}">${escape(p.title)}</a><time datetime="${p.date}">${p.date}</time></li>`).join('\n')}
+    </ul>`;
 const home = fs.readFileSync(at('index.html'), 'utf8');
 writeIfChanged(at('index.html'), (home.slice(0, home.indexOf('<div class="main-inner'))
   + `<div class="main-inner home">
@@ -335,10 +347,12 @@ ${groups.map(g => `    <a href="#${g.id}">${g.name}<span>${g.posts.length}</span
   </nav>
 ${groups.map(g => `  <section class="home-group" id="${g.id}">
     <h2>${g.name}</h2>
-    <ul>
-${g.posts.map(p => `      <li><a href="${escape(p.url)}">${escape(p.title)}</a><time datetime="${p.date}">${p.date}</time></li>`).join('\n')}
-    </ul>
-  </section>`).join('\n')}
+${homeList(g.posts)}
+  </section>`).join('\n')}${drafts.length ? `
+  <details class="home-group home-drafts">
+    <summary>还没写完的笔记<span>${drafts.length}</span></summary>
+${homeList(drafts)}
+  </details>` : ''}
 </div>
   ` + home.slice(home.lastIndexOf('</main>')))
   .replace(/<html lang="[^"]*">/, '<html lang="zh-CN">'));
