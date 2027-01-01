@@ -190,8 +190,67 @@ ${note.points.map(p => `<li>${escape(p)}</li>`).join('\n')}
 ` + html.slice(start);
 }
 
+// 相关笔记：列在文章末尾。related.json 里有人工挑选的（键和值都是文章的 slug）；
+// 没写进去的新笔记，按标题、标签、总结和正文的用词自动找最相近的
+const RELATED = JSON.parse(fs.readFileSync(path.join(__dirname, 'related.json'), 'utf8'));
+const RELATED_SECTION = /<section class="note-related[\s\S]*?<\/section>\n\s*/;
+const RELATED_COUNT = 3;
+const RELATED_MIN_TEXT = 250; // 几乎空白的笔记不自动推荐
+const RELATED_MIN_SCORE = 0.05;
+
+function similarPosts(posts) {
+  const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
+  const termsOf = posts.map(p => {
+    const terms = new Map();
+    const note = Object.hasOwn(SUMMARIES, p.slug) ? SUMMARIES[p.slug] : { summary: '', points: [] };
+    for (const [text, weight] of [[[p.title, ...p.tags].join(' '), 3], [[note.summary, ...note.points].join(' '), 3], [p.text, 1]]) {
+      const counts = new Map();
+      for (const { segment, isWordLike } of segmenter.segment(text.toLowerCase())) {
+        if (isWordLike && segment.length > 1 && !/^[\d.]+$/.test(segment)) counts.set(segment, (counts.get(segment) || 0) + 1);
+      }
+      for (const [term, n] of counts) terms.set(term, (terms.get(term) || 0) + weight * (1 + Math.log(n)));
+    }
+    return terms;
+  });
+  const seenIn = new Map();
+  for (const terms of termsOf) for (const term of terms.keys()) seenIn.set(term, (seenIn.get(term) || 0) + 1);
+  const vectors = termsOf.map(terms => {
+    const weighted = [...terms].map(([term, w]) => [term, w * Math.log(posts.length / seenIn.get(term))]);
+    const length = Math.hypot(...weighted.map(([, w]) => w)) || 1;
+    return new Map(weighted.map(([term, w]) => [term, w / length]));
+  });
+  const score = (a, b) => [...vectors[a]].reduce((sum, [term, w]) => sum + w * (vectors[b].get(term) || 0), 0);
+  // 很长的笔记和谁都有点像，减去它的平均相似度，免得到处都推荐它
+  const average = new Map();
+  const averageOf = i => {
+    if (!average.has(i)) average.set(i, posts.reduce((sum, _, j) => sum + (j === i ? 0 : score(i, j)), 0) / Math.max(1, posts.length - 1));
+    return average.get(i);
+  };
+  return post => {
+    const i = posts.indexOf(post);
+    return posts
+      .map((p, j) => ({ p, score: j === i || p.text.length < RELATED_MIN_TEXT ? 0 : (score(i, j) - averageOf(j)) * (groupOf(p) === groupOf(post) ? 1.5 : 1) }))
+      .filter(x => x.score >= RELATED_MIN_SCORE)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, RELATED_COUNT)
+      .map(x => x.p);
+  };
+}
+
+function addRelated(html, related) {
+  const end = html.indexOf('<div class="post-nav">', html.indexOf('<footer class="post-footer">'));
+  if (end < 0 || !related.length) return html;
+  return html.slice(0, end) + `<section class="note-related home-group" lang="zh-CN" aria-labelledby="note-related">
+<h2 id="note-related">相关笔记</h2>
+<ul>
+${related.map(p => `<li><a href="${escape(p.url)}">${escape(p.title)}</a><time datetime="${p.date}">${p.date}</time></li>`).join('\n')}
+</ul>
+</section>
+          ` + html.slice(end);
+}
+
 function transform(html, file) {
-  html = html.replace(ASSISTANT, ''); // 先去掉上次生成的，最后再加回来，不影响下面的判断
+  html = html.replace(ASSISTANT, '').replace(RELATED_SECTION, ''); // 先去掉上次生成的，最后再加回来，不影响下面的判断
   const dropScript = re => { html = html.replace(re, ''); };
 
   // 失效、重复或会挡住正文显示的第三方脚本
@@ -308,13 +367,17 @@ for (const file of files) {
 const posts = [];
 for (const file of files) {
   const html = transform(fs.readFileSync(file, 'utf8'), file);
-  writeIfChanged(file, html);
   const post = postInfo(file);
-  if (!post) continue;
+  if (!post) {
+    writeIfChanged(file, html);
+    continue;
+  }
   const { rel, slug, url } = post;
   const start = html.indexOf(BODY_OPEN);
   const get = re => decode((html.match(re) || [])[1] || '');
   posts.push({
+    file,
+    html,
     slug,
     url,
     title: TITLES.get(url),
@@ -326,6 +389,17 @@ for (const file of files) {
   });
 }
 posts.sort((a, b) => b.url.localeCompare(a.url));
+
+const bySlug = new Map(posts.map(p => [p.slug, p]));
+const similar = similarPosts(posts);
+const autoRelated = [];
+for (const post of posts) {
+  const picked = Object.hasOwn(RELATED, post.slug) && RELATED[post.slug];
+  const related = picked ? picked.map(slug => bySlug.get(slug)).filter(Boolean) : similar(post);
+  if (!picked) autoRelated.push(`${post.slug} → ${related.map(p => p.slug).join('、') || '无'}`);
+  writeIfChanged(post.file, addRelated(post.html, related));
+}
+
 writeIfChanged(at('search.json'), JSON.stringify(posts.map(({ title, slug, url, date, tags, text }) => ({ title, slug, url, date, tags, text }))));
 
 // 首页：按主题分组的目录
@@ -395,4 +469,5 @@ writeIfChanged(at('write/index.html'), fs.readFileSync(path.join(__dirname, 'wri
 
 const missing = posts.filter(p => p.text && !Object.hasOwn(SUMMARIES, p.slug)).map(p => p.slug);
 if (missing.length) console.log(`还没有 AI 总结：${missing.join('、')}`);
+if (autoRelated.length) console.log(`自动挑选的相关笔记：\n${autoRelated.map(line => '  ' + line).join('\n')}`);
 console.log(`处理了 ${files.length} 个页面，索引了 ${posts.length} 篇文章`);
