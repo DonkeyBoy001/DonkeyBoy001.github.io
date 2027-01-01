@@ -23,9 +23,11 @@ async function check({ note, name, text }) {
   return output.block === true;
 }
 
+// 预览部署要登录 Vercel 才能打开，从它自己的页面测试
+const preview = process.env.VERCEL_ENV === 'preview';
 const handle = createCommentsHandler({
-  origin: SITE,
-  secret: process.env.VISITOR_SECRET,
+  origin: preview ? `https://${process.env.VERCEL_URL}` : SITE,
+  secret: preview ? 'preview' : process.env.VISITOR_SECRET,
   password: process.env.COMMENTS_PASSWORD,
   store: commentStore,
   findNote,
