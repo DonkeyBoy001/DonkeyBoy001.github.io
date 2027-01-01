@@ -74,7 +74,7 @@ function setup(extra = {}) {
   const handle = createHandler({
     origins: [SITE], secret: 's', take: createLimiter(memoryStore()),
     findNote: async page => (page === '/a/' ? { title: 'A', text: '正文' } : null),
-    answer: async input => { calls.push(input); input.onText('你'); input.onText('好'); return 'end_turn'; },
+    answer: async input => { calls.push(input); input.onText('你'); input.onText('好'); return 'stop'; },
     ...extra
   });
   const ask = (body, headers) => handle(new Request('https://api.test/api/ask', { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers: { origin: SITE, 'x-real-ip': '1.2.3.4', ...headers } }));
@@ -124,6 +124,6 @@ test('AI 出错或拒绝时给出提示', async () => {
   const failed = await lines(await setup({ answer: async () => { throw new Error('x'); } }).ask({ page: '/a/', question: '问' }));
   console.error = log;
   assert.match(failed.at(-1).error, /暂时不可用/);
-  const refused = await lines(await setup({ answer: async () => 'refusal' }).ask({ page: '/a/', question: '问' }));
+  const refused = await lines(await setup({ answer: async () => 'content-filter' }).ask({ page: '/a/', question: '问' }));
   assert.match(refused.at(-1).error, /不能回答/);
 });

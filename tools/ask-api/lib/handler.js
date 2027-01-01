@@ -85,7 +85,7 @@ export function createHandler({ origins, secret, take, findNote, answer }) {
         const send = line => { if (!abort.signal.aborted) controller.enqueue(encoder.encode(`${JSON.stringify(line)}\n`)); };
         try {
           const end = await answer({ note, question: input.question, history: input.history, signal: abort.signal, onText: text => send({ text }) });
-          send(end === 'refusal' ? { error: '这个问题 AI 不能回答，换个问法试试。' } : { done: true, cut: end === 'max_tokens' });
+          send(end === 'content-filter' ? { error: '这个问题 AI 不能回答，换个问法试试。' } : { done: true, cut: end === 'length' });
         } catch (error) {
           if (!abort.signal.aborted) console.error('ask: model failed', error?.status, error?.message);
           send({ error: 'AI 暂时不可用，请稍后再试。' });

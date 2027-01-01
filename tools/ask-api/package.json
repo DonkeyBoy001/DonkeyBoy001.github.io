@@ -5,8 +5,7 @@
   "engines": { "node": "24.x" },
   "scripts": { "test": "node --test" },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.25.0",
     "@vercel/blob": "3.0.1",
-    "@vercel/oidc": "6.0.10"
+    "ai": "7.1.23"
   }
 }
