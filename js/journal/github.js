@@ -84,6 +84,15 @@ export class Store {
     });
   }
 
+  // 一次提交存入多篇新日志，items 是 [{ entry, body }]
+  add(items) {
+    return this.commit(`上传 ${items.length} 篇日志`, state => ({
+      files: items.map(({ entry: { id, title, date }, body }) =>
+        ({ path: `${id}.md`, mode: '100644', type: 'blob', content: toFile({ title, date, body }) })),
+      entries: [...state.entries, ...items.map(({ entry: { id, title, date, updated } }) => ({ id, title, date, updated }))]
+    }));
+  }
+
   remove(id) {
     return this.commit(`删除 ${id}`, state => {
       const path = `${id}.md`;
