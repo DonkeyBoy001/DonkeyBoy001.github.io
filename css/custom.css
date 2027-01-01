@@ -283,6 +283,24 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* 文章末尾的相关笔记，行样式沿用首页目录 */
+.note-related {
+  margin-top: 40px;
+  text-align: left;
+}
+
+.note-related h2 {
+  margin-top: 0;
+}
+
+.note-related li:last-child {
+  border-bottom: 0;
+}
+
+.note-related + .post-nav {
+  border-top-color: var(--line-color);
+}
+
 /* 分页列表 */
 .main-inner.index .post-block {
   border-bottom: 1px solid var(--line-color);
