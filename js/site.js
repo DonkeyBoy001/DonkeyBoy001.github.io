@@ -1,4 +1,4 @@
-/* 站点自定义脚本：平滑滚动、站内搜索、深色模式切换 */
+/* 站点自定义脚本：平滑滚动、站内搜索、评论区 */
 (function() {
   'use strict';
 
@@ -12,25 +12,6 @@
     }
     if (complete) complete();
   };
-
-  function setupTheme() {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'theme-toggle';
-    const render = () => {
-      const dark = root.dataset.theme === 'dark';
-      button.innerHTML = `<i class="fa ${dark ? 'fa-sun' : 'fa-moon'} fa-fw"></i>`;
-      button.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
-      button.title = button.getAttribute('aria-label');
-    };
-    button.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* 隐私模式 */ }
-      render();
-    });
-    render();
-    document.body.append(button);
-  }
 
   function setupSearch() {
     const overlay = document.querySelector('.search-pop-overlay');
@@ -388,7 +369,6 @@
   restoreCommentSession();
 
   document.addEventListener('DOMContentLoaded', () => {
-    setupTheme();
     setupSearch();
     setupJournal();
     setupComments();

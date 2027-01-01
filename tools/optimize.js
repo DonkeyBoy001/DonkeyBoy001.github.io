@@ -27,6 +27,9 @@ const GROUPS = [
 const groupOf = post => GROUPS.find(g => g.slugs.includes(post.slug))
   || GROUPS.find(g => [...post.categories, ...post.tags, ''].some(name => g.match.test(name)));
 
+// 在页面显示前定好深浅色和背景，避免闪一下
+const themeScript = "try{var t=localStorage.getItem('theme'),s=localStorage.getItem('scene')}catch(e){}var d=document.documentElement.dataset;d.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.scene=d.theme=='dark'?'stars':s=='sea'?'sea':'leaves'";
+
 const at = (...p) => path.join(ROOT, ...p);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
   if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'tools') return [];
@@ -98,6 +101,12 @@ function fixImages(html, pageDir) {
   html = html.replace(/(https:\/\/[\w.]+)?(\/(?:Users|\.us)\/[^"\s<>]+?\.(?:png|jpe?g|gif))(?=")/g, (all, host, src) => {
     const found = resolveImage(src, pageDir);
     return found ? (host ? SITE_URL : '') + found : all;
+  });
+  // 图床上的图片已经搬到 images/notes/，按文件名对应
+  html = html.replace(/https:\/\/(?:p\.ipic\.vip|f005\.backblazeb2\.com)\/[^"\s<>]+?\.(?:png|jpe?g|gif|webp)(?=")/gi, (src, pos) => {
+    const name = `images/notes/${decodeURIComponent(src).split('/').pop()}`;
+    const found = [name.replace(/\.\w+$/, '.webp'), name].find(file => fs.existsSync(at(file)));
+    return found ? (html.slice(0, pos).endsWith('content="') ? SITE_URL : '') + '/' + found.split('/').map(encodeURIComponent).join('/') : src;
   });
   // 只存在于本机、网站里找不到的图片，页面上只会显示裂图
   html = html.replace(/<img [^>]*src="\/Users\/[^"]*"[^>]*>/g, '');
@@ -322,7 +331,7 @@ function transform(html, file) {
   }
 
   if (!html.includes('/css/custom.css')) {
-    html = html.replace('</head>', `<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+    html = html.replace('</head>', `<script>${themeScript}</script>
 <link rel="stylesheet" href="/css/custom.css">
 </head>`);
   }
@@ -341,10 +350,15 @@ function transform(html, file) {
   }
   // 网页字体和动态背景
   if (!html.includes('/css/backdrop.css')) {
-    html = html.replace('<link rel="stylesheet" href="/css/custom.css">', `<link rel="preload" href="/css/fonts/serif-titles.woff2" as="font" type="font/woff2" crossorigin>
+    html = html.replace('<link rel="stylesheet" href="/css/custom.css">', `<link rel="preload" href="/css/fonts/text-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/custom.css">
 <link rel="stylesheet" href="/css/backdrop.css">`);
   }
+  if (!html.includes('/css/fonts.css')) {
+    html = html.replace('<link rel="stylesheet" href="/css/backdrop.css">', '<link rel="stylesheet" href="/css/fonts.css">\n$&');
+  }
+  html = html.replace('/css/fonts/serif-titles.woff2', '/css/fonts/text-1.woff2')
+    .replace(/<script>try\{var t=localStorage\.getItem\('theme'\)[^<]*<\/script>/, () => `<script>${themeScript}</script>`);
   if (!html.includes('/js/backdrop.js')) {
     html = html.replace('<script src="/js/site.js"></script>', '<script src="/js/site.js"></script><script src="/js/backdrop.js"></script>');
   }
@@ -388,6 +402,7 @@ for (const file of files) {
     date: rel.slice(0, 10).replace(/\//g, '-'),
     modified: get(/article:modified_time" content="([^"]*)"/).slice(0, 10),
     tags: [...html.matchAll(/<a href="[^"]*" rel="tag"># ([^<]*)</g)].map(m => decode(m[1])),
+    hasMedia: /<(?:img|video|iframe)\b/.test(html.slice(start, html.indexOf('<footer class="post-footer">', start))),
     text: toText(html.slice(start, html.indexOf('<footer class="post-footer">', start)))
   });
 }
@@ -406,7 +421,13 @@ for (const post of posts) {
 writeIfChanged(at('search.json'), JSON.stringify(posts.map(({ title, slug, url, date, tags, text }) => ({ title, slug, url, date, tags, text }))));
 
 // 首页：按主题分组的目录
-const groups = GROUPS.map(g => ({ ...g, posts: posts.filter(p => groupOf(p) === g) })).filter(g => g.posts.length);
+// 没有图片、正文又不到 200 字的笔记收进页尾的折叠区，写满以后会自动回到目录
+const isDraft = p => !p.hasMedia && p.text.replace(/\s/g, '').length < 200;
+const drafts = posts.filter(isDraft);
+const groups = GROUPS.map(g => ({ ...g, posts: posts.filter(p => !isDraft(p) && groupOf(p) === g) })).filter(g => g.posts.length);
+const homeList = list => `    <ul>
+${list.map(p => `      <li><a href="${escape(p.url)}">${escape(p.title)}</a><time datetime="${p.date}">${p.date}</time></li>`).join('\n')}
+    </ul>`;
 const home = fs.readFileSync(at('index.html'), 'utf8');
 writeIfChanged(at('index.html'), (home.slice(0, home.indexOf('<div class="main-inner'))
   + `<div class="main-inner home">
@@ -416,10 +437,12 @@ ${groups.map(g => `    <a href="#${g.id}">${g.name}<span>${g.posts.length}</span
   </nav>
 ${groups.map(g => `  <section class="home-group" id="${g.id}">
     <h2>${g.name}</h2>
-    <ul>
-${g.posts.map(p => `      <li><a href="${escape(p.url)}">${escape(p.title)}</a><time datetime="${p.date}">${p.date}</time></li>`).join('\n')}
-    </ul>
-  </section>`).join('\n')}
+${homeList(g.posts)}
+  </section>`).join('\n')}${drafts.length ? `
+  <details class="home-group home-drafts">
+    <summary>还没写完的笔记<span>${drafts.length}</span></summary>
+${homeList(drafts)}
+  </details>` : ''}
 </div>
   ` + home.slice(home.lastIndexOf('</main>')))
   .replace(/<html lang="[^"]*">/, '<html lang="zh-CN">'));
@@ -463,7 +486,6 @@ writeIfChanged(at('journal/index.html'), fromShell('日志', `<div class="main-i
   .replace(/"path":"tags\/index\.html","title":"tags"/, '"path":"journal/index.html","title":"日志"'));
 
 // 写日志的页面单独成页，不带主题和第三方脚本，内容安全策略只放行本站脚本和 GitHub 接口
-const themeScript = "try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')";
 const themeHash = crypto.createHash('sha256').update(themeScript).digest('base64');
 fs.mkdirSync(at('write'), { recursive: true });
 writeIfChanged(at('write/index.html'), fs.readFileSync(path.join(__dirname, 'write.html'), 'utf8')

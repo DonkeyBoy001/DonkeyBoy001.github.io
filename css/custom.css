@@ -34,7 +34,7 @@
   --content-bg-color: #19212b;
   --card-bg-color: #202a35;
   --text-color: #d0d6da;
-  --muted-color: #96a2ac;
+  --muted-color: #abb6bf;
   --line-color: #303c48;
   --blockquote-color: #b0bac1;
   --link-color: #dce2e5;
@@ -57,6 +57,35 @@
   --highlight-gutter-foreground: #929fa9;
   --mark-color: #6b5710;
   color-scheme: dark;
+}
+
+/* 海边 */
+[data-scene='sea'] {
+  --body-bg-color: #faf5ea;
+  --content-bg-color: #fffdf8;
+  --card-bg-color: #f2ead9;
+  --theme-color: #1c4f5b;
+  --btn-default-bg: #1c4f5b;
+  --btn-default-border-color: #1c4f5b;
+  --btn-default-hover-bg: #fffdf8;
+  --btn-default-hover-color: #1c4f5b;
+  --btn-default-hover-border-color: #1c4f5b;
+  --sidebar-bg-color: #1c4f5b;
+  --sidebar-text-color: #bcd3d6;
+  --sidebar-accent-color: #ffe2ab;
+  --text-color: #26343a;
+  --muted-color: #3d4c52;
+  --line-color: #e2d8c3;
+  --link-color: #26343a;
+  --link-hover-color: #0b5160;
+  --blockquote-color: #3d4c52;
+  --table-row-odd-bg-color: #f5eee0;
+  --table-row-hover-bg-color: #ede4d1;
+  --menu-item-bg-color: #ede4d1;
+  --highlight-background: #f2ead9;
+  --highlight-foreground: #35434a;
+  --highlight-gutter-background: #e8dec9;
+  --highlight-gutter-foreground: #56646a;
 }
 
 /* 排版 */
@@ -281,6 +310,25 @@ body {
   flex: none;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
+}
+
+.home-drafts {
+  margin-top: 44px;
+}
+
+.home-drafts summary {
+  color: var(--muted-color);
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.home-drafts summary:hover {
+  color: var(--link-hover-color);
+}
+
+.home-drafts summary span {
+  font-size: 0.8125rem;
+  margin-left: 6px;
 }
 
 /* 文章末尾的相关笔记，行样式沿用首页目录 */
