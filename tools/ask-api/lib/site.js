@@ -4,18 +4,18 @@ export const SITE = 'https://donkeyboy001.github.io';
 // 经 Vercel AI Gateway 调用，部署后自动带身份，不需要密钥。换模型前先确认免费额度能用
 export const MODEL = 'alibaba/qwen3.7-flash';
 export const MAX_NOTE = 60000;
-const USAGE = 'usage.json';
 
-export const store = {
+// 一个文件存一份状态，写入时带版本号，别人先写过就返回 null
+const blobStore = file => ({
   async read() {
-    const result = await get(USAGE, { access: 'private', useCache: false });
+    const result = await get(file, { access: 'private', useCache: false });
     if (!result) return null;
     return { state: await new Response(result.stream).json(), version: result.blob.etag };
   },
   async write(state, version) {
     try {
       const options = version ? { ifMatch: version, allowOverwrite: true } : { allowOverwrite: false };
-      const blob = await put(USAGE, JSON.stringify(state), { access: 'private', contentType: 'application/json', ...options });
+      const blob = await put(file, JSON.stringify(state), { access: 'private', contentType: 'application/json', ...options });
       return blob.etag;
     } catch (error) {
       if (error instanceof BlobPreconditionFailedError) return null;
@@ -24,7 +24,10 @@ export const store = {
       throw error;
     }
   }
-};
+});
+export const store = blobStore('usage.json');
+// 预览部署用单独的文件，测试不会混进正式的评论
+export const commentStore = blobStore(process.env.VERCEL_ENV === 'production' ? 'comments.json' : 'comments-preview.json');
 
 // 笔记正文来自网站自己的搜索索引，访客不能自己传正文进来
 const MINUTE = 60 * 1000;
@@ -42,7 +45,7 @@ async function refresh(maxAge) {
   }
 }
 
-const clean = url => decodeURI(url).replace(/index\.html$/, '');
+export const clean = url => decodeURI(url).replace(/index\.html$/, '');
 export async function findNote(page) {
   let path;
   try { path = clean(page); } catch { return undefined; }

@@ -378,10 +378,145 @@ a.read-more {
   margin: 0 0 4px;
 }
 
-.note-comments p {
+.note-comments h3 {
+  font-size: 1rem;
+  margin: 40px 0 8px;
+}
+
+.guestbook {
+  margin-top: 16px;
+  min-height: 220px;
+}
+
+.guestbook [hidden] {
+  display: none;
+}
+
+.guestbook-form {
+  display: grid;
+  gap: 8px;
+}
+
+.guestbook input,
+.guestbook textarea {
+  background: var(--content-bg-color);
+  border: 1px solid var(--line-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-width: 0;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.guestbook input::placeholder,
+.guestbook textarea::placeholder {
   color: var(--muted-color);
-  font-size: 0.875rem;
-  margin: 0 0 16px;
+  opacity: 1;
+}
+
+.guestbook input {
+  max-width: 260px;
+}
+
+.guestbook textarea {
+  resize: vertical;
+}
+
+.guestbook .guestbook-trap {
+  display: none;
+}
+
+.guestbook-actions {
+  align-items: center;
+  display: flex;
+  gap: 8px 16px;
+  justify-content: space-between;
+}
+
+.guestbook small,
+.guestbook-status,
+.guestbook time {
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.guestbook button {
+  background: var(--card-bg-color);
+  border: 1px solid var(--line-color);
+  border-radius: 6px;
+  color: var(--text-color);
+  cursor: pointer;
+  flex: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.guestbook button:hover {
+  border-color: var(--link-hover-color);
+  color: var(--link-hover-color);
+}
+
+.guestbook button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.guestbook-status {
+  margin: 8px 0 0;
+}
+
+.guestbook-status.is-error {
+  border-left: 3px solid currentColor;
+  color: var(--text-color);
+  padding-left: 12px;
+}
+
+.guestbook-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.guestbook-list li {
+  border-top: 1px solid var(--line-color);
+  padding: 14px 0;
+}
+
+.guestbook-list div {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.guestbook-list button {
+  margin-left: auto;
+}
+
+.guestbook-list p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.guestbook .guestbook-manage {
+  background: none;
+  border: 0;
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+  padding: 0;
+}
+
+.guestbook-login {
+  display: flex;
+  gap: 8px;
 }
 
 .note-comments iframe {

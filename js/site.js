@@ -292,7 +292,7 @@
     import('/js/journal/public.js').then(({ mount }) => mount(journal));
   }
 
-  // 文章页底部的评论区，由 giscus 提供，评论存在仓库的 GitHub Discussions 里。
+  // 文章页底部的评论区：上面是匿名评论（js/guestbook.js），下面是 giscus，评论存在仓库的 GitHub Discussions 里。
   // 没有引入 giscus 的脚本，只嵌入它的页面：第三方脚本能读到 /write/ 存在本机的登录信息。
   const GISCUS = 'https://giscus.app';
   const COMMENTS = {
@@ -349,13 +349,21 @@
     section.className = 'note-comments';
     section.lang = 'zh-CN';
     section.innerHTML = `<h2>评论</h2>
-<p>用 GitHub 账号登录后就能留言，评论会公开显示。</p>
+<div class="guestbook"></div>
+<h3>用 GitHub 账号评论</h3>
 <iframe title="评论区" loading="lazy" scrolling="no" allow="clipboard-write"></iframe>`;
     section.querySelector('iframe').src = commentsUrl();
     article.after(section);
+    // 快滚动到评论区时才读取匿名评论
+    const guestbook = section.querySelector('.guestbook');
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      import('/js/guestbook.js').then(({ mount }) => mount(guestbook));
+    }, { rootMargin: '600px' }).observe(guestbook);
     if (justSignedIn) {
       justSignedIn = false;
-      section.scrollIntoView();
+      section.querySelector('h3').scrollIntoView();
     }
   }
 
