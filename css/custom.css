@@ -1,34 +1,60 @@
 /* 在 NexT Muse 主题之上的调整：排版、首页列表、搜索、深色模式 */
 :root {
   --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-  --text-color: #333;
-  --muted-color: #6b6b6b;
-  --line-color: #e4e4e4;
-  --link-color: #333;
-  --link-hover-color: #0b62a8;
-  --blockquote-color: #555;
-  --mark-color: #ffe58a;
+  --body-bg-color: #f4f6f1;
+  --content-bg-color: #fbfcf9;
+  --card-bg-color: #e9eee5;
+  --theme-color: #21382d;
+  --btn-default-bg: #21382d;
+  --btn-default-border-color: #21382d;
+  --btn-default-hover-bg: #fbfcf9;
+  --btn-default-hover-color: #21382d;
+  --btn-default-hover-border-color: #21382d;
+  --sidebar-bg-color: #21382d;
+  --sidebar-text-color: #b7c5bc;
+  --sidebar-accent-color: #b5e3c9;
+  --text-color: #26302b;
+  --muted-color: #4f5b54;
+  --line-color: #d5ddd1;
+  --link-color: #26302b;
+  --link-hover-color: #236144;
+  --blockquote-color: #4a564f;
+  --mark-color: #f5dc8a;
+  --table-row-odd-bg-color: #edf1e9;
+  --table-row-hover-bg-color: #e5ebe0;
+  --menu-item-bg-color: #e5ebe0;
+  --highlight-background: #e9eee5;
+  --highlight-foreground: #36413b;
+  --highlight-gutter-background: #dde5d8;
+  --highlight-gutter-foreground: #5a665f;
 }
 
 [data-theme='dark'] {
-  --body-bg-color: #181a1b;
-  --content-bg-color: #181a1b;
-  --card-bg-color: #232628;
-  --text-color: #d3d3d0;
-  --muted-color: #9a9c9e;
-  --line-color: #35393b;
-  --blockquote-color: #b2b4b5;
-  --link-color: #dededb;
-  --link-hover-color: #7cc0f5;
-  --table-row-odd-bg-color: #1f2224;
-  --table-row-hover-bg-color: #292d2f;
-  --menu-item-bg-color: #292d2f;
-  --theme-color: #0e0f10;
-  --btn-default-color: #dededb;
-  --highlight-background: #222527;
-  --highlight-foreground: #d3d3d0;
-  --highlight-gutter-background: #2a2e30;
-  --highlight-gutter-foreground: #85898b;
+  --body-bg-color: #131a22;
+  --content-bg-color: #19212b;
+  --card-bg-color: #202a35;
+  --text-color: #d0d6da;
+  --muted-color: #96a2ac;
+  --line-color: #303c48;
+  --blockquote-color: #b0bac1;
+  --link-color: #dce2e5;
+  --link-hover-color: #8fcfae;
+  --table-row-odd-bg-color: #19222c;
+  --table-row-hover-bg-color: #243040;
+  --menu-item-bg-color: #243040;
+  --theme-color: #0c1218;
+  --btn-default-bg: #202a35;
+  --btn-default-border-color: #303c48;
+  --btn-default-hover-bg: #303c48;
+  --btn-default-hover-color: #dce2e5;
+  --btn-default-hover-border-color: #303c48;
+  --sidebar-bg-color: #0f151c;
+  --sidebar-text-color: #a5b0b9;
+  --btn-default-color: #dce2e5;
+  --highlight-background: #1c2631;
+  --highlight-foreground: #d0d6da;
+  --highlight-gutter-background: #243040;
+  --highlight-gutter-foreground: #929fa9;
   --mark-color: #6b5710;
   color-scheme: dark;
 }
@@ -154,6 +180,10 @@ body {
 .copy-btn:hover {
   opacity: 1;
 }
+
+:root:not([data-theme='dark']) .hljs-comment { color: #5f675f; }
+:root:not([data-theme='dark']) .hljs-literal { color: #4a7328; }
+:root:not([data-theme='dark']) :is(.hljs-regexp, .hljs-symbol, .hljs-variable, .hljs-template-variable, .hljs-link, .hljs-selector-attr, .hljs-operator, .hljs-selector-pseudo) { color: #a04a4a; }
 
 [data-theme='dark'] .hljs-type,
 [data-theme='dark'] .hljs-string,
