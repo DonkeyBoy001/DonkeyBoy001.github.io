@@ -269,9 +269,9 @@
     
     
     <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button><button type="button" data-action="ask" aria-expanded="false" aria-controls="note-ask"><i class="fa fa-comment-dots"></i>问 AI</button></div>
 <div class="note-summary" id="note-summary" hidden>
-<div class="note-summary-text"><p>《富兰克林自传》摘录，讲他如何读书，以及如何学会谦逊地表达。</p>
+<div class="note-summary-text" aria-live="polite"><p>《富兰克林自传》摘录，讲他如何读书，以及如何学会谦逊地表达。</p>
 <ul>
 <li>少年时借书熬夜读完，次日一早归还</li>
 <li>好争辩会让本可以成为朋友的人变成仇人</li>
@@ -279,6 +279,11 @@
 <li>用“我以为”“依我看来”代替“无疑”，反而更容易说服别人</li>
 </ul></div>
 <div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+<div class="note-ask" id="note-ask" hidden>
+<div class="note-ask-log" aria-live="polite"></div>
+<form><textarea name="question" rows="2" maxlength="500" required aria-label="你的问题" placeholder="关于这篇笔记，想问什么？"></textarea><button type="submit">提问</button></form>
+<small>问题会发给 AI 处理，请不要写隐私内容。回答可能有错，以原文为准。</small>
 </div>
 </section>
 <div class="post-body" itemprop="articleBody"><span id="more"></span>

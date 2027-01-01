@@ -269,9 +269,9 @@
     
     
     <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button><button type="button" data-action="ask" aria-expanded="false" aria-controls="note-ask"><i class="fa fa-comment-dots"></i>问 AI</button></div>
 <div class="note-summary" id="note-summary" hidden>
-<div class="note-summary-text"><p>《刻意练习》笔记：能力是练出来的，关键是走出舒适区并得到反馈。</p>
+<div class="note-summary-text" aria-live="polite"><p>《刻意练习》笔记：能力是练出来的，关键是走出舒适区并得到反馈。</p>
 <ul>
 <li>持续施加略超能力的挑战，大脑和身体才会改变，但推得太猛会受伤或倦怠</li>
 <li>刻意练习要有具体目标、全神贯注和及时反馈</li>
@@ -281,6 +281,11 @@
 <li>每天如实记录，不要凭状态做事</li>
 </ul></div>
 <div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+<div class="note-ask" id="note-ask" hidden>
+<div class="note-ask-log" aria-live="polite"></div>
+<form><textarea name="question" rows="2" maxlength="500" required aria-label="你的问题" placeholder="关于这篇笔记，想问什么？"></textarea><button type="submit">提问</button></form>
+<small>问题会发给 AI 处理，请不要写隐私内容。回答可能有错，以原文为准。</small>
 </div>
 </section>
 <div class="post-body" itemprop="articleBody"><p>足够努力地锻炼，并且保持足够长的时间，那么，身体将以各种方式来改变，使得那种努力变得更容易。</p>

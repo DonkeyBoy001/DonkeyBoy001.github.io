@@ -1,52 +1,7 @@
 import { streamText } from 'ai';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 import { createHandler } from '../lib/handler.js';
 import { createLimiter } from '../lib/limits.js';
-
-const SITE = 'https://donkeyboy001.github.io';
-// 经 Vercel AI Gateway 调用，部署后自动带身份，不需要密钥。换模型前先确认免费额度能用
-const MODEL = 'alibaba/qwen3.7-flash';
-const MAX_NOTE = 60000;
-const USAGE = 'usage.json';
-
-const store = {
-  async read() {
-    const result = await get(USAGE, { access: 'private', useCache: false });
-    if (!result) return null;
-    return { state: await new Response(result.stream).json(), version: result.blob.etag };
-  },
-  async write(state, version) {
-    try {
-      const options = version ? { ifMatch: version, allowOverwrite: true } : { allowOverwrite: false };
-      const blob = await put(USAGE, JSON.stringify(state), { access: 'private', contentType: 'application/json', ...options });
-      return blob.etag;
-    } catch (error) {
-      if (error instanceof BlobPreconditionFailedError) return null;
-      // 第一次写入时别人抢先建好了文件
-      if (!version && /already exists/i.test(error.message)) return null;
-      throw error;
-    }
-  }
-};
-
-// 笔记正文来自网站自己的搜索索引，访客不能自己传正文进来
-let notes = { at: 0, list: [] };
-async function findNote(page) {
-  if (Date.now() - notes.at > 10 * 60 * 1000) {
-    try {
-      const response = await fetch(`${SITE}/search.json`, { signal: AbortSignal.timeout(8000) });
-      if (!response.ok) throw new Error(`search.json ${response.status}`);
-      notes = { at: Date.now(), list: await response.json() };
-    } catch (error) {
-      if (!notes.list.length) throw error;
-      console.warn('ask: using old notes', error.message);
-    }
-  }
-  const clean = url => decodeURI(url).replace(/index\.html$/, '');
-  let path;
-  try { path = clean(page); } catch { return null; }
-  return notes.list.find(note => note.text && clean(note.url) === path);
-}
+import { SITE, MODEL, MAX_NOTE, store, findNote } from '../lib/site.js';
 
 const RULES = `你是一个读书笔记网站的助手，帮访客理解他们正在看的这篇笔记。
 优先根据笔记内容回答。笔记里没有的，可以用常识补充，但要说明“笔记里没有提到”。不确定就说不确定，不要编造。
