@@ -175,14 +175,16 @@ function addAssistant(html, slug) {
   const summary = note || text.length >= MIN_SUMMARY;
   const button = (action, icon, label, extra = '') =>
     `<button type="button" data-action="${action}"${extra}><i class="fa ${icon}"></i>${label}</button>`;
+  // tools/voice 录好的朗读，没有录音的用浏览器的声音念
+  const recording = name => (fs.existsSync(at(`audio/${name}.json`)) ? ` data-audio="/audio/${encodeURIComponent(name)}.json"` : '');
   return html.slice(0, start) + `<section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions">${summary ? button('summary', 'fa-wand-magic-sparkles', 'AI 总结', ' aria-expanded="false" aria-controls="note-summary"') : ''}${button('read', 'fa-volume-high', '朗读全文')}${button('ask', 'fa-comment-dots', '问 AI', ' aria-expanded="false" aria-controls="note-ask"')}</div>${summary ? `
+<div class="note-assistant-actions">${summary ? button('summary', 'fa-wand-magic-sparkles', 'AI 总结', ' aria-expanded="false" aria-controls="note-summary"') : ''}${button('read', 'fa-volume-high', '朗读全文', recording(slug))}${button('ask', 'fa-comment-dots', '问 AI', ' aria-expanded="false" aria-controls="note-ask"')}</div>${summary ? `
 <div class="note-summary" id="note-summary"${note ? '' : ' data-remote'} hidden>
 <div class="note-summary-text" aria-live="polite">${note ? `<p>${escape(note.summary)}</p>
 <ul>
 ${note.points.map(p => `<li>${escape(p)}</li>`).join('\n')}
 </ul>` : ''}</div>
-<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small>${button('read-summary', 'fa-volume-high', '朗读总结')}</div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small>${button('read-summary', 'fa-volume-high', '朗读总结', recording(`${slug}.summary`))}</div>
 </div>` : ''}
 <div class="note-ask" id="note-ask" hidden>
 <div class="note-ask-log" aria-live="polite"></div>

@@ -134,12 +134,14 @@
   }
 
   // 按段落收集要念的文字，跳过代码、公式和表格，网址不逐字念
-  function collect(rootElement) {
+  function blocksOf(rootElement) {
+    chineseNote = (rootElement.textContent.match(/[\u4e00-\u9fff]/g) || []).length > (rootElement.textContent.match(/[A-Za-z]{2,}/g) || []).length / 2;
     const items = [];
     let block;
     let text = '';
     const flush = () => {
-      for (const part of split(tidy(text))) items.push({ text: part, block });
+      const clean = tidy(text);
+      if (/[\p{L}\p{N}]/u.test(clean)) items.push({ text: clean, block });
       text = '';
     };
     const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
@@ -162,6 +164,67 @@
     return items;
   }
 
+  const toPieces = blocks => blocks.flatMap(({ text, block }) => split(text).map(piece => ({ text: piece, block })));
+
+  // 提前录好的朗读，由 tools/voice 生成。文字对不上（笔记改过）就不用，改用浏览器的声音
+  const recordings = new Map(); // 网址 → { file, hash, starts }
+  const audio = new Audio();
+  let recording = null; // 正在放的录音
+  let seek = false; // 下次播放前要先跳到 queue[index]
+
+  function fingerprint(texts) {
+    let hash = 2166136261;
+    for (const char of texts.join('\n')) hash = Math.imul(hash ^ char.codePointAt(0), 16777619) >>> 0;
+    return hash.toString(36);
+  }
+
+  async function loadRecordings() {
+    for (const el of document.querySelectorAll('.note-assistant [data-audio]')) {
+      const url = el.dataset.audio;
+      if (recordings.has(url)) continue;
+      try {
+        const response = await fetch(url);
+        if (response.ok) recordings.set(url, await response.json());
+      } catch (e) { /* 没有录音就用浏览器的声音 */ }
+    }
+  }
+
+  function playRecording() {
+    const id = ++run;
+    playing = true;
+    if (seek) audio.currentTime = queue[index].start;
+    seek = false;
+    audio.playbackRate = rate;
+    showBlock();
+    render();
+    audio.play().catch(e => {
+      if (id === run && e.name !== 'AbortError') useBrowserVoice();
+    });
+  }
+
+  // 录音放不出来时，从这一段起换成浏览器的声音
+  function useBrowserVoice() {
+    if (!recording) return;
+    const { block } = queue[index];
+    audio.pause();
+    recording = null;
+    if (!synth) return fail('录音没有加载成功');
+    queue = toPieces(queue);
+    index = Math.max(0, queue.findIndex(item => item.block === block));
+    play();
+  }
+
+  audio.addEventListener('timeupdate', () => {
+    if (!recording || !playing) return;
+    const next = queue.findIndex(item => item.start > audio.currentTime + 0.05);
+    index = (next < 0 ? queue.length : next) - 1;
+    if (index < 0) index = 0;
+    showBlock();
+    render();
+  });
+  audio.addEventListener('ended', () => { if (recording && playing) stop(); });
+  audio.addEventListener('error', () => { if (recording && playing) useBrowserVoice(); });
+
   function mark(block) {
     document.querySelectorAll('.note-reading').forEach(el => el.classList.remove('note-reading'));
     if (!block) return;
@@ -176,12 +239,20 @@
     block.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   }
 
+  function showBlock() {
+    const { block } = queue[index];
+    if (block.classList.contains('note-reading')) return;
+    mark(block);
+    follow(block);
+  }
+
   function render(message) {
     const label = playing ? '暂停' : '继续';
     toggle.innerHTML = `<i class="fa ${playing ? 'fa-pause' : 'fa-play'} fa-fw"></i>`;
     toggle.title = label;
     toggle.setAttribute('aria-label', label);
-    status.textContent = message || `${Math.round(index / queue.length * 100)}%`;
+    const done = recording && audio.duration ? audio.currentTime / audio.duration : index / queue.length;
+    status.textContent = message || `${Math.round(done * 100)}%`;
     status.setAttribute('role', message ? 'alert' : 'none');
   }
 
@@ -234,7 +305,7 @@
   function fail(message) {
     run++;
     clearTimeout(timer);
-    synth.cancel();
+    if (synth) synth.cancel();
     playing = false;
     render(message);
   }
@@ -280,10 +351,7 @@
     };
     current.onerror = () => trouble('朗读出错');
     showVoices(lang, voice);
-    if (!block.classList.contains('note-reading')) {
-      mark(block);
-      follow(block);
-    }
+    showBlock();
     render();
     clearTimeout(timer);
     timer = setTimeout(() => trouble('没有声音'), online ? 4000 : 8000);
@@ -291,6 +359,7 @@
   }
 
   function play() {
+    if (recording) return playRecording();
     const id = ++run;
     const busy = synth.speaking || synth.pending;
     playing = true;
@@ -307,7 +376,8 @@
     run++;
     clearTimeout(timer);
     playing = false;
-    synth.cancel();
+    if (recording) audio.pause();
+    else synth.cancel();
     render();
   }
 
@@ -316,6 +386,8 @@
     clearTimeout(timer);
     playing = false;
     if (synth) synth.cancel();
+    audio.pause();
+    recording = null;
     mark(null);
     player.hidden = true;
   }
@@ -329,16 +401,28 @@
     // 往回退时停在上一段的开头
     while (to > 0 && queue[to - 1].block === queue[to].block) to--;
     index = to;
+    seek = true;
     if (playing) return play();
     mark(queue[index].block);
     follow(queue[index].block);
     render();
   }
 
-  function read(element) {
+  function read(element, button) {
     if (!element) return;
-    chineseNote = (element.textContent.match(/[\u4e00-\u9fff]/g) || []).length > (element.textContent.match(/[A-Za-z]{2,}/g) || []).length / 2;
-    queue = collect(element);
+    stop();
+    const blocks = blocksOf(element);
+    const info = recordings.get(button.dataset.audio);
+    if (info && info.hash === fingerprint(blocks.map(b => b.text))) {
+      recording = info;
+      queue = blocks.map((b, i) => ({ ...b, start: info.starts[i] }));
+      audio.src = info.file;
+      seek = false;
+      voicePicker.hidden = true;
+    } else {
+      queue = toPieces(blocks);
+      if (!synth && queue.length) queue = [];
+    }
     index = 0;
     if (!player.isConnected) document.body.append(player);
     player.hidden = false;
@@ -480,13 +564,16 @@
       action.setAttribute('aria-expanded', String(!box.hidden));
       if (!box.hidden) box.querySelector('textarea').focus();
     } else {
-      read(action.dataset.action === 'read' ? document.querySelector('.post-body') : panel.querySelector('.note-summary-text'));
+      read(action.dataset.action === 'read' ? document.querySelector('.post-body') : panel.querySelector('.note-summary-text'), action);
     }
   });
 
+  window.noteSpeech = { blocksOf, fingerprint }; // 给 tools/voice/export.js 用
+
   // 浏览器不支持朗读时不显示朗读按钮
   const setup = () => {
-    if (!synth) document.querySelectorAll('.note-assistant [data-action^="read"]').forEach(el => { el.hidden = true; });
+    if (!synth) document.querySelectorAll('.note-assistant [data-action^="read"]:not([data-audio])').forEach(el => { el.hidden = true; });
+    loadRecordings();
   };
   if (synth) synth.getVoices(); // 提前触发语音列表的加载
   document.addEventListener('DOMContentLoaded', setup);
