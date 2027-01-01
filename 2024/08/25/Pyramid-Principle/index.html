@@ -48,9 +48,10 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
-<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
-<link rel="preload" href="/css/fonts/serif-titles.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('theme'),s=localStorage.getItem('scene')}catch(e){}var d=document.documentElement.dataset;d.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.scene=d.theme=='dark'?'stars':s=='sea'?'sea':'leaves'</script>
+<link rel="preload" href="/css/fonts/text-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/backdrop.css">
 <link rel="stylesheet" href="/css/assistant.css">
 </head>
@@ -277,9 +278,9 @@
     
     
     <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button><button type="button" data-action="ask" aria-expanded="false" aria-controls="note-ask"><i class="fa fa-comment-dots"></i>问 AI</button></div>
 <div class="note-summary" id="note-summary" hidden>
-<div class="note-summary-text"><p>《金字塔原理》笔记：先说结论，再分组展开理由。</p>
+<div class="note-summary-text" aria-live="polite"><p>《金字塔原理》笔记：先说结论，再分组展开理由。</p>
 <ul>
 <li>基本结构是结论先行、以上统下、归类分组、逻辑递进</li>
 <li>人一次只能记住大约 7 个项目，3 个更容易，所以要先归类</li>
@@ -287,6 +288,11 @@
 <li>一段话、一章、一篇文章，各自只支撑一个中心思想</li>
 </ul></div>
 <div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+<div class="note-ask" id="note-ask" hidden>
+<div class="note-ask-log" aria-live="polite"></div>
+<form><textarea name="question" rows="2" maxlength="500" required aria-label="你的问题" placeholder="关于这篇笔记，想问什么？"></textarea><button type="submit">提问</button></form>
+<small>问题会发给 AI 处理，请不要写隐私内容。回答可能有错，以原文为准。</small>
 </div>
 </section>
 <div class="post-body" itemprop="articleBody"><p>想清楚，说明白，知道说什么、怎么说</p>
@@ -386,6 +392,14 @@
 
         
 
+          <section class="note-related home-group" lang="zh-CN" aria-labelledby="note-related">
+<h2 id="note-related">相关笔记</h2>
+<ul>
+<li><a href="/2025/01/14/%E8%B0%B7%E6%AD%8C%E6%96%B9%E6%B3%95%E8%AE%BA/">谷歌方法论</a><time datetime="2025-01-14">2025-01-14</time></li>
+<li><a href="/2023/11/15/CharlieMunger/">穷查理宝典</a><time datetime="2023-11-15">2023-11-15</time></li>
+<li><a href="/2023/10/29/Benjamin-Fran/">Benjamin-Fran Autobiography</a><time datetime="2023-10-29">2023-10-29</time></li>
+</ul>
+</section>
           <div class="post-nav">
             <div class="post-nav-item">
                 <a href="/2024/08/20/THE-INNER-GAME-OF-TENNIS/" rel="prev" title="THE INNER GAME OF TENNIS">
@@ -471,7 +485,7 @@
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/assistant.js"></script><script src="/js/stats.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

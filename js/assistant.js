@@ -1,12 +1,17 @@
-/* 文章页的 AI 助手。总结在生成网页时已经写进页面，朗读用浏览器自带的语音。提问会发给 tools/ask-api 里的后台 */
+/* 文章页的 AI 助手。总结大多已经写进页面，新笔记的总结和提问由 tools/ask-api 里的后台处理；朗读用浏览器自带的语音 */
 (function() {
   'use strict';
 
   const synth = window.speechSynthesis;
-  const RATES = [1, 1.25, 1.5, 2, 0.75];
+  const RATES = [1, 1.25, 1.5, 2, 0.75, 0.9];
   const SKIP = 'figure, pre, table, script, style, svg, .katex, mjx-container, .markdownIt-Anchor, .copy-btn';
   const BLOCKS = 'p, li, h1, h2, h3, h4, h5, h6, blockquote, dt, dd, div';
-  const MAX = 120; // 一次念太长，Chrome 会中途停住
+  const MAX = 120; // 一次最多念这么长
+  const GOOGLE_MAX = 45; // Chrome 的 Google 声音一次念超过 14 秒会中途停住，中文要切得更短
+  const PAUSE = 300; // 换段时停顿一下，标题后面停久一点，毫秒
+  const HEADING_PAUSE = 600;
+  // 系统自带的机械音和搞怪音，只有没别的可选时才用
+  const ROBOTIC = /^(eddy|flo|grandma|grandpa|jacques|reed|rocko|sandy|shelley|fred|junior|kathy|ralph|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|奶奶|爷爷|祖母|祖父|espeak)/i;
 
   let queue = []; // [{ text, block }]
   let index = 0;
@@ -46,33 +51,86 @@
     speed.setAttribute('aria-label', `语速 ${rate} 倍，点按切换`);
   };
   showRate();
+  // 换声音：图标上盖一个透明的系统下拉框
+  const voicePicker = document.createElement('label');
+  voicePicker.className = 'note-player-voice';
+  voicePicker.title = '换声音';
+  voicePicker.hidden = true;
+  voicePicker.innerHTML = '<i class="fa fa-microphone-lines fa-fw"></i><select aria-label="换声音"></select>';
+  const voiceList = voicePicker.firstElementChild.nextElementSibling;
+  voiceList.addEventListener('change', () => {
+    chosen[voiceList.dataset.lang] = voiceList.value;
+    broken.clear();
+    try { localStorage.setItem(`read-voice-${voiceList.dataset.lang}`, voiceList.value); } catch (e) { /* 隐私模式 */ }
+    if (playing) play();
+  });
   player.append(
     button('fa-backward-step', '上一段', () => move(-1)),
     toggle,
     button('fa-forward-step', '下一段', () => move(1)),
     speed,
+    voicePicker,
     status,
     button('fa-xmark', '停止朗读', stop)
   );
 
   const isChinese = text => /[\u4e00-\u9fff]/.test(text);
+  let chineseNote = true; // 正在念的内容是不是以中文为主
+  // 中文笔记里单独出现的日期、缩写和短词仍用中文声音，免得来回换人
+  const langOf = text => (isChinese(text) || (chineseNote && (text.match(/[A-Za-z]{2,}/g) || []).length < 4) ? 'zh' : 'en');
 
-  function split(text) {
+  // 太长的句子在标点处断开，实在没有标点才硬断
+  function cutAt(sentence, limit) {
+    const marks = [...sentence.matchAll(/[，、：—,:]+|\. | /g)].map(m => m.index + m[0].length);
+    const strong = marks.filter(at => sentence[at - 1] !== ' ' || /[.,:]/.test(sentence[at - 2]));
+    for (const list of [strong, marks]) {
+      const at = list.filter(x => x >= 8 && x <= limit).pop() || list.find(x => x > limit && x <= limit * 1.4);
+      if (at) return at;
+    }
+    // 别把英文单词切成两半
+    const word = sentence.slice(0, limit).match(/[A-Za-z0-9]+$/);
+    return word && word.index >= 8 && /[A-Za-z0-9]/.test(sentence[limit]) ? word.index : limit;
+  }
+
+  // 按句子切开。中文里夹着的英文单词跟着中文一起念，五个词以上的整段英文单独切出来，用英文声音念
+  const ENGLISH = /([A-Za-z][\w'’.-]*(?:[ ,:&/]+[\w'’.-]+){4,}[.,]?)/;
+
+  function split(text, max = MAX) {
     const parts = [];
-    for (let sentence of text.match(/[^。！？；!?;]+[。！？；!?;”’」』）)]*|[。！？；!?;]+/g) || []) {
-      while (sentence.length > MAX) {
-        // 优先在英文句号处断开，其次是逗号或空格
-        const stopAt = sentence.lastIndexOf('. ', MAX - 1);
-        const at = stopAt > 20 ? stopAt : Math.max(...['，', '、', ',', ' ', '：'].map(c => sentence.lastIndexOf(c, MAX - 1)));
-        const cut = at > 20 ? at + 1 : MAX;
-        parts.push(sentence.slice(0, cut));
-        sentence = sentence.slice(cut);
+    const sentences = (text.match(/[^。！？；!?;]+[。！？；!?;”’」』）)]*|[。！？；!?;]+/g) || [])
+      .flatMap(s => (isChinese(s) ? s.split(ENGLISH).filter(Boolean) : s));
+    for (let sentence of sentences) {
+      const chinese = langOf(sentence) === 'zh';
+      const limit = chinese ? max : MAX;
+      while (sentence.length > limit) {
+        const at = cutAt(sentence, limit);
+        parts.push(sentence.slice(0, at));
+        sentence = sentence.slice(at);
       }
       const last = parts.length - 1;
-      if (last >= 0 && parts[last].length + sentence.length <= MAX) parts[last] += sentence;
+      if (last >= 0 && !/[\p{L}\p{N}]/u.test(sentence)) { // 只剩标点，跟着前一句
+        parts[last] += sentence;
+        continue;
+      }
+      // 中英文分开念，各用各的声音
+      if (last >= 0 && (langOf(parts[last]) === 'zh') === chinese && parts[last].length + sentence.length <= limit) parts[last] += sentence;
       else parts.push(sentence);
     }
     return parts.filter(part => /[\p{L}\p{N}]/u.test(part));
+  }
+
+  // 去掉念出来很怪的符号，没有标点的换行补一个停顿
+  function tidy(text) {
+    const comma = chineseNote ? '，' : ', ';
+    return (chineseNote ? text.replace(/\b(\d{4})[./-](\d{1,2})[./-](\d{1,2})(?![\d./-])/g, (_, y, m, d) => `${y}年${+m}月${+d}日`) : text)
+      .replace(/https?:\/\/\S+/g, ' ')
+      .replace(/\s*(?:[→⇒➜]|[-=]+>)\s*/g, comma)
+      .replace(/[*_`~|#<>{}[\]\\^•●■◆★☆]+|\p{Extended_Pictographic}/gu, ' ')
+      .replace(/([\p{L}\p{N}”’」』）)])[^\S\n]*\n\s*/gu, `$1${comma}`)
+      .replace(/\s+/g, ' ')
+      .replace(/([\u4e00-\u9fff，。！？；：、]) (?=[\u4e00-\u9fff])/g, '$1')
+      .trim()
+      .replace(/[，,]$/, '');
   }
 
   // 按段落收集要念的文字，跳过代码、公式和表格，网址不逐字念
@@ -81,8 +139,7 @@
     let block;
     let text = '';
     const flush = () => {
-      const clean = text.replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
-      for (const part of split(clean)) items.push({ text: part, block });
+      for (const part of split(tidy(text))) items.push({ text: part, block });
       text = '';
     };
     const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
@@ -91,7 +148,7 @@
     while (walker.nextNode()) {
       const node = walker.currentNode;
       if (node.nodeType === 1) {
-        if (node.tagName === 'BR') text += ' ';
+        if (node.tagName === 'BR') text += '\n';
         continue;
       }
       const owner = node.parentElement.closest(BLOCKS) || rootElement;
@@ -99,7 +156,7 @@
         flush();
         block = owner;
       }
-      text += node.data;
+      text += node.data.replace(/\s+/g, ' '); // 源码里的换行不算换行
     }
     flush();
     return items;
@@ -128,9 +185,50 @@
     status.setAttribute('role', message ? 'alert' : 'none');
   }
 
+  // 声音的自然程度。Safari 把每个声音都标成默认，Mac 上排在前面的又是机械音，所以按名字判断
+  function naturalness(voice) {
+    const name = voice.name;
+    if (ROBOTIC.test(name) || /eloquence/i.test(voice.voiceURI)) return 0;
+    if (/natural/i.test(name)) return 5; // Edge 的在线声音
+    if (/premium|高音质|高品质|siri/i.test(`${name} ${voice.voiceURI}`)) return 4;
+    if (/enhanced|优化音质|增强/i.test(`${name} ${voice.voiceURI}`)) return 3.5;
+    if (/^google/i.test(name) || /-network$/i.test(name)) return 3;
+    return 1;
+  }
+
+  const chosen = {}; // 读者自己选过的声音
+  for (const lang of ['zh', 'en']) {
+    try { chosen[lang] = localStorage.getItem(`read-voice-${lang}`); } catch (e) { /* 隐私模式 */ }
+  }
+  const broken = new Set(); // 连不上的在线声音，这次不再用
+
+  // 某种语言能用的声音，最自然的排在最前面
+  function voicesFor(lang) {
+    const home = lang === 'zh' ? /^(zh|cmn)-(hans-)?cn/ : /^en-us/;
+    const all = synth.getVoices().map(voice => {
+      const code = voice.lang.replace(/_/g, '-').toLowerCase();
+      return { voice, code, score: naturalness(voice) + (home.test(code) ? 0.4 : 0) + (voice.default ? 0.1 : 0) };
+    }).filter(({ voice, code }) => (lang === 'zh' ? /^(zh|cmn)\b/.test(code) && !/hk|yue/.test(code) : /^en\b/.test(code)) && !broken.has(voice.voiceURI));
+    // 有普通话就不用台湾口音
+    const local = lang === 'zh' ? all.filter(v => home.test(v.code)) : all;
+    const usable = (local.length ? local : all).sort((a, b) => b.score - a.score);
+    const good = usable.filter(v => v.score >= 1);
+    return (good.length ? good : usable).map(v => v.voice);
+  }
+
   function pickVoice(lang) {
-    const voices = synth.getVoices().filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
-    return voices.find(v => /natural|premium|enhanced|siri/i.test(v.name)) || voices.find(v => v.default) || voices[0];
+    const voices = voicesFor(lang);
+    return voices.find(v => v.voiceURI === chosen[lang]) || voices[0];
+  }
+
+  function showVoices(lang, voice) {
+    const voices = voicesFor(lang);
+    voicePicker.hidden = voices.length < 2;
+    const names = [lang, voice && voice.voiceURI, ...voices.map(v => v.voiceURI)].join('|');
+    if (voiceList.dataset.names === names) return; // 没有变化就不动，免得关掉正打开的列表
+    voiceList.dataset.names = names;
+    voiceList.dataset.lang = lang;
+    voiceList.replaceChildren(...voices.map(v => new Option(v.name, v.voiceURI, false, v === voice)));
   }
 
   function fail(message) {
@@ -144,29 +242,51 @@
   function speak(id) {
     if (id !== run) return;
     if (index >= queue.length) return stop();
-    const { text, block } = queue[index];
-    const chinese = isChinese(text);
-    const voice = pickVoice(chinese ? 'zh-cn' : 'en') || (chinese && pickVoice('zh'));
+    const { text, block, cut } = queue[index];
+    const lang = langOf(text);
+    const voice = pickVoice(lang);
     // 有语音列表却没有对应语言时，浏览器会一声不响地跳过
-    if (!voice && synth.getVoices().length) return fail(`没有${chinese ? '中文' : '英文'}语音`);
+    if (!voice && synth.getVoices().length) return fail(`没有${lang === 'zh' ? '中文' : '英文'}语音`);
+    if (voice && /^google/i.test(voice.name) && lang === 'zh' && !cut && text.length > GOOGLE_MAX) {
+      const pieces = split(text, GOOGLE_MAX);
+      if (pieces.length > 1) {
+        queue.splice(index, 1, ...pieces.map(piece => ({ text: piece, block, cut: true })));
+        return speak(id);
+      }
+    }
+    const online = voice && voice.localService === false;
+    // 在线声音连不上或中途卡住时，换下一个声音接着念
+    const trouble = message => {
+      if (id !== run) return;
+      if (!online) return fail(message);
+      broken.add(voice.voiceURI);
+      play();
+    };
     current = new SpeechSynthesisUtterance(text);
     if (voice) current.voice = voice;
-    current.lang = voice ? voice.lang : chinese ? 'zh-CN' : 'en-US';
+    current.lang = voice ? voice.lang : lang === 'zh' ? 'zh-CN' : 'en-US';
     current.rate = rate;
-    current.onstart = () => { if (id === run) clearTimeout(timer); };
+    current.onstart = () => {
+      if (id !== run) return;
+      clearTimeout(timer);
+      if (online) timer = setTimeout(trouble, 40000);
+    };
     current.onend = () => {
       if (id !== run) return;
+      clearTimeout(timer);
       index++;
-      speak(id);
+      if (queue[index] && queue[index].block !== block) setTimeout(() => speak(id), /^H\d$/.test(block.tagName) ? HEADING_PAUSE : PAUSE);
+      else speak(id);
     };
-    current.onerror = () => { if (id === run) fail('朗读出错'); };
+    current.onerror = () => trouble('朗读出错');
+    showVoices(lang, voice);
     if (!block.classList.contains('note-reading')) {
       mark(block);
       follow(block);
     }
     render();
     clearTimeout(timer);
-    timer = setTimeout(() => { if (id === run) fail('没有声音'); }, 8000);
+    timer = setTimeout(() => trouble('没有声音'), online ? 4000 : 8000);
     synth.speak(current);
   }
 
@@ -217,6 +337,7 @@
 
   function read(element) {
     if (!element) return;
+    chineseNote = (element.textContent.match(/[\u4e00-\u9fff]/g) || []).length > (element.textContent.match(/[A-Za-z]{2,}/g) || []).length / 2;
     queue = collect(element);
     index = 0;
     if (!player.isConnected) document.body.append(player);
@@ -228,7 +349,37 @@
     play();
   }
 
-  const ASK_API = 'https://reading-notes-ask.vercel.app/api/ask';
+  const API = 'https://reading-notes-ask.vercel.app/api';
+
+  // 新笔记还没有写好的总结，第一次点开时让后台生成，之后后台会一直记住
+  async function loadSummary(panel) {
+    const box = panel.querySelector('.note-summary-text');
+    const again = panel.querySelector('[data-action=read-summary]');
+    if (!('remote' in panel.dataset) || panel.dataset.remote === 'loading') return;
+    panel.dataset.remote = 'loading';
+    again.disabled = true;
+    const show = text => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      box.replaceChildren(p);
+    };
+    show('正在生成总结，大约需要几秒…');
+    try {
+      const response = await fetch(`${API}/summary?page=${encodeURIComponent(decodeURI(location.pathname))}`);
+      const note = await response.json();
+      if (!response.ok) throw new Error(note.error);
+      show(note.summary);
+      const list = document.createElement('ul');
+      list.append(...note.points.map(point => Object.assign(document.createElement('li'), { textContent: point })));
+      box.append(list);
+      again.disabled = false;
+      delete panel.dataset.remote;
+    } catch (e) {
+      show(/[\u4e00-\u9fff]/.test(e.message) ? e.message : '总结没有生成成功，请稍后再点一次。');
+      panel.dataset.remote = '';
+    }
+  }
+
   let asking = null; // 正在进行的提问，换文章时取消
 
   function bubble(log, kind, text) {
@@ -268,7 +419,7 @@
     let problem = '';
     let finished = false;
     try {
-      const response = await fetch(ASK_API, {
+      const response = await fetch(`${API}/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ page: location.pathname, question, history: history.slice(-3) }),
@@ -322,6 +473,7 @@
     if (action.dataset.action === 'summary') {
       panel.hidden = !panel.hidden;
       action.setAttribute('aria-expanded', String(!panel.hidden));
+      if (!panel.hidden) loadSummary(panel);
     } else if (action.dataset.action === 'ask') {
       const box = document.getElementById('note-ask');
       box.hidden = !box.hidden;

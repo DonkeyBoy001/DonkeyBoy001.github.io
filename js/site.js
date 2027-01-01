@@ -1,4 +1,4 @@
-/* 站点自定义脚本：平滑滚动、站内搜索、深色模式切换 */
+/* 站点自定义脚本：平滑滚动、站内搜索、评论区 */
 (function() {
   'use strict';
 
@@ -12,25 +12,6 @@
     }
     if (complete) complete();
   };
-
-  function setupTheme() {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'theme-toggle';
-    const render = () => {
-      const dark = root.dataset.theme === 'dark';
-      button.innerHTML = `<i class="fa ${dark ? 'fa-sun' : 'fa-moon'} fa-fw"></i>`;
-      button.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
-      button.title = button.getAttribute('aria-label');
-    };
-    button.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* 隐私模式 */ }
-      render();
-    });
-    render();
-    document.body.append(button);
-  }
 
   function setupSearch() {
     const overlay = document.querySelector('.search-pop-overlay');
@@ -292,12 +273,108 @@
     import('/js/journal/public.js').then(({ mount }) => mount(journal));
   }
 
+  // 文章页底部的评论区：上面是匿名评论（js/guestbook.js），下面是 giscus，评论存在仓库的 GitHub Discussions 里。
+  // 没有引入 giscus 的脚本，只嵌入它的页面：第三方脚本能读到 /write/ 存在本机的登录信息。
+  const GISCUS = 'https://giscus.app';
+  const COMMENTS = {
+    repo: 'DonkeyBoy001/DonkeyBoy001.github.io',
+    repoId: 'R_kgDOImUtdQ',
+    category: 'Announcements',
+    categoryId: 'DIC_kwDOImUtdc4DO8Qe' // 留空时不显示评论区
+  };
+  const SESSION = 'giscus-session';
+  let commentSession = '';
+  let justSignedIn = false;
+  const giscusTheme = () => (root.dataset.theme === 'dark' ? 'transparent_dark' : 'light');
+
+  // 登录后 giscus 会带着 ?giscus=… 跳回来，存好后从地址栏去掉
+  function restoreCommentSession() {
+    const url = new URL(location.href);
+    const fresh = url.searchParams.get('giscus');
+    if (fresh) {
+      commentSession = fresh;
+      justSignedIn = true;
+      url.searchParams.delete('giscus');
+      url.hash = '';
+      history.replaceState(history.state, '', url);
+    }
+    try {
+      if (fresh) localStorage.setItem(SESSION, JSON.stringify(fresh));
+      else commentSession = JSON.parse(localStorage.getItem(SESSION)) || '';
+    } catch (e) { /* 隐私模式或内容损坏，当作没有登录 */ }
+  }
+
+  function commentsUrl() {
+    const page = location.origin + location.pathname;
+    return `${GISCUS}/zh-CN/widget?${new URLSearchParams({
+      ...COMMENTS,
+      origin: page,
+      backLink: page,
+      session: commentSession,
+      // 用文章地址对应评论，改标题不会丢评论
+      term: decodeURIComponent(location.pathname).replace(/^\/|(\/index\.html|\/)$/g, ''),
+      strict: '1',
+      reactionsEnabled: '1',
+      emitMetadata: '0',
+      inputPosition: 'top',
+      theme: giscusTheme(),
+      description: document.title
+    })}`;
+  }
+
+  function setupComments() {
+    const article = document.querySelector('.main-inner.post .post-block');
+    if (!COMMENTS.categoryId || !article || document.getElementById('comments')) return;
+    const section = document.createElement('section');
+    section.id = 'comments';
+    section.className = 'note-comments';
+    section.lang = 'zh-CN';
+    section.innerHTML = `<h2>评论</h2>
+<div class="guestbook"></div>
+<h3>用 GitHub 账号评论</h3>
+<iframe title="评论区" loading="lazy" scrolling="no" allow="clipboard-write"></iframe>`;
+    section.querySelector('iframe').src = commentsUrl();
+    article.after(section);
+    // 快滚动到评论区时才读取匿名评论
+    const guestbook = section.querySelector('.guestbook');
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      import('/js/guestbook.js').then(({ mount }) => mount(guestbook));
+    }, { rootMargin: '600px' }).observe(guestbook);
+    if (justSignedIn) {
+      justSignedIn = false;
+      section.querySelector('h3').scrollIntoView();
+    }
+  }
+
+  window.addEventListener('message', e => {
+    const frame = document.querySelector('#comments iframe');
+    if (e.origin !== GISCUS || !frame || e.source !== frame.contentWindow || !e.data?.giscus) return;
+    const { resizeHeight, signOut, error = '' } = e.data.giscus;
+    if (resizeHeight) frame.style.height = `${Number(resizeHeight)}px`;
+    // 主动退出，或登录已失效：清掉登录信息，重新载入
+    if (commentSession && (signOut || /Bad credentials|Invalid state value|State has expired/.test(error))) {
+      commentSession = '';
+      try { localStorage.removeItem(SESSION); } catch (err) { /* 隐私模式 */ }
+      frame.src = commentsUrl();
+    }
+  });
+
+  new MutationObserver(() => {
+    const frame = document.querySelector('#comments iframe');
+    if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, GISCUS);
+  }).observe(root, { attributeFilter: ['data-theme'] });
+
+  restoreCommentSession();
+
   document.addEventListener('DOMContentLoaded', () => {
-    setupTheme();
     setupSearch();
     setupJournal();
+    setupComments();
   });
   document.addEventListener('pjax:success', setupJournal);
+  document.addEventListener('pjax:success', setupComments);
 
   // 无刷新换页不会更新 <head>，需要时在这里补上公式样式，并收起手机菜单
   document.addEventListener('pjax:success', () => {

@@ -44,9 +44,10 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
-<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
-<link rel="preload" href="/css/fonts/serif-titles.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('theme'),s=localStorage.getItem('scene')}catch(e){}var d=document.documentElement.dataset;d.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.scene=d.theme=='dark'?'stars':s=='sea'?'sea':'leaves'</script>
+<link rel="preload" href="/css/fonts/text-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/backdrop.css">
 <link rel="stylesheet" href="/css/assistant.css">
 </head>
@@ -268,9 +269,9 @@
     
     
     <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
-<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button><button type="button" data-action="ask" aria-expanded="false" aria-controls="note-ask"><i class="fa fa-comment-dots"></i>问 AI</button></div>
 <div class="note-summary" id="note-summary" hidden>
-<div class="note-summary-text"><p>一个可控文本生成模型的参数说明，以生成军事主题的故事为例。</p>
+<div class="note-summary-text" aria-live="polite"><p>一个可控文本生成模型的参数说明，以生成军事主题的故事为例。</p>
 <ul>
 <li>-B 指定主题，--cond_text 给出故事开头，--length 设定长度</li>
 <li>--gamma 越大，主题元素越突出</li>
@@ -278,6 +279,11 @@
 <li>--num_samples 决定一次生成多少个不同版本</li>
 </ul></div>
 <div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+<div class="note-ask" id="note-ask" hidden>
+<div class="note-ask-log" aria-live="polite"></div>
+<form><textarea name="question" rows="2" maxlength="500" required aria-label="你的问题" placeholder="关于这篇笔记，想问什么？"></textarea><button type="submit">提问</button></form>
+<small>问题会发给 AI 处理，请不要写隐私内容。回答可能有错，以原文为准。</small>
 </div>
 </section>
 <div class="post-body" itemprop="articleBody"><span id="more"></span>
@@ -323,6 +329,13 @@
 
         
 
+          <section class="note-related home-group" lang="zh-CN" aria-labelledby="note-related">
+<h2 id="note-related">相关笔记</h2>
+<ul>
+<li><a href="/2024/04/07/Poster/">Poster: FrameBlending in LLM</a><time datetime="2024-04-07">2024-04-07</time></li>
+<li><a href="/2024/03/29/transformer/">Transformer</a><time datetime="2024-03-29">2024-03-29</time></li>
+</ul>
+</section>
           <div class="post-nav">
             <div class="post-nav-item">
                 <a href="/2024/04/22/docker/" rel="prev" title="Docker">
@@ -408,7 +421,7 @@
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/backdrop.js"></script><script src="/js/assistant.js"></script><script src="/js/stats.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

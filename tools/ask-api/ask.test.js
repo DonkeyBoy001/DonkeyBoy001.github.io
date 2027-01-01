@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createLimiter, periods, LIMITS } from './lib/limits.js';
 import { createHandler, network } from './lib/handler.js';
+import { createSummaryHandler } from './lib/summary.js';
 
 function memoryStore() {
   const store = { saved: null, version: 0, reads: 0, writes: 0 };
@@ -126,4 +127,31 @@ test('AI 出错或拒绝时给出提示', async () => {
   assert.match(failed.at(-1).error, /暂时不可用/);
   const refused = await lines(await setup({ answer: async () => 'content-filter' }).ask({ page: '/a/', question: '问' }));
   assert.match(refused.at(-1).error, /不能回答/);
+});
+
+test('总结只生成一次，改过的笔记重新生成，出错不保存', async () => {
+  const saved = new Map();
+  const note = { slug: 'a', title: 'A', text: '正文' };
+  let made = 0;
+  const options = {
+    origin: SITE, take: createLimiter(memoryStore()), findNote: async page => (page === '/a/' ? note : undefined),
+    load: async key => saved.get(key), save: async (key, value) => saved.set(key, value),
+    generate: async () => { made++; return { summary: ' 一句话 ', points: ['1', '', '2'] }; }
+  };
+  const get = (handle, page = '/a/') => handle(new Request(`https://api.test/api/summary?page=${encodeURIComponent(page)}`));
+  const handle = createSummaryHandler(options);
+  const [first] = await Promise.all([get(handle), get(handle), get(handle)]);
+  assert.deepEqual(await first.json(), { summary: '一句话', points: ['1', '2'] });
+  await get(createSummaryHandler(options));
+  assert.equal(made, 1);
+  note.text = '改过的正文';
+  await get(handle);
+  assert.equal(made, 2);
+  assert.equal((await get(handle, '/b/')).status, 404);
+  const log = console.error; console.error = () => {};
+  note.text = '第三版';
+  assert.equal((await get(createSummaryHandler({ ...options, generate: async () => ({}) }))).status, 503);
+  console.error = log;
+  assert.equal(saved.size, 2);
+  assert.equal((await get(createSummaryHandler({ ...options, take: async () => ({ ok: false }) }))).status, 429);
 });

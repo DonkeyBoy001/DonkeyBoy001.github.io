@@ -34,7 +34,7 @@
   --content-bg-color: #19212b;
   --card-bg-color: #202a35;
   --text-color: #d0d6da;
-  --muted-color: #96a2ac;
+  --muted-color: #abb6bf;
   --line-color: #303c48;
   --blockquote-color: #b0bac1;
   --link-color: #dce2e5;
@@ -57,6 +57,35 @@
   --highlight-gutter-foreground: #929fa9;
   --mark-color: #6b5710;
   color-scheme: dark;
+}
+
+/* 海边 */
+[data-scene='sea'] {
+  --body-bg-color: #faf5ea;
+  --content-bg-color: #fffdf8;
+  --card-bg-color: #f2ead9;
+  --theme-color: #1c4f5b;
+  --btn-default-bg: #1c4f5b;
+  --btn-default-border-color: #1c4f5b;
+  --btn-default-hover-bg: #fffdf8;
+  --btn-default-hover-color: #1c4f5b;
+  --btn-default-hover-border-color: #1c4f5b;
+  --sidebar-bg-color: #1c4f5b;
+  --sidebar-text-color: #bcd3d6;
+  --sidebar-accent-color: #ffe2ab;
+  --text-color: #26343a;
+  --muted-color: #3d4c52;
+  --line-color: #e2d8c3;
+  --link-color: #26343a;
+  --link-hover-color: #0b5160;
+  --blockquote-color: #3d4c52;
+  --table-row-odd-bg-color: #f5eee0;
+  --table-row-hover-bg-color: #ede4d1;
+  --menu-item-bg-color: #ede4d1;
+  --highlight-background: #f2ead9;
+  --highlight-foreground: #35434a;
+  --highlight-gutter-background: #e8dec9;
+  --highlight-gutter-foreground: #56646a;
 }
 
 /* 排版 */
@@ -302,6 +331,24 @@ body {
   margin-left: 6px;
 }
 
+/* 文章末尾的相关笔记，行样式沿用首页目录 */
+.note-related {
+  margin-top: 40px;
+  text-align: left;
+}
+
+.note-related h2 {
+  margin-top: 0;
+}
+
+.note-related li:last-child {
+  border-bottom: 0;
+}
+
+.note-related + .post-nav {
+  border-top-color: var(--line-color);
+}
+
 /* 分页列表 */
 .main-inner.index .post-block {
   border-bottom: 1px solid var(--line-color);
@@ -367,6 +414,171 @@ a.read-more {
 
 .journal-login {
   margin-top: 40px;
+}
+
+/* 评论 */
+.note-comments {
+  margin-top: 56px;
+}
+
+.note-comments h2 {
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+
+.note-comments h3 {
+  font-size: 1rem;
+  margin: 40px 0 8px;
+}
+
+.guestbook {
+  margin-top: 16px;
+  min-height: 220px;
+}
+
+.guestbook [hidden] {
+  display: none;
+}
+
+.guestbook-form {
+  display: grid;
+  gap: 8px;
+}
+
+.guestbook input,
+.guestbook textarea {
+  background: var(--content-bg-color);
+  border: 1px solid var(--line-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-width: 0;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.guestbook input::placeholder,
+.guestbook textarea::placeholder {
+  color: var(--muted-color);
+  opacity: 1;
+}
+
+.guestbook input {
+  max-width: 260px;
+}
+
+.guestbook textarea {
+  resize: vertical;
+}
+
+.guestbook .guestbook-trap {
+  display: none;
+}
+
+.guestbook-actions {
+  align-items: center;
+  display: flex;
+  gap: 8px 16px;
+  justify-content: space-between;
+}
+
+.guestbook small,
+.guestbook-status,
+.guestbook time {
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.guestbook button {
+  background: var(--card-bg-color);
+  border: 1px solid var(--line-color);
+  border-radius: 6px;
+  color: var(--text-color);
+  cursor: pointer;
+  flex: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.guestbook button:hover {
+  border-color: var(--link-hover-color);
+  color: var(--link-hover-color);
+}
+
+.guestbook button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.guestbook-status {
+  margin: 8px 0 0;
+}
+
+.guestbook-status.is-error {
+  border-left: 3px solid currentColor;
+  color: var(--text-color);
+  padding-left: 12px;
+}
+
+.guestbook-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.guestbook-list li {
+  border-top: 1px solid var(--line-color);
+  padding: 14px 0;
+}
+
+.guestbook-list div {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.guestbook-list button {
+  margin-left: auto;
+}
+
+.guestbook-list p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.guestbook .guestbook-manage {
+  background: none;
+  border: 0;
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+  padding: 0;
+}
+
+.guestbook-login {
+  display: flex;
+  gap: 8px;
+}
+
+.note-comments iframe {
+  border: 0;
+  color-scheme: light dark;
+  display: block;
+  min-height: 300px;
+  width: 100%;
+}
+
+@media print {
+  .note-comments {
+    display: none;
+  }
 }
 
 /* 归档、标签、分类 */

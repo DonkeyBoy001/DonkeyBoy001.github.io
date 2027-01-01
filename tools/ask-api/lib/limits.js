@@ -17,7 +17,7 @@ export function periods(now) {
 const zero = () => ({ day: 0, week: 0, month: 0 });
 
 // 换了日、周或月，就把对应的计数清零
-function roll(saved, current) {
+export function roll(saved, current) {
   const state = structuredClone(saved || { periods: current, site: zero(), visitors: {} });
   for (const period of PERIODS) {
     if (state.periods[period] === current[period]) continue;
@@ -30,14 +30,23 @@ function roll(saved, current) {
   return state;
 }
 
-function blocked(state, visitor) {
+export function blocked(state, visitor, limits = LIMITS, what = '提问') {
   const mine = state.visitors[visitor] || zero();
   // 先看最长的周期，免得提示“明天再来”，明天却还是不行
   for (const period of [...PERIODS].reverse()) {
-    if (mine[period] >= LIMITS.visitor[period]) return `你${NAMES[period]}的提问次数用完了。`;
-    if (state.site[period] >= LIMITS.site[period]) return `${NAMES[period]}全站的提问次数用完了。`;
+    if (mine[period] >= limits.visitor[period]) return `你${NAMES[period]}的${what}次数用完了。`;
+    if (state.site[period] >= limits.site[period]) return `${NAMES[period]}全站的${what}次数用完了。`;
   }
   return null;
+}
+
+export function count(state, visitor) {
+  const mine = state.visitors[visitor] ||= zero();
+  for (const period of PERIODS) {
+    mine[period]++;
+    state.site[period]++;
+  }
+  return mine;
 }
 
 // store.read() 返回 { state, version } 或 null；store.write(state, version) 在别人先写过时返回 null，否则返回新版本
@@ -53,11 +62,7 @@ export function createLimiter(store) {
       const state = roll(cached?.state, current);
       const reason = blocked(state, visitor);
       if (reason) return { ok: false, reason };
-      const mine = state.visitors[visitor] ||= zero();
-      for (const period of PERIODS) {
-        mine[period]++;
-        state.site[period]++;
-      }
+      const mine = count(state, visitor);
       const version = await store.write(state, cached?.version);
       if (version) {
         cached = { state, version };
