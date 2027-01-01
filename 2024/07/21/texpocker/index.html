@@ -50,6 +50,7 @@
   </noscript>
 <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -263,7 +264,20 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><span id="more"></span>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>德州扑克的基础思路：每次下注都要清楚是为了价值还是诈唬。</p>
+<ul>
+<li>VPIP（入池率）越低越好，6 人桌可以比 9 人桌高一些</li>
+<li>MDF（最低防守频率）= 下注前底池 ÷ 下注后底池</li>
+<li>EV = 获胜概率 × 获胜金额 − 失败概率 × 失败金额</li>
+<li>位置靠后可以打得松，位置靠前要收紧</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><span id="more"></span>
 <h2 id="poker的核心-value-和-bluff"><a class="markdownIt-Anchor" href="#poker的核心-value-和-bluff"></a> Poker的核心： Value 和 Bluff</h2>
 <p>明确每一次下注是 价值 还是 咋唬下注</p>
 <p>价值下注：面对你的下注，希望对手用比你小的牌跟注。</p>
@@ -392,7 +406,7 @@
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

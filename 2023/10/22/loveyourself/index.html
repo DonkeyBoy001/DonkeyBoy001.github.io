@@ -46,6 +46,7 @@
   </noscript>
 <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -265,7 +266,19 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><span id="more"></span>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>英文诗《当我真正开始爱自己》，中英对照。</p>
+<ul>
+<li>每一节以“当我开始爱自己”开头，引出一个领悟</li>
+<li>依次讲到真实、尊重、成熟、自信、单纯、自爱、谦逊、活在当下和心的智慧</li>
+<li>结尾说不必害怕矛盾和冲突，星星相撞也会诞生新的世界</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><span id="more"></span>
 <p>As i began to love myself</p>
 <p>当我真正开始爱自己，</p>
 <p>I found that anguish and emotional suffering are only waring signs that i was living against my own truth.</p>
@@ -462,7 +475,7 @@
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

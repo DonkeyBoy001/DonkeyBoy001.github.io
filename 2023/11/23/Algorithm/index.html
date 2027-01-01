@@ -48,6 +48,7 @@
   </noscript>
 <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -267,7 +268,22 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><span id="more"></span>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>刷题常用的数据结构和算法技巧。</p>
+<ul>
+<li>TreeMap 适合找刚好大于或小于某个值的元素</li>
+<li>快速幂每次把指数减半，再配合取模</li>
+<li>摩尔投票用很少的空间找出出现次数超过 n/k 的元素，最后要再遍历一遍核对</li>
+<li>到各点距离之和最小的是中位数</li>
+<li>Dijkstra 要求边权不为负，有负数时用 Bellman-Ford</li>
+<li>前后缀分解可以解决删除子数组让剩余有序的问题</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><span id="more"></span>
 <h2 id="treeset"><a class="markdownIt-Anchor" href="#treeset"></a> TreeSet</h2>
 <h2 id="treemap"><a class="markdownIt-Anchor" href="#treemap"></a> TreeMap</h2>
 <p>基于红黑树实现的NavigableMap</p>
@@ -676,7 +692,7 @@
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

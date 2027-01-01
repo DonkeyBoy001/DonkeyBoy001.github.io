@@ -162,7 +162,30 @@ function linkTitles(html) {
     });
 }
 
+// AI 助手：标题下面的总结和朗读。总结写在 summaries.json 里，键是文章的 slug；没有总结的文章只显示朗读
+const SUMMARIES = JSON.parse(fs.readFileSync(path.join(__dirname, 'summaries.json'), 'utf8'));
+const ASSISTANT = /<section class="note-assistant"[\s\S]*?<\/section>\n/;
+function addAssistant(html, slug) {
+  const start = html.indexOf(BODY_OPEN);
+  if (start < 0 || !toText(html.slice(start, html.indexOf('<footer class="post-footer">', start)))) return html;
+  const note = Object.hasOwn(SUMMARIES, slug) && SUMMARIES[slug];
+  const button = (action, icon, label, extra = '') =>
+    `<button type="button" data-action="${action}"${extra}><i class="fa ${icon}"></i>${label}</button>`;
+  return html.slice(0, start) + `<section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions">${note ? button('summary', 'fa-wand-magic-sparkles', 'AI 总结', ' aria-expanded="false" aria-controls="note-summary"') : ''}${button('read', 'fa-volume-high', '朗读全文')}</div>${note ? `
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>${escape(note.summary)}</p>
+<ul>
+${note.points.map(p => `<li>${escape(p)}</li>`).join('\n')}
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small>${button('read-summary', 'fa-volume-high', '朗读总结')}</div>
+</div>` : ''}
+</section>
+` + html.slice(start);
+}
+
 function transform(html, file) {
+  html = html.replace(ASSISTANT, ''); // 先去掉上次生成的，最后再加回来，不影响下面的判断
   const dropScript = re => { html = html.replace(re, ''); };
 
   // 失效、重复或会挡住正文显示的第三方脚本
@@ -235,10 +258,16 @@ function transform(html, file) {
 <link rel="stylesheet" href="/css/custom.css">
 </head>`);
   }
+  if (!html.includes('/css/assistant.css')) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/css/assistant.css">\n</head>');
+  }
   if (!html.includes('/js/site.js')) {
     html = html.replace('<script src="/js/comments.js">', '<script src="/js/site.js"></script><script src="/js/comments.js">');
   }
-  return html;
+  if (!html.includes('/js/assistant.js')) {
+    html = html.replace('<script src="/js/comments.js">', '<script src="/js/assistant.js"></script><script src="/js/comments.js">');
+  }
+  return post ? addAssistant(html, post.slug) : html;
 }
 
 // 文章页的地址形如 2024/07/06/linux/index.html
@@ -345,4 +374,6 @@ writeIfChanged(at('write/index.html'), fs.readFileSync(path.join(__dirname, 'wri
   .replace('{{themeHash}}', () => themeHash)
   .replace('{{themeScript}}', () => themeScript));
 
+const missing = posts.filter(p => p.text && !Object.hasOwn(SUMMARIES, p.slug)).map(p => p.slug);
+if (missing.length) console.log(`还没有 AI 总结：${missing.join('、')}`);
 console.log(`处理了 ${files.length} 个页面，索引了 ${posts.length} 篇文章`);

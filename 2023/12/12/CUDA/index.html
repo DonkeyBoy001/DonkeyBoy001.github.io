@@ -59,6 +59,7 @@
   </noscript>
 <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -282,7 +283,22 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><span id="more"></span>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>CUDA 入门笔记：从 CPU 和 GPU 的区别讲到线程模型和编译流程。</p>
+<ul>
+<li>单核受散热等限制，所以计算走向多核和并行</li>
+<li>用餐厅、快递等例子解释流水线、分支预测和乱序执行</li>
+<li>并行不会无限加速，任务拆分、调度和通信都有开销</li>
+<li>线程按 Grid、Block、Thread 三层组织，编号由所在的块和块内位置算出</li>
+<li>nvcc 把代码拆成 CPU 和 GPU 两部分，先生成通用的 PTX，再转成具体硬件的二进制</li>
+<li>没有 NVIDIA 显卡也可以用 Google Colab 练习</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><span id="more"></span>
 <h2 id="how-to-learn-cuda"><a class="markdownIt-Anchor" href="#how-to-learn-cuda"></a> How to Learn CUDA</h2>
 <ol>
 <li>Base Knowledge</li>
@@ -1239,7 +1255,7 @@ kernel fuc必须通过 <code>&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;</code> 调�
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

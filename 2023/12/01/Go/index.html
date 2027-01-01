@@ -55,6 +55,7 @@
   </noscript>
 <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -274,7 +275,21 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>距离2023年结束还有一个月，暂定一个小目标是在2024年1月1日前，每天可以用1小时来学习Go语言，并记录自己的学习过程。</p>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>每天一小时学 Go 的记录，从设计思想写到语法。</p>
+<ul>
+<li>Go 的五个设计原则：简单、显式、组合、并发、面向工程</li>
+<li>项目构建从 GOPATH、vendor 发展到 Go Module，文中有添加、升级和移除依赖的方法</li>
+<li>动手做了 HTTP 服务和图书管理 API，遇到困难后决定先补语法</li>
+<li>语法部分包括变量、作用域与遮蔽、切片、映射、结构体和通道</li>
+<li>接口不需要显式声明实现，可以用它实现多态</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><p>距离2023年结束还有一个月，暂定一个小目标是在2024年1月1日前，每天可以用1小时来学习Go语言，并记录自己的学习过程。</p>
 <span id="more"></span>
 <h2 id="20231201"><a class="markdownIt-Anchor" href="#20231201"></a> 2023.12.01</h2>
 <h3 id="go的应用"><a class="markdownIt-Anchor" href="#go的应用"></a> Go的应用</h3>
@@ -1411,7 +1426,7 @@ go会选择 符合项目整体要求的最小版本<br>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   

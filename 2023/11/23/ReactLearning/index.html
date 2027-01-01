@@ -47,6 +47,7 @@
   </noscript>
 <script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/assistant.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -266,7 +267,20 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>Hello everyone, This is what I use to document the difficulties I encountered during the React development and the corresponding solutions.</p>
+    <section class="note-assistant" lang="zh-CN" aria-label="AI 助手">
+<div class="note-assistant-actions"><button type="button" data-action="summary" aria-expanded="false" aria-controls="note-summary"><i class="fa fa-wand-magic-sparkles"></i>AI 总结</button><button type="button" data-action="read"><i class="fa fa-volume-high"></i>朗读全文</button></div>
+<div class="note-summary" id="note-summary" hidden>
+<div class="note-summary-text"><p>React 开发中遇到的问题和解决办法。</p>
+<ul>
+<li>new Date() 与本地时间不一致，改用 moment.js 处理</li>
+<li>用 fetch 向后端发送 JSON 并接收返回数据</li>
+<li>let 可以重新赋值，const 声明时必须赋值且不能再改</li>
+<li>按时间选项筛选数据，并根据后端内容动态生成列表</li>
+</ul></div>
+<div class="note-summary-foot"><small>由 AI 生成，可能有遗漏，以原文为准。</small><button type="button" data-action="read-summary"><i class="fa fa-volume-high"></i>朗读总结</button></div>
+</div>
+</section>
+<div class="post-body" itemprop="articleBody"><p>Hello everyone, This is what I use to document the difficulties I encountered during the React development and the corresponding solutions.</p>
 <span id="more"></span>
 <h2 id="时间问题"><a class="markdownIt-Anchor" href="#时间问题"></a> 时间问题</h2>
 <p>我使用new Date() 获取当前时间的过程中，发现使用new Date获取的时间和我本地的时间不一致的情况。</p>
@@ -420,7 +434,7 @@
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
-<script src="/js/site.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+<script src="/js/site.js"></script><script src="/js/assistant.js"></script><script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
 
 
   
