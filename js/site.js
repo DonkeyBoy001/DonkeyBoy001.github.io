@@ -299,7 +299,7 @@
     repo: 'DonkeyBoy001/DonkeyBoy001.github.io',
     repoId: 'R_kgDOImUtdQ',
     category: 'Announcements',
-    categoryId: '' // 留空时不显示评论区
+    categoryId: 'DIC_kwDOImUtdc4DO8Qe' // 留空时不显示评论区
   };
   const SESSION = 'giscus-session';
   let commentSession = '';
