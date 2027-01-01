@@ -31,7 +31,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
-<script>try{var t=localStorage.getItem('theme'),s=localStorage.getItem('scene')}catch(e){}var d=document.documentElement.dataset;d.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.scene=d.theme=='dark'?'stars':s=='sea'?'sea':'leaves'</script>
+<script>try{var b=localStorage.getItem('background')}catch(e){}var h=new Date().getHours(),d=document.documentElement.dataset;d.scene=/^(leaves|sea|stars)$/.test(b)?b:h<6||h>17?'stars':h<12?'leaves':'sea';d.theme=d.scene=='stars'?'dark':'light'</script>
 <link rel="preload" href="/css/fonts/text-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/custom.css">
 <link rel="stylesheet" href="/css/fonts.css">

@@ -27,8 +27,8 @@ const GROUPS = [
 const groupOf = post => GROUPS.find(g => g.slugs.includes(post.slug))
   || GROUPS.find(g => [...post.categories, ...post.tags, ''].some(name => g.match.test(name)));
 
-// 在页面显示前定好深浅色和背景，避免闪一下
-const themeScript = "try{var t=localStorage.getItem('theme'),s=localStorage.getItem('scene')}catch(e){}var d=document.documentElement.dataset;d.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.scene=d.theme=='dark'?'stars':s=='sea'?'sea':'leaves'";
+// 在页面显示前定好背景，避免闪一下。没有手动选过就按时间：6 点树影，12 点海边，18 点星空（js/backdrop.js 里也有一份）
+const themeScript = "try{var b=localStorage.getItem('background')}catch(e){}var h=new Date().getHours(),d=document.documentElement.dataset;d.scene=/^(leaves|sea|stars)$/.test(b)?b:h<6||h>17?'stars':h<12?'leaves':'sea';d.theme=d.scene=='stars'?'dark':'light'";
 
 const at = (...p) => path.join(ROOT, ...p);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
@@ -358,7 +358,7 @@ function transform(html, file) {
     html = html.replace('<link rel="stylesheet" href="/css/backdrop.css">', '<link rel="stylesheet" href="/css/fonts.css">\n$&');
   }
   html = html.replace('/css/fonts/serif-titles.woff2', '/css/fonts/text-1.woff2')
-    .replace(/<script>try\{var t=localStorage\.getItem\('theme'\)[^<]*<\/script>/, () => `<script>${themeScript}</script>`);
+    .replace(/<script>try\{var [tb]=localStorage\.getItem\('(?:theme|background)'\)[\s\S]*?<\/script>/, () => `<script>${themeScript}</script>`);
   if (!html.includes('/js/backdrop.js')) {
     html = html.replace('<script src="/js/site.js"></script>', '<script src="/js/site.js"></script><script src="/js/backdrop.js"></script>');
   }
