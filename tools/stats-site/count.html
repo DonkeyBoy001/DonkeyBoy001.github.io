@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>计数</title>
+<script>
+  // 由读书笔记网站的 js/stats.js 放在隐藏框架里打开，地址形如 /count.html?path=/2024/07/06/linux/
+  window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+  var path = new URLSearchParams(location.search).get('path') || '';
+  if (window.top !== window && path.charAt(0) === '/') window.va('pageview', { path: path, route: null });
+</script>
+<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+</html>
